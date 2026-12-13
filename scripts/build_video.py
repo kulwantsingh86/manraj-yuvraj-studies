@@ -95,13 +95,17 @@ def centered(draw, y, text, fnt, fill, max_w=W - 200, spacing=1.3):
     return y
 
 
-def centered_ink(draw, top, text, fnt, fill, gap=1.15):
-    """Centre each line horizontally; put the top of the ink at `top`. Returns bottom."""
+def centered_ink(draw, top, text, fnt, fill, gap=1.15, line_gap=None):
+    """Centre each line horizontally; put the top of the ink at `top`. Returns bottom.
+    line_gap (x font size) gives every line the same height, for grids of letters."""
     y = top
-    for line in str(text).split("\n"):
+    lines = str(text).split("\n")
+    shift = min(draw.textbbox((0, 0), ln, font=fnt)[1] for ln in lines)  # same baseline grid
+    for line in lines:
         bb = draw.textbbox((0, 0), line, font=fnt)
-        draw.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y - bb[1]), line, font=fnt, fill=fill)
-        y += int((bb[3] - bb[1]) * gap)
+        dy = shift if line_gap else bb[1]
+        draw.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y - dy), line, font=fnt, fill=fill)
+        y += int(fnt.size * line_gap) if line_gap else int((bb[3] - bb[1]) * gap)
     return y
 
 
@@ -118,12 +122,36 @@ def base_canvas(slide, chapter, number, total):
     title = chapter.get("title", "")
     tw = d.textlength(title, font=font(52))
     d.text((W - 60 - tw, 30), title, font=font(52), fill="white")
-    for i in range(total):
-        cx = W / 2 + (i - (total - 1) / 2) * 34
-        r = 10 if i == number else 7
-        d.ellipse([cx - r, H - 50 - r, cx + r, H - 50 + r],
-                  fill=theme["band"] if i == number else "#C8C8C8")
+    if total <= 15:  # page dots
+        for i in range(total):
+            cx = W / 2 + (i - (total - 1) / 2) * 34
+            r = 10 if i == number else 7
+            d.ellipse([cx - r, H - 50 - r, cx + r, H - 50 + r],
+                      fill=theme["band"] if i == number else "#C8C8C8")
+    else:  # long videos: a thin progress bar
+        d.rounded_rectangle([200, H - 44, W - 200, H - 32], radius=6, fill="#DDD6C6")
+        d.rounded_rectangle([200, H - 44, 200 + (W - 400) * (number + 1) / total, H - 32],
+                            radius=6, fill=theme["band"])
     return img, d, theme
+
+
+EMOJI_FONTS = ["/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+               "/usr/share/fonts/noto/NotoColorEmoji.ttf"]
+
+
+def emoji_image(e, size):
+    """Render an emoji (Noto Color Emoji, free OFL font) as an RGBA picture `size` px tall."""
+    path = next((p for p in EMOJI_FONTS if os.path.exists(p)), None)
+    if not path:
+        return None
+    f = ImageFont.truetype(path, 109, layout_engine=LAYOUT)
+    tmp = Image.new("RGBA", (400, 200), (0, 0, 0, 0))
+    ImageDraw.Draw(tmp).text((10, 10), e, font=f, embedded_color=True)
+    box = tmp.getbbox()
+    if not box:
+        return None
+    pic = tmp.crop(box)
+    return pic.resize((int(pic.width * size / pic.height), size), Image.LANCZOS)
 
 
 def render_slide(slide, chapter, number, total):
@@ -133,32 +161,39 @@ def render_slide(slide, chapter, number, total):
         y = centered(d, y, slide["heading"], font(84), theme["text"]) + 10
 
     image_file = slide.get("image")
-    if image_file:
+    pic = None
+    if slide.get("emoji"):
+        pic = emoji_image(slide["emoji"], int(slide.get("emoji_size", 420)))
+    elif image_file:
         pic = Image.open(os.path.join(chapter["_dir"], image_file)).convert("RGBA")
+    if pic is not None:
         if slide.get("big"):
             pic.thumbnail((760, 600))
             big = font(380)
             bb = d.textbbox((0, 0), slide["big"], font=big)
             d.text((520 - (bb[0] + bb[2]) / 2, y + 20 - bb[1]), slide["big"], font=big, fill=theme["accent"])
-            img.paste(pic, (960, y), pic)
+            img.paste(pic, (960 + max(0, (760 - pic.width) // 2), y + 20), pic)
             y += max(pic.height, 520)
         else:
             pic.thumbnail((900, 560))
             img.paste(pic, ((W - pic.width) // 2, y), pic)
-            y += pic.height + 10
+            y += pic.height + 45
     elif slide.get("big"):
         size = int(slide.get("big_size", 360))
-        y = centered_ink(d, y + 20, slide["big"], font(size), theme["accent"]) + 40
+        y = centered_ink(d, y + 20, slide["big"], font(size), theme["accent"],
+                         line_gap=slide.get("line_gap")) + 40
 
     if slide.get("word"):  # word with first letter coloured
         word = slide["word"]
         first = slide.get("first", word[0])
-        wf = font(130)
+        wf = font(int(slide.get("word_size", 130 if pic is not None else 230)))
+        if pic is None and not slide.get("big"):
+            y += 60
         total_w = d.textlength(word, font=wf)
         x = (W - total_w) / 2
         d.text((x, y), word, font=wf, fill=theme["text"])
         d.text((x, y), first, font=wf, fill=theme["accent"])
-        y += 170
+        y += int(wf.size * 1.3)
 
     if slide.get("text"):
         centered(d, max(y, 600), slide["text"], font(int(slide.get("text_size", 72))), theme["text"])
@@ -351,33 +386,19 @@ def frames_segment(frames_iter, n_frames, mp3, length, pause, out):
 
 # ------------------------------------------------------ writing animation --
 
-def write_slide_segments(slide, chapter, number, total, narrator, tmp, tag):
-    """Draw a letter stroke by stroke. Stroke paths are in 0..1 letter-box coordinates."""
-    letter = slide["write"]
-    steps = slide["steps"]
-    img, d, theme = base_canvas(slide, chapter, number, total)
-    if slide.get("heading"):
-        centered(d, 160, slide["heading"], font(76), theme["text"])
-
-    # letter mask (from the font) placed in the middle
-    size = 640
+def _letter_mask(letter, size, top):
     wf = ImageFont.truetype(WRITE_FONT if os.path.exists(WRITE_FONT) else FONT_PATH, size,
                             layout_engine=LAYOUT)
     bb = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), letter, font=wf)
     gw, gh = bb[2] - bb[0], bb[3] - bb[1]
-    ox, oy = (W - gw) // 2, 300
+    ox, oy = (W - gw) // 2, top
     mask_img = Image.new("L", (W, H), 0)
     ImageDraw.Draw(mask_img).text((ox - bb[0], oy - bb[1]), letter, font=wf, fill=255)
-    mask = np.array(mask_img) > 127
+    return mask_img, np.array(mask_img) > 127, ox, oy, gw, gh
 
-    # writing lines behind the letter + faint guide letter
-    for yy in (oy, oy + gh * 0.37, oy + gh):
-        d.line([(300, yy), (W - 300, yy)], fill="#D6CFC0", width=4)
-    guide = Image.new("RGB", (W, H), "#E4DED0")
-    img.paste(guide, (0, 0), mask_img.point(lambda v: 110 if v > 127 else 0))
-    base = np.array(img)
 
-    # assign every letter pixel to the nearest point of the stroke paths -> "time"
+def _manual_order(steps, mask, ox, oy, gw, gh):
+    """Stroke paths given in the chapter (0..1 letter-box coordinates)."""
     pts, owner = [], []
     for si, st in enumerate(steps):
         path = np.array(st["path"], dtype=float)
@@ -391,11 +412,9 @@ def write_slide_segments(slide, chapter, number, total, narrator, tmp, tag):
         pts.extend(dense)
         owner.extend((si, k / max(1, len(dense) - 1)) for k in range(len(dense)))
     pts = np.array(pts)
-    ys, xs = np.nonzero(mask)
     owner_step = np.array([o[0] for o in owner])
     owner_t = np.array([o[1] for o in owner])
-    # distance from each pixel to each stroke; take the EARLIEST stroke that is
-    # almost as close as the nearest one, so crossings don't leave notches
+    ys, xs = np.nonzero(mask)
     n_steps = len(steps)
     best_d = np.full((n_steps, len(xs)), np.inf)
     best_i = np.zeros((n_steps, len(xs)), dtype=int)
@@ -409,13 +428,104 @@ def write_slide_segments(slide, chapter, number, total, narrator, tmp, tag):
             k = np.argmin(dd, axis=1)
             best_d[si, c:c + 20000] = np.sqrt(dd[np.arange(len(k)), k])
             best_i[si, c:c + 20000] = idx[k]
-    # a pixel belongs to the EARLIEST stroke whose band it lies inside
-    # (radius ~ half the pen width); otherwise to the nearest stroke
-    radius = float(slide.get("stroke_radius", 0.065)) * gh
+    radius = 0.065 * gh
     inside = best_d <= radius
     pix_step = np.where(inside.any(axis=0), np.argmax(inside, axis=0), np.argmin(best_d, axis=0))
-    chosen = best_i[pix_step, np.arange(len(xs))]
-    pix_t = owner_t[chosen]
+    pix_t = owner_t[best_i[pix_step, np.arange(len(xs))]]
+    pens = [pts[owner_step == si] for si in range(n_steps)]
+    return ys, xs, pix_step, pix_t, pens
+
+
+def _auto_order(mask, ox, oy, gw, gh):
+    """Work out a writing order for any letter: the top line (if any) left to right,
+    then the rest of the letter traced along its centre line, top part first."""
+    from scipy import ndimage
+    from skimage.morphology import skeletonize
+    ys_all, xs_all = np.nonzero(mask)
+    t_map = np.full(mask.shape, np.nan)
+    pen = []
+    # 1) headline: a band of rows near the top that runs across most of the letter
+    rows = mask[oy:oy + int(gh * 0.5), ox:ox + gw].sum(axis=1)
+    band = np.nonzero(rows >= 0.6 * gw)[0]
+    head = np.zeros_like(mask)
+    if len(band):
+        r0, r1 = band[0], band[0]
+        while r1 + 1 < len(rows) and rows[r1 + 1] >= 0.6 * gw:
+            r1 += 1
+        head[oy + r0 - 2:oy + r1 + 3, :] = True
+        head &= mask
+        hy, hx = np.nonzero(head)
+        x0, x1 = hx.min(), hx.max()
+        t_map[hy, hx] = 0.25 * (hx - x0) / max(1, x1 - x0)
+        cy = (oy + r0 + oy + r1) / 2
+        pen.extend((x, cy, 0.25 * i / 39) for i, x in enumerate(np.linspace(x0, x1, 40)))
+    t0 = 0.25 if len(band) else 0.0
+    # 2) the rest, along the skeleton
+    body = mask & ~head
+    skel = skeletonize(body)
+    order = []
+    seen = np.zeros_like(skel)
+    lab, n = ndimage.label(skel, structure=np.ones((3, 3)))
+    comps = sorted(range(1, n + 1), key=lambda c: (np.nonzero(lab == c)[0].min(), np.nonzero(lab == c)[1].min()))
+    nb = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+    for c in comps:
+        cy_, cx_ = np.nonzero(lab == c)
+        pts_c = set(zip(cy_.tolist(), cx_.tolist()))
+        deg = {p: sum((p[0] + a, p[1] + b) in pts_c for a, b in nb) for p in pts_c}
+        ends = [p for p in pts_c if deg[p] == 1] or list(pts_c)
+        start = min(ends, key=lambda p: (p[0], p[1]))  # top-most end first
+        stack = [start]
+        while stack:
+            p = stack.pop()
+            if seen[p]:
+                continue
+            seen[p] = True
+            order.append(p)
+            for a, b in sorted(nb, key=lambda d: -abs(d[0]) - abs(d[1])):
+                q = (p[0] + a, p[1] + b)
+                if q in pts_c and not seen[q]:
+                    stack.append(q)
+    if order:
+        oy_, ox_ = np.array(order).T
+        tk = np.ones(skel.shape)
+        tvals = t0 + (1 - t0) * np.arange(len(order)) / max(1, len(order) - 1)
+        tk[oy_, ox_] = tvals
+        _, (iy, ix) = ndimage.distance_transform_edt(~skel, return_indices=True)
+        by, bx = np.nonzero(body)
+        t_map[by, bx] = tk[iy[by, bx], ix[by, bx]]
+        pen.extend((x, y, tv) for (y, x), tv in list(zip(order, tvals))[::3])
+    t_map[np.isnan(t_map) & mask] = 1.0
+    ys, xs = ys_all, xs_all
+    return ys, xs, np.zeros(len(xs), dtype=int), t_map[ys, xs], [np.array(pen, dtype=float)]
+
+
+def write_slide_segments(slide, chapter, number, total, narrator, tmp, tag):
+    """Draw a letter stroke by stroke, timed to the narration of each step.
+    With `path`s in the steps, follow them; otherwise work out the order automatically."""
+    letter = slide["write"]
+    steps = slide.get("steps") or [{"narration": slide.get("write_narration", "")}]
+    img, d, theme = base_canvas(slide, chapter, number, total)
+    if slide.get("heading"):
+        centered(d, 160, slide["heading"], font(76), theme["text"])
+    mask_img, mask, ox, oy, gw, gh = _letter_mask(letter, 640, 300)
+    for yy in (oy, oy + gh * 0.37, oy + gh):
+        d.line([(300, yy), (W - 300, yy)], fill="#D6CFC0", width=4)
+    guide = Image.new("RGB", (W, H), "#E4DED0")
+    img.paste(guide, (0, 0), mask_img.point(lambda v: 110 if v > 127 else 0))
+    base = np.array(img)
+
+    if all("path" in st for st in steps):
+        ys, xs, pix_step, pix_t, pens = _manual_order(steps, mask, ox, oy, gw, gh)
+    else:  # automatic: one drawing step spread over all narration lines
+        ys, xs, _, t_all, pen_all = _auto_order(mask, ox, oy, gw, gh)
+        n = len(steps)
+        pix_step = np.minimum((t_all * n).astype(int), n - 1)
+        pix_t = t_all * n - pix_step
+        pen = pen_all[0]  # columns: x, y, t (0..1 over the whole letter)
+        pens = []
+        for i in range(n):
+            local = pen[(pen[:, 2] >= i / n) & (pen[:, 2] <= (i + 1) / n)]
+            pens.append(local[:, :2] if len(local) else pen[:1, :2])
 
     ink = np.array(Image.new("RGB", (1, 1), theme["accent"]))[0, 0]
     done = base.copy()
@@ -428,30 +538,34 @@ def write_slide_segments(slide, chapter, number, total, narrator, tmp, tag):
         draw_frames = max(1, int(min(length, max(1.2, length * 0.8)) * FPS))
         sel = pix_step == si
         sy, sx, st_t = ys[sel], xs[sel], pix_t[sel]
-        path = np.array(st["path"], dtype=float)
-        label = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ld = ImageDraw.Draw(label)
-        bx, by = ox + path[0, 0] * gw, oy + path[0, 1] * gh
-        ld.ellipse([bx - 42, by - 42, bx + 42, by + 42], fill=theme["band"])
-        num = str(si + 1)
-        ld.text((bx - ld.textlength(num, font=badge_font) / 2, by - 40), num, font=badge_font, fill="white")
-        label_np = np.array(label)
-        alpha = label_np[..., 3:4] / 255.0
+        pen = pens[si] if len(pens[si]) else np.array([[ox, oy]], dtype=float)
+        label_np = None
+        if len(steps) > 1:
+            label = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ld = ImageDraw.Draw(label)
+            bx, by = pen[0]
+            ld.ellipse([bx - 42, by - 42, bx + 42, by + 42], fill=theme["band"])
+            num = str(si + 1)
+            ld.text((bx - ld.textlength(num, font=badge_font) / 2, by - 40), num, font=badge_font, fill="white")
+            label_np = np.array(label)
 
-        idx_s = np.nonzero(owner_step == si)[0]
-
-        def frames(sy=sy, sx=sx, st_t=st_t, draw_frames=draw_frames, n_frames=n_frames, idx_s=idx_s):
+        def frames(sy=sy, sx=sx, st_t=st_t, draw_frames=draw_frames, n_frames=n_frames,
+                   pen=pen, label_np=label_np):
             cur = done.copy()
+            yy, xx = np.ogrid[-16:17, -16:17]
+            dot = (xx * xx + yy * yy) <= 256
             for f in range(n_frames):
                 t = min(1.0, (f + 1) / draw_frames)
                 on = st_t <= t
                 cur[sy[on], sx[on]] = ink
-                frame = (cur * (1 - alpha) + label_np[..., :3] * alpha).astype(np.uint8)
-                if t < 1.0:  # pencil tip, on the centre line of the stroke
-                    k = idx_s[np.argmin(np.abs(owner_t[idx_s] - t))]
-                    px, py = int(pts[k, 0]), int(pts[k, 1])
-                    yy, xx = np.ogrid[-16:17, -16:17]
-                    dot = (xx * xx + yy * yy) <= 256
+                if label_np is not None:
+                    a = label_np[..., 3:4] / 255.0
+                    frame = (cur * (1 - a) + label_np[..., :3] * a).astype(np.uint8)
+                else:
+                    frame = cur.copy()
+                if t < 1.0:  # pencil tip
+                    px, py = pen[min(len(pen) - 1, int(t * (len(pen) - 1)))]
+                    px, py = int(px), int(py)
                     region = frame[py - 16:py + 17, px - 16:px + 17]
                     if region.shape[:2] == dot.shape:
                         region[dot] = (45, 45, 45)
