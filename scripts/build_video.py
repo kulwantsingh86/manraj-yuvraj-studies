@@ -173,6 +173,7 @@ PARLER_STYLE = ("{speaker} speaks in a warm, cheerful and gentle tone at a slow,
                 "like a kind teacher talking to small children. Very clear audio, close recording, "
                 "no background noise.")
 _parler = None
+_parler_broken = False
 
 
 def parler_say(text, speaker, path, style=None):
@@ -184,7 +185,7 @@ def parler_say(text, speaker, path, style=None):
     if _parler is None:
         from parler_tts import ParlerTTSForConditionalGeneration
         from transformers import AutoTokenizer
-        token = os.environ.get("HF_TOKEN")
+        token = (os.environ.get("HF_TOKEN") or "").strip() or None  # ignore stray spaces/newlines
         torch.set_num_threads(os.cpu_count() or 4)
         model = ParlerTTSForConditionalGeneration.from_pretrained(
             PARLER_MODEL, token=token, low_cpu_mem_usage=True).eval()
@@ -214,13 +215,15 @@ def parler_say(text, speaker, path, style=None):
 
 def make_audio(text, lang, path, voice=None, rate="-10%", engine="edge", style=None):
     """Write narration to `path` (no extension); return the file actually written."""
-    if engine == "parler":
+    global _parler_broken
+    if engine == "parler" and not _parler_broken:
         try:
             parler_say(text, voice or "Divjot", path + ".wav", style)
             return path + ".wav"
         except Exception as e:
             print(f"  Indic Parler-TTS failed ({type(e).__name__}: {e}); using Google voice", file=sys.stderr)
-            voice = None
+            _parler_broken = True
+    if engine == "parler":
         path_mp3 = path + ".mp3"
         from gtts import gTTS
         gTTS(text=text, lang=lang if lang != "pa" else "pa").save(path_mp3)
