@@ -1,0 +1,98 @@
+# Lesson 1 — ੳ (Oorha). Follows page 1 of the Class 1 Punjabi alphabet book.
+# Pictures (camel.png, owl.png, wool.png) are our own drawings: scripts/art/draw_oorha.py
+
+title: "ਪਾਠ 1 — ੳ ਊੜਾ"
+channel: "Manraj Yuvraj Studies"
+theme: sunny
+narration_language: pa
+voice: pa-IN-VaaniNeural      # female Punjabi voice
+voice_speed: "-10%"
+
+youtube_title: "ੳ ਊੜਾ | ਊਠ, ਉੱਲੂ, ਉੱਨ | Punjabi Alphabet for Kids | Class 1 | Manraj Yuvraj Studies"
+youtube_description: |
+  ਆਓ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ੳ (ਊੜਾ) ਸਿੱਖੀਏ!
+  ੳ ਤੋਂ ਊਠ, ੳ ਤੋਂ ਉੱਲੂ, ੳ ਤੋਂ ਉੱਨ — ਅਤੇ ਊੜਾ ਲਿਖਣਾ ਸਿੱਖੋ।
+
+  Learn the first letter of the Gurmukhi alphabet, ੳ (Oorha), with words, a short rhyme
+  and step-by-step writing. For Class 1 / UKG kids learning Punjabi.
+
+  #PunjabiAlphabet #Gurmukhi #Oorha #Class1Punjabi #ManrajYuvrajStudies
+
+slides:
+  - heading: "ਪਾਠ 1"
+    big: "ੳ"
+    text: "ਊੜਾ"
+    text_size: 110
+    narration: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਮਨਰਾਜ ਯੁਵਰਾਜ ਸਟੱਡੀਜ਼ ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ। ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ।"
+
+  - big: "ੳ"
+    big_size: 420
+    text: "ਊੜਾ"
+    text_size: 110
+    narration: "ਇਹ ਹੈ ਊੜਾ। ਪੈਂਤੀ ਅੱਖਰੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ। ਮੇਰੇ ਨਾਲ ਬੋਲੋ। ਊੜਾ! ਊੜਾ! ਊੜਾ!"
+    pause: 2
+
+  - image: camel.png
+    word: "ਊਠ"
+    narration: "ੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ। ਇਹ ਕਈ ਦਿਨ ਪਾਣੀ ਪੀਤੇ ਬਿਨਾਂ ਰਹਿ ਸਕਦਾ ਹੈ। ਬੋਲੋ, ਊਠ!"
+    pause: 1.5
+
+  - image: owl.png
+    word: "ਉੱਲੂ"
+    narration: "ੳ ਤੋਂ ਉੱਲੂ। ਉੱਲੂ ਦੀਆਂ ਅੱਖਾਂ ਵੱਡੀਆਂ ਤੇ ਗੋਲ ਹੁੰਦੀਆਂ ਹਨ। ਇਹ ਰਾਤ ਨੂੰ ਜਾਗਦਾ ਹੈ। ਬੋਲੋ, ਉੱਲੂ!"
+    pause: 1.5
+    theme: sky
+
+  - image: wool.png
+    word: "ਉੱਨ"
+    narration: "ੳ ਤੋਂ ਉੱਨ। ਉੱਨ ਭੇਡ ਤੋਂ ਮਿਲਦੀ ਹੈ। ਉੱਨ ਨਾਲ ਸਰਦੀਆਂ ਲਈ ਗਰਮ ਸਵੈਟਰ ਬੁਣਦੇ ਹਾਂ। ਬੋਲੋ, ਉੱਨ!"
+    pause: 1.5
+    theme: leaf
+
+  - heading: "ਆਓ ਗਾਈਏ!"
+    big: "ੳ"
+    big_size: 260
+    text: "ੳ ਊਠ ਦੀ ਲੰਮੀ ਧੌਣ,\nਉੱਲੂ ਜਾਗੇ ਜਦ ਸਭ ਸੌਣ।"
+    text_size: 80
+    narration: "ਆਓ ਗਾਈਏ! ੳ ਊਠ ਦੀ ਲੰਮੀ ਧੌਣ, ਉੱਲੂ ਜਾਗੇ ਜਦ ਸਭ ਸੌਣ। ਇੱਕ ਵਾਰ ਫੇਰ! ੳ ਊਠ ਦੀ ਲੰਮੀ ਧੌਣ, ਉੱਲੂ ਜਾਗੇ ਜਦ ਸਭ ਸੌਣ।"
+    pause: 1.5
+
+  - heading: "ਆਓ ਊੜਾ ਲਿਖੀਏ!"
+    write: "ੳ"
+    narration: "ਹੁਣ ਆਓ ਊੜਾ ਲਿਖਣਾ ਸਿੱਖੀਏ। ਆਪਣੀ ਪੈਨਸਿਲ ਫੜੋ!"
+    theme: sky
+    steps:            # paths are in 0..1 coordinates of the letter's box
+      - narration: "ਪਹਿਲਾਂ, ਉੱਪਰ ਇੱਕ ਸਿੱਧੀ ਲਕੀਰ।"
+        path: [[0.0, 0.364], [1.0, 0.364]]
+      - narration: "ਫਿਰ ਸੱਜੇ ਪਾਸਿਓਂ ਹੇਠਾਂ ਮੋੜ ਕੇ ਖੱਬੇ ਪਾਸੇ ਲੈ ਜਾਓ।"
+        path: [[0.821, 0.364], [0.79, 0.444], [0.714, 0.509], [0.587, 0.552], [0.434, 0.58], [0.268, 0.61]]
+      - narration: "ਹੁਣ ਹੇਠਾਂ ਗੋਲ ਪੇਟ ਬਣਾਓ।"
+        path: [[0.702, 0.563], [0.76, 0.649], [0.77, 0.768], [0.727, 0.877], [0.6, 0.931], [0.459, 0.926], [0.344, 0.872], [0.281, 0.79]]
+      - narration: "ਫਿਰ ਖੱਬੇ ਪਾਸੇ ਲਕੀਰ ਤੋਂ ਹੇਠਾਂ ਤੱਕ।"
+        path: [[0.184, 0.364], [0.179, 0.498], [0.191, 0.639], [0.23, 0.736], [0.281, 0.801]]
+      - narration: "ਅਤੇ ਅਖੀਰ ਵਿੱਚ, ਉੱਪਰ ਗੋਲ ਟੋਪੀ। ਸ਼ਾਬਾਸ਼! ਊੜਾ ਬਣ ਗਿਆ!"
+        path: [[0.184, 0.364], [0.194, 0.227], [0.268, 0.119], [0.395, 0.061], [0.51, 0.052], [0.638, 0.069], [0.745, 0.141], [0.811, 0.242], [0.821, 0.364]]
+        pause: 1.5
+
+  - heading: "ਹੁਣ ਤੁਹਾਡੀ ਵਾਰੀ!"
+    big: "ੳ ੳ ੳ ੳ ੳ"
+    big_size: 220
+    text: "ਆਪਣੀ ਕਾਪੀ ਵਿੱਚ ਪੰਜ ਵਾਰ ੳ ਲਿਖੋ।"
+    narration: "ਹੁਣ ਤੁਹਾਡੀ ਵਾਰੀ! ਆਪਣੀ ਕਾਪੀ ਵਿੱਚ ਪੰਜ ਵਾਰ ਊੜਾ ਲਿਖੋ। ਵੀਡੀਓ ਰੋਕ ਲਓ, ਅਤੇ ਲਿਖ ਕੇ ਫਿਰ ਚਲਾਓ।"
+    pause: 3
+    theme: leaf
+
+  - heading: "ਯਾਦ ਕਰੋ"
+    big: "ੳ"
+    big_size: 240
+    text: "ੳ — ਊਠ    ੳ — ਉੱਲੂ    ੳ — ਉੱਨ"
+    text_size: 76
+    narration: "ਚਲੋ ਯਾਦ ਕਰੀਏ। ੳ ਤੋਂ ਊਠ। ੳ ਤੋਂ ਉੱਲੂ। ੳ ਤੋਂ ਉੱਨ।"
+    pause: 1.5
+
+  - heading: "ਸ਼ਾਬਾਸ਼ ਬੱਚਿਓ!"
+    big: "ੳ"
+    big_size: 260
+    text: "ਅਗਲਾ ਪਾਠ: ਅ — ਐੜਾ"
+    narration: "ਸ਼ਾਬਾਸ਼ ਬੱਚਿਓ! ਅੱਜ ਤੁਸੀਂ ਊੜਾ ਸਿੱਖ ਲਿਆ। ਅਗਲੇ ਪਾਠ ਵਿੱਚ ਆਪਾਂ ਐੜਾ ਸਿੱਖਾਂਗੇ। ਫਿਰ ਮਿਲਾਂਗੇ!"
+    pause: 2
