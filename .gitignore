@@ -1,0 +1,5 @@
+output/
+__pycache__/
+# Photos of the textbook stay on your computer only (the repo is public)
+book-photos/
+*.mp4
