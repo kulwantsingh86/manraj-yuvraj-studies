@@ -1,0 +1,73 @@
+# Voice comparison — not a lesson. The same lines read by each free Punjabi voice.
+
+title: "Voice comparison"
+channel: "Manraj Yuvraj Studies"
+theme: sunny
+narration_language: pa
+
+youtube_title: "Voice comparison (internal test — do not upload)"
+youtube_description: |
+  Internal test: the same Punjabi lines read by each free voice option.
+
+slides:
+  - heading: "Voice comparison"
+    big: "1 2 3 4 5"
+    big_size: 200
+    text: "Same lines, five free voices.\nWhich one do you like best?"
+    text_size: 64
+    duration: 4
+
+  - heading: "1 — Divjot (Indic Parler-TTS)"
+    big: "ੳ"
+    big_size: 260
+    text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ।\nੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    text_size: 60
+    tts_engine: parler
+    voice: Divjot
+    narration: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ। ੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    pause: 1.5
+
+  - heading: "2 — VITS female, storybook style"
+    big: "ੳ"
+    big_size: 260
+    text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ।\nੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    text_size: 60
+    theme: sky
+    tts_engine: vits
+    voice: PAN_F
+    voice_style: BOOK
+    narration: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ। ੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    pause: 1.5
+
+  - heading: "3 — VITS female, happy style"
+    big: "ੳ"
+    big_size: 260
+    text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ।\nੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    text_size: 60
+    theme: leaf
+    tts_engine: vits
+    voice: PAN_F
+    voice_style: HAPPY
+    narration: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ। ੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    pause: 1.5
+
+  - heading: "4 — VITS female, conversation style"
+    big: "ੳ"
+    big_size: 260
+    text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ।\nੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    text_size: 60
+    tts_engine: vits
+    voice: PAN_F
+    voice_style: CONV
+    narration: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ। ੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    pause: 1.5
+
+  - heading: "5 — Google voice"
+    big: "ੳ"
+    big_size: 260
+    text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ।\nੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    text_size: 60
+    theme: sky
+    tts_engine: google
+    narration: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੰਜਾਬੀ ਦਾ ਪਹਿਲਾ ਅੱਖਰ ਸਿੱਖਾਂਗੇ। ੳ ਤੋਂ ਊਠ। ਊਠ ਨੂੰ ਰੇਗਿਸਤਾਨ ਦਾ ਜਹਾਜ਼ ਕਹਿੰਦੇ ਹਨ।"
+    pause: 1.5
