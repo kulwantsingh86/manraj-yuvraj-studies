@@ -26,10 +26,10 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Install ffmpeg, Punjabi font and text shaping
+      - name: Install ffmpeg, Punjabi fonts and text shaping
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core libraqm0
+          sudo apt-get install -y ffmpeg fonts-freefont-ttf fonts-noto-core libraqm0
 
       - uses: actions/setup-python@v5
         with:
