@@ -213,9 +213,51 @@ def parler_say(text, speaker, path, style=None):
     sf.write(path, audio, sr)
 
 
+# ---- AI4Bharat VITS (Rasa) — small and fast; Punjabi speakers PAN_F (15) / PAN_M (16) ----
+VITS_MODEL = "ai4bharat/vits_rasa_13"
+VITS_SPEAKERS = {"PAN_F": 15, "PAN_M": 16}
+VITS_STYLES = {"ALEXA": 0, "BOOK": 3, "CONV": 4, "HAPPY": 8, "NEWS": 10, "UMANG": 15, "WIKI": 16}
+_vits = None
+
+
+def vits_say(text, speaker, path, style=None):
+    global _vits
+    import soundfile as sf
+    import torch
+    if _vits is None:
+        from transformers import AutoModel, AutoTokenizer
+        token = (os.environ.get("HF_TOKEN") or "").strip() or None
+        model = AutoModel.from_pretrained(VITS_MODEL, trust_remote_code=True, token=token).eval()
+        tok = AutoTokenizer.from_pretrained(VITS_MODEL, trust_remote_code=True, token=token)
+        _vits = (model, tok)
+        print("  AI4Bharat VITS loaded", file=sys.stderr)
+    model, tok = _vits
+    spk = VITS_SPEAKERS.get(str(speaker), speaker if isinstance(speaker, int) else 15)
+    sty = VITS_STYLES.get(str(style or "BOOK").upper(), 3)
+    with torch.inference_mode():
+        ids = tok(text=text, return_tensors="pt")["input_ids"]
+        out = model(ids, speaker_id=spk, emotion_id=sty)
+    audio = out.waveform.squeeze().cpu().numpy().astype(np.float32)
+    audio = audio / (float(np.max(np.abs(audio))) or 1.0) * 0.9
+    sf.write(path, audio, model.config.sampling_rate)
+
+
 def make_audio(text, lang, path, voice=None, rate="-10%", engine="edge", style=None):
     """Write narration to `path` (no extension); return the file actually written."""
     global _parler_broken
+    if engine == "vits":
+        try:
+            vits_say(text, voice or "PAN_F", path + ".wav", style)
+            return path + ".wav"
+        except Exception as e:
+            print(f"  VITS failed ({type(e).__name__}: {e}); using Google voice", file=sys.stderr)
+            from gtts import gTTS
+            gTTS(text=text, lang=lang).save(path + ".mp3")
+            return path + ".mp3"
+    if engine == "google":
+        from gtts import gTTS
+        gTTS(text=text, lang=lang).save(path + ".mp3")
+        return path + ".mp3"
     if engine == "parler" and not _parler_broken:
         try:
             parler_say(text, voice or "Divjot", path + ".wav", style)
@@ -268,8 +310,8 @@ class Narrator:
         audio = make_audio(text, slide.get("narration_language", self.chapter.get("narration_language", "pa")),
                            base, voice=slide.get("voice", self.chapter.get("voice")),
                            rate=self.chapter.get("voice_speed", "-10%"),
-                           engine=self.chapter.get("tts_engine", "edge"),
-                           style=self.chapter.get("voice_style"))
+                           engine=slide.get("tts_engine", self.chapter.get("tts_engine", "edge")),
+                           style=slide.get("voice_style", self.chapter.get("voice_style")))
         return audio, duration(audio)
 
 
