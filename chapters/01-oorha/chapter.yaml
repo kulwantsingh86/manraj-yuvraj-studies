@@ -5,8 +5,8 @@ title: "ਪਾਠ 1 — ੳ ਊੜਾ"
 channel: "Manraj Yuvraj Studies"
 theme: sunny
 narration_language: pa
-voice: pa-IN-VaaniNeural      # female Punjabi voice
-voice_speed: "-10%"
+tts_engine: parler            # AI4Bharat Indic Parler-TTS (free)
+voice: Divjot                 # female Punjabi voice (male: Gurpreet)
 
 youtube_title: "ੳ ਊੜਾ | ਊਠ, ਉੱਲੂ, ਉੱਨ | Punjabi Alphabet for Kids | Class 1 | Manraj Yuvraj Studies"
 youtube_description: |
