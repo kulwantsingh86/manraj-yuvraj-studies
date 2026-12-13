@@ -125,7 +125,23 @@ def render_slide(slide, chapter, path, number, total):
     img.save(path)
 
 
-def make_audio(text, lang, path):
+VOICES = {  # natural-sounding female voices (Microsoft Edge neural voices)
+    "pa": "pa-IN-VaaniNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "en": "en-IN-NeerjaNeural",
+}
+
+
+def make_audio(text, lang, path, voice=None, rate="-10%"):
+    voice = voice or VOICES.get(lang)
+    if voice:
+        try:
+            import asyncio
+            import edge_tts
+            asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
+            return
+        except Exception as e:
+            print(f"  edge-tts failed for voice={voice}: {e}; falling back to gTTS", file=sys.stderr)
     from gtts import gTTS
     for code in [lang, "hi"]:
         try:
@@ -166,7 +182,9 @@ def build(chapter_file, no_audio=False):
             narration = (slide.get("narration") or "").strip()
             if narration and not no_audio:
                 mp3 = os.path.join(tmp, f"s{i:03d}.mp3")
-                make_audio(narration, slide.get("narration_language", lang), mp3)
+                make_audio(narration, slide.get("narration_language", lang), mp3,
+                           voice=slide.get("voice", chapter.get("voice")),
+                           rate=chapter.get("voice_speed", "-10%"))
                 length = duration(mp3) + pause
                 cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png, "-i", mp3,
                        "-af", f"apad=pad_dur={pause}", "-t", f"{length:.2f}"]
