@@ -2,7 +2,7 @@
 
 Simple Punjabi lessons for Class 1 kids, made as YouTube videos.
 
-Each lesson is one folder in `chapters/`. It holds a `chapter.yaml` file with the slides and what the narrator says. When you push a change, GitHub Actions turns the lesson into a video with a Punjabi voice-over, a thumbnail and a YouTube description.
+Each lesson is one folder in `chapters/`. It holds a `chapter.yaml` file with the slides and what the narrator says. When you push a change, GitHub Actions turns the lesson into a video with a female Punjabi voice-over (Vaani), a thumbnail and a YouTube description.
 
 ## How it works
 
@@ -24,6 +24,8 @@ scripts/build_video.py  <- turns chapter.yaml into a video
    - `narration`: what the voice says (the slide stays on screen for as long as the voice speaks)
    - `pause`: extra seconds of silence after the voice (default 1)
    - `theme`: `sunny`, `sky` or `leaf`
+
+   At the top of the file, `voice` picks the narrator: `pa-IN-VaaniNeural` (female Punjabi, default) or `pa-IN-OjasNeural` (male). `voice_speed` sets the pace, for example `"-10%"` for a little slower.
 3. Commit and push. Then open the **Actions** tab, select the latest **Build lesson videos** run and download **lesson-videos**. It contains:
    - `<chapter>.mp4`: the video
    - `<chapter>-thumbnail.jpg`: the thumbnail
