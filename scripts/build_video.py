@@ -20,7 +20,7 @@ import tempfile
 
 import numpy as np
 import yaml
-from PIL import Image, ImageDraw, ImageFont, features
+from PIL import Image, ImageColor, ImageDraw, ImageFont, features
 
 W, H = 1920, 1080
 FPS = 30
@@ -118,10 +118,13 @@ def base_canvas(slide, chapter, number, total):
     img = Image.new("RGB", (W, H), theme["bg"])
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 130], fill=theme["band"])
-    d.text((60, 30), chapter.get("channel", "Manraj Yuvraj Studies"), font=font(52), fill="white")
     title = chapter.get("title", "")
-    tw = d.textlength(title, font=font(52))
-    d.text((W - 60 - tw, 30), title, font=font(52), fill="white")
+    if chapter.get("channel"):  # optional; the lesson videos leave it out
+        d.text((60, 30), chapter["channel"], font=font(52), fill="white")
+        tw = d.textlength(title, font=font(52))
+        d.text((W - 60 - tw, 30), title, font=font(52), fill="white")
+    else:
+        centered(d, 30, title, font(52), "white")
     if total <= 15:  # page dots
         for i in range(total):
             cx = W / 2 + (i - (total - 1) / 2) * 34
@@ -154,49 +157,128 @@ def emoji_image(e, size):
     return pic.resize((int(pic.width * size / pic.height), size), Image.LANCZOS)
 
 
-def render_slide(slide, chapter, number, total):
-    img, d, theme = base_canvas(slide, chapter, number, total)
-    y = 175
-    if slide.get("heading"):
-        y = centered(d, y, slide["heading"], font(84), theme["text"]) + 10
+# Gurmukhi signs that belong to the letter before them (vowel signs, tippi, bindi, addak, nukta, virama)
+MARKS = set("\u0a3c\u0a3e\u0a3f\u0a40\u0a41\u0a42\u0a47\u0a48\u0a4b\u0a4c\u0a4d\u0a70\u0a02\u0a71\u0a75\u0a51")
+# the three vowel-bearers appear in words as their own vowel letters
+CARRIERS = {"ੳ": "ਉਊਓੳ", "ਅ": "ਅਆਐਔ", "ੲ": "ਇਈਏੲ"}
 
-    image_file = slide.get("image")
+
+def cluster_span(word, letter):
+    """(start, end) of the written cluster in `word` that holds `letter` — e.g. ਤਿ in ਤਿਤਲੀ,
+    ਇੰ in ਇੰਜਣ — so it can be coloured without touching the rest of the word."""
+    letter = letter or word[0]
+    base = letter.replace("\u0a3c", "")
+    i = word.find(letter)
+    if i < 0:
+        i = next((k for k, c in enumerate(word) if c in CARRIERS.get(base, base)), 0)
+    j = i + 1
+    while j < len(word) and (word[j] in MARKS or (word[j - 1] == "\u0a4d")):
+        j += 1
+    return i, j
+
+
+def ink_block(text, fnt, fill, line_gap=None):
+    """Text drawn on a transparent layer, cropped to its ink."""
+    layer = Image.new("RGBA", (W, int(fnt.size * 1.6 * (str(text).count("\n") + 1)) + 40), (0, 0, 0, 0))
+    centered_ink(ImageDraw.Draw(layer), 20, text, fnt, fill, line_gap=line_gap)
+    box = layer.getbbox()
+    return layer.crop(box) if box else None
+
+
+def word_block(word, letter, fnt, color, accent):
+    """The word in `color`, with only the cluster holding `letter` in `accent`."""
+    i, j = cluster_span(word, letter)
+    layer = Image.new("L", (W, int(fnt.size * 2)), 0)
+    dl = ImageDraw.Draw(layer)
+    x0 = (W - dl.textlength(word, font=fnt)) / 2
+    dl.text((x0, fnt.size * 0.3), word, font=fnt, fill=255)
+    # the part before the cluster and the cluster itself, drawn alone, tell which pixels are the cluster
+    pre = Image.new("L", layer.size, 0)
+    ImageDraw.Draw(pre).text((x0, fnt.size * 0.3), word[:j], font=fnt, fill=255)
+    pre0 = Image.new("L", layer.size, 0)
+    if i:
+        ImageDraw.Draw(pre0).text((x0, fnt.size * 0.3), word[:i], font=fnt, fill=255)
+    m_all, m_pre, m_pre0 = (np.array(m) > 0 for m in (layer, pre, pre0))
+    hi = m_all & m_pre & ~m_pre0
+    rgba = np.zeros(layer.size[::-1] + (4,), np.uint8)
+    rgba[..., :3] = np.array(ImageColor.getrgb(color), np.uint8)
+    rgba[hi, :3] = np.array(ImageColor.getrgb(accent), np.uint8)
+    rgba[..., 3] = np.array(layer)
+    img = Image.fromarray(rgba, "RGBA")
+    return img.crop(img.getbbox())
+
+
+def text_block(text, fnt, fill, max_w=W - 200, spacing=1.25):
+    lines = wrap(ImageDraw.Draw(Image.new("L", (1, 1))), text, fnt, max_w)
+    layer = Image.new("RGBA", (W, int(fnt.size * spacing * len(lines) + fnt.size)), (0, 0, 0, 0))
+    centered(ImageDraw.Draw(layer), int(fnt.size * 0.2), text, fnt, fill, max_w=max_w, spacing=spacing)
+    return layer.crop(layer.getbbox())
+
+
+def _scaled(im, k):
+    return im if k >= 0.999 else im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+
+
+def render_slide(slide, chapter, number, total):
+    """Heading, picture/letter, word and sentence are each measured, then stacked with gaps,
+    shrunk together if they would not fit — so nothing can ever overlap."""
+    img, d, theme = base_canvas(slide, chapter, number, total)
+    top, bottom, gap = 160, H - 80, 45
+    blocks = []  # (image, kind)
+    if slide.get("heading"):
+        blocks.append((text_block(slide["heading"], font(84), theme["text"]), "fixed"))
+
     pic = None
     if slide.get("emoji"):
         pic = emoji_image(slide["emoji"], int(slide.get("emoji_size", 420)))
-    elif image_file:
-        pic = Image.open(os.path.join(chapter["_dir"], image_file)).convert("RGBA")
-    if pic is not None:
-        if slide.get("big"):
-            pic.thumbnail((760, 600))
-            big = font(380)
-            bb = d.textbbox((0, 0), slide["big"], font=big)
-            d.text((520 - (bb[0] + bb[2]) / 2, y + 20 - bb[1]), slide["big"], font=big, fill=theme["accent"])
-            img.paste(pic, (960 + max(0, (760 - pic.width) // 2), y + 20), pic)
-            y += max(pic.height, 520)
-        else:
-            pic.thumbnail((900, 560))
-            img.paste(pic, ((W - pic.width) // 2, y), pic)
-            y += pic.height + 45
-    elif slide.get("big"):
-        size = int(slide.get("big_size", 360))
-        y = centered_ink(d, y + 20, slide["big"], font(size), theme["accent"],
-                         line_gap=slide.get("line_gap")) + 40
+    elif slide.get("image"):
+        pic = Image.open(os.path.join(chapter["_dir"], slide["image"])).convert("RGBA")
+    big = None
+    if slide.get("big"):
+        size = int(slide.get("big_size", 380 if pic is not None else 360))
+        big = ink_block(slide["big"], font(size), theme["accent"], line_gap=slide.get("line_gap"))
+    media = None
+    if pic is not None and big is not None:  # letter on the left, picture on the right
+        pic.thumbnail((700, 480))
+        big = _scaled(big, min(1.0, 480 / big.height, 600 / big.width))
+        h = max(pic.height, big.height)
+        media = Image.new("RGBA", (big.width + 160 + pic.width, h), (0, 0, 0, 0))
+        media.paste(big, (0, (h - big.height) // 2), big)
+        media.paste(pic, (big.width + 160, (h - pic.height) // 2), pic)
+    elif pic is not None:
+        pic.thumbnail((900, 520))
+        media = pic
+    elif big is not None:
+        media = big
+    if media is not None:
+        blocks.append((media, "media"))
 
-    if slide.get("word"):  # word with first letter coloured
-        word = slide["word"]
-        first = slide.get("first", word[0])
-        wf = font(int(slide.get("word_size", 130 if pic is not None else 230)))
-        if pic is None and not slide.get("big"):
-            y += 60
-        total_w = d.textlength(word, font=wf)
-        x = (W - total_w) / 2
-        d.text((x, y), word, font=wf, fill=theme["text"])
-        d.text((x, y), first, font=wf, fill=theme["accent"])
-        y += int(wf.size * 1.3)
-
+    if slide.get("word"):
+        wf = font(int(slide.get("word_size", 130 if media is not None else 230)))
+        blocks.append((word_block(slide["word"], slide.get("first"), wf, theme["text"], theme["accent"]),
+                       "word"))
     if slide.get("text"):
-        centered(d, max(y, 600), slide["text"], font(int(slide.get("text_size", 72))), theme["text"])
+        blocks.append((text_block(slide["text"], font(int(slide.get("text_size", 72))), theme["text"]), "text"))
+
+    blocks = [(b, k) for b, k in blocks if b is not None]
+    need = lambda: sum(b.height for b, _ in blocks) + gap * (len(blocks) - 1)
+    for kinds in (("media",), ("media", "word"), ("media", "word", "text")):
+        over = need() - (bottom - top)
+        if over <= 0:
+            break
+        part = sum(b.height for b, k in blocks if k in kinds)
+        k = max(0.4, 1 - over / max(1, part))
+        blocks = [(_scaled(b, k) if kk in kinds else b, kk) for b, kk in blocks]
+    y = top
+    if blocks and blocks[0][1] == "fixed":  # heading stays at the top, the rest is centred below it
+        b = blocks.pop(0)[0]
+        img.paste(b, ((W - b.width) // 2, y), b)
+        y += b.height + gap
+    rest = sum(b.height for b, _ in blocks) + gap * max(0, len(blocks) - 1)
+    y += max(0, (bottom - y - rest) // 2)
+    for b, _ in blocks:
+        img.paste(b, ((W - b.width) // 2, y), b)
+        y += b.height + gap
     return img
 
 
@@ -499,83 +581,103 @@ def _auto_order(mask, ox, oy, gw, gh):
     return ys, xs, np.zeros(len(xs), dtype=int), t_map[ys, xs], [np.array(pen, dtype=float)]
 
 
+_BOOK_STROKES = None
+
+
+def book_strokes(letter):
+    """Stroke paths for a letter, in the book's writing order (scripts/stroke_paths.yaml)."""
+    global _BOOK_STROKES
+    if _BOOK_STROKES is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stroke_paths.yaml")
+        _BOOK_STROKES = yaml.safe_load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    return _BOOK_STROKES.get(letter)
+
+
+def write_plan(letter, strokes):
+    """Glyph pixels with the stroke they belong to and their position (0..1) along it."""
+    mask_img, mask, ox, oy, gw, gh = _letter_mask(letter, 640, 300)
+    ys, xs, pix_step, pix_t, pens = _manual_order([{"path": p} for p in strokes], mask, ox, oy, gw, gh)
+    return mask_img, ox, oy, gw, gh, ys, xs, pix_step, pix_t, pens
+
+
 def write_slide_segments(slide, chapter, number, total, narrator, tmp, tag):
-    """Draw a letter stroke by stroke, timed to the narration of each step.
-    With `path`s in the steps, follow them; otherwise work out the order automatically."""
+    """Write a letter stroke by stroke, in the order the Class 1 book teaches.
+    Strokes come from the slide (`strokes`) or from scripts/stroke_paths.yaml."""
     letter = slide["write"]
-    steps = slide.get("steps") or [{"narration": slide.get("write_narration", "")}]
+    strokes = slide.get("strokes") or book_strokes(letter)
+    if not strokes:
+        raise SystemExit(f"No stroke order for {letter}: add it to scripts/stroke_order.yaml")
     img, d, theme = base_canvas(slide, chapter, number, total)
     if slide.get("heading"):
         centered(d, 160, slide["heading"], font(76), theme["text"])
-    mask_img, mask, ox, oy, gw, gh = _letter_mask(letter, 640, 300)
+    mask_img, ox, oy, gw, gh, ys, xs, pix_step, pix_t, pens = write_plan(letter, strokes)
     for yy in (oy, oy + gh * 0.37, oy + gh):
         d.line([(300, yy), (W - 300, yy)], fill="#D6CFC0", width=4)
     guide = Image.new("RGB", (W, H), "#E4DED0")
     img.paste(guide, (0, 0), mask_img.point(lambda v: 110 if v > 127 else 0))
     base = np.array(img)
 
-    if all("path" in st for st in steps):
-        ys, xs, pix_step, pix_t, pens = _manual_order(steps, mask, ox, oy, gw, gh)
-    else:  # automatic: one drawing step spread over all narration lines
-        ys, xs, _, t_all, pen_all = _auto_order(mask, ox, oy, gw, gh)
-        n = len(steps)
-        pix_step = np.minimum((t_all * n).astype(int), n - 1)
-        pix_t = t_all * n - pix_step
-        pen = pen_all[0]  # columns: x, y, t (0..1 over the whole letter)
-        pens = []
-        for i in range(n):
-            local = pen[(pen[:, 2] >= i / n) & (pen[:, 2] <= (i + 1) / n)]
-            pens.append(local[:, :2] if len(local) else pen[:1, :2])
+    # timing: each stroke gets time in proportion to its length (at least 0.7 s), with a short
+    # pen-lift between strokes; the whole drawing fills the narration, but never rushes.
+    mp3, length = narrator.say(slide.get("write_narration", ""), slide, default_len=4)
+    n = len(pens)
+    lens = np.array([max(1.0, float(np.sum(np.hypot(*np.diff(p, axis=0).T)))) if len(p) > 1 else 1.0
+                     for p in pens])
+    gap = 0.35
+    draw_time = max(length * 0.85, 1.1 * n + 1.5)
+    dur = np.maximum(0.7, (draw_time - gap * (n - 1)) * lens / lens.sum())
+    start = np.concatenate([[0.4], 0.4 + np.cumsum(dur + gap)[:-1]])
+    pix_time = start[pix_step] + pix_t * dur[pix_step]
+    total_t = max(length + float(slide.get("pause", 1.2)), float(start[-1] + dur[-1]) + 1.5)
+    n_frames = int(total_t * FPS)
+    order = np.argsort(pix_time)
+    sy, sx, st = ys[order], xs[order], pix_time[order]
 
     ink = np.array(Image.new("RGB", (1, 1), theme["accent"]))[0, 0]
-    done = base.copy()
-    segments = []
-    badge_font = font(60)
-    for si, st in enumerate(steps):
-        mp3, length = narrator.say(st.get("narration"), st, default_len=2.5)
-        pause = float(st.get("pause", 0.6))
-        n_frames = int((length + pause) * FPS)
-        draw_frames = max(1, int(min(length, max(1.2, length * 0.8)) * FPS))
-        sel = pix_step == si
-        sy, sx, st_t = ys[sel], xs[sel], pix_t[sel]
-        pen = pens[si] if len(pens[si]) else np.array([[ox, oy]], dtype=float)
-        label_np = None
-        if len(steps) > 1:
-            label = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ld = ImageDraw.Draw(label)
-            bx, by = pen[0]
-            ld.ellipse([bx - 42, by - 42, bx + 42, by + 42], fill=theme["band"])
-            num = str(si + 1)
-            ld.text((bx - ld.textlength(num, font=badge_font) / 2, by - 40), num, font=badge_font, fill="white")
-            label_np = np.array(label)
+    badge_font = font(56)
+    badges = []
+    for i, p in enumerate(pens):
+        lab = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lab)
+        ld.ellipse([18, 18, 102, 102], fill=theme["band"])
+        num = str(i + 1)
+        ld.text((60 - ld.textlength(num, font=badge_font) / 2, 26), num, font=badge_font, fill="white")
+        badges.append(np.array(lab))
 
-        def frames(sy=sy, sx=sx, st_t=st_t, draw_frames=draw_frames, n_frames=n_frames,
-                   pen=pen, label_np=label_np):
-            cur = done.copy()
-            yy, xx = np.ogrid[-16:17, -16:17]
-            dot = (xx * xx + yy * yy) <= 256
-            for f in range(n_frames):
-                t = min(1.0, (f + 1) / draw_frames)
-                on = st_t <= t
-                cur[sy[on], sx[on]] = ink
-                if label_np is not None:
-                    a = label_np[..., 3:4] / 255.0
-                    frame = (cur * (1 - a) + label_np[..., :3] * a).astype(np.uint8)
-                else:
-                    frame = cur.copy()
-                if t < 1.0:  # pencil tip
-                    px, py = pen[min(len(pen) - 1, int(t * (len(pen) - 1)))]
+    def frames():
+        cur = base.copy()
+        k = 0
+        yy, xx = np.ogrid[-16:17, -16:17]
+        dot = (xx * xx + yy * yy) <= 256
+        for f in range(n_frames):
+            t = f / FPS
+            k2 = np.searchsorted(st, t, side="right")
+            cur[sy[k:k2], sx[k:k2]] = ink
+            k = k2
+            frame = cur.copy()
+            i = int(np.searchsorted(start, t, side="right")) - 1
+            if 0 <= i < n and t <= start[i] + dur[i] + gap * 0.6:
+                p = pens[i]
+                frac = min(1.0, max(0.0, (t - start[i]) / dur[i]))
+                bx, by = p[0]  # stroke number beside where the stroke starts
+                bx, by = int(bx) - 60, int(by) - 60
+                b = badges[i]
+                h0, w0 = b.shape[:2]
+                if 0 <= by and by + h0 <= H and 0 <= bx and bx + w0 <= W:
+                    region = frame[by:by + h0, bx:bx + w0]
+                    a = b[..., 3:4] / 255.0
+                    region[:] = (region * (1 - a) + b[..., :3] * a).astype(np.uint8)
+                if frac < 1.0:  # pencil tip
+                    px, py = p[min(len(p) - 1, int(frac * (len(p) - 1)))]
                     px, py = int(px), int(py)
                     region = frame[py - 16:py + 17, px - 16:px + 17]
                     if region.shape[:2] == dot.shape:
                         region[dot] = (45, 45, 45)
-                yield frame
-            done[sy, sx] = ink
+            yield frame
 
-        out = os.path.join(tmp, f"{tag}_w{si}.mp4")
-        frames_segment(frames(), n_frames, mp3, length, pause, out)
-        segments.append(out)
-    return segments
+    out = os.path.join(tmp, f"{tag}_w.mp4")
+    frames_segment(frames(), n_frames, mp3, length, total_t - length, out)
+    return [out]
 
 
 # ------------------------------------------------------------------ build --

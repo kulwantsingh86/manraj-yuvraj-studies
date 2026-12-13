@@ -175,6 +175,12 @@ def oblique(name):
     return name[:-1] + "ੇ" if name.endswith("ਾ") else name
 
 
+# stroke order from the book's writing strips (scripts/stroke_order.yaml → stroke_paths.yaml)
+STROKES = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stroke_paths.yaml"),
+                              encoding="utf-8"))
+COUNT = {1: "ਇੱਕ", 2: "ਦੋ", 3: "ਤਿੰਨ", 4: "ਚਾਰ", 5: "ਪੰਜ", 6: "ਛੇ", 7: "ਸੱਤ", 8: "ਅੱਠ"}
+
+
 def letter_slides(x, theme):
     ch, name, ob = x["ch"], x["name"], oblique(x["name"])
     s = [dict(heading=name, big=ch, big_size=420, theme=theme,
@@ -193,17 +199,14 @@ def letter_slides(x, theme):
         s.append(sl)
         if x["example"]:
             w, e, part = x["example"]
-            s.append(dict(word=w, first=w[:w.index(part) + len(part)], emoji=e, theme=theme,
+            s.append(dict(word=w, first=ch, emoji=e, theme=theme,
                           text=f"{w} ਵਿੱਚ {name} ਹੈ।", text_size=64,
                           narration=f"ਜਿਵੇਂ {w}। {w} ਵਿੱਚ {name} ਆਉਂਦਾ ਹੈ।", pause=1.2))
-    if ch == "ੳ":
-        s.append(dict(heading="ਆਓ ਊੜਾ ਲਿਖੀਏ!", write=ch, theme="sky",
-                      steps=[dict(narration=n, path=p) for n, p in zip(OORHA_SAY, OORHA_STEPS)]))
-    else:
-        dot = " ਅਤੇ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ।" if ch in NEW else "।"
-        s.append(dict(heading=f"ਆਓ {name} ਲਿਖੀਏ!", write=ch, theme="sky",
-                      steps=[dict(narration=f"ਆਓ {name} ਲਿਖੀਏ। ਧਿਆਨ ਨਾਲ ਦੇਖੋ।"),
-                             dict(narration=f"ਇੰਜ ਬਣਦਾ ਹੈ {name}{dot} ਸ਼ਾਬਾਸ਼!", pause=1.0)]))
+    n = len(STROKES[ch])
+    dot = " ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ।" if ch in NEW else "।"
+    s.append(dict(heading=f"ਆਓ {name} ਲਿਖੀਏ!", write=ch, theme="sky",
+                  write_narration=(f"ਆਓ {name} ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ {COUNT[n]} ਤੱਕ{dot} "
+                                   f"ਇੰਜ ਬਣਦਾ ਹੈ {name}। ਸ਼ਾਬਾਸ਼!"), pause=1.0))
     return s
 
 
@@ -239,7 +242,7 @@ def chart_slides():
 def build_part(i, title, span, groups):
     slides = [dict(heading=f"ਪੈਂਤੀ ਅੱਖਰੀ — {title}", big=" ".join(groups[0][0].split()[:3]), big_size=300,
                    text=span, text_size=80,
-                   narration=(f"ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਮਨਰਾਜ ਯੁਵਰਾਜ ਸਟੱਡੀਜ਼ ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ। "
+                   narration=(f"ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! "
                               f"ਪੈਂਤੀ ਅੱਖਰੀ, {title}। ਅੱਜ ਆਪਾਂ {span} ਸਿੱਖਾਂਗੇ।"), pause=1)]
     t = 0
     for letters, qkey in groups:
@@ -265,12 +268,11 @@ def build_part(i, title, span, groups):
     last = groups[-1][0].split()[-1]
     chapter = dict(
         title=f"ਪੈਂਤੀ ਅੱਖਰੀ — {title}",
-        channel="Manraj Yuvraj Studies",
         theme="sunny",
         narration_language="pa",
         tts_engine="google",
         zoom=False,
-        youtube_title=f"ਪੈਂਤੀ ਅੱਖਰੀ {title}: {span} | Punjabi Alphabet for Kids | Class 1 | Manraj Yuvraj Studies",
+        youtube_title=f"ਪੈਂਤੀ ਅੱਖਰੀ {title}: {span} | Punjabi Alphabet for Kids | Class 1",
         youtube_description=(
             f"ਪੈਂਤੀ ਅੱਖਰੀ — {title} ({span})। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ, ਅੱਖਰ ਲਿਖਣ ਦਾ ਤਰੀਕਾ ਅਤੇ ਅਭਿਆਸ।\n"
             f"Learn the Gurmukhi alphabet ({first} to {last}) with picture words, step-by-step writing "
