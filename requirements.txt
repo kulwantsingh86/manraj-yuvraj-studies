@@ -1,0 +1,3 @@
+pyyaml>=6
+pillow>=10
+gtts>=2.5
