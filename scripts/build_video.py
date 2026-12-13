@@ -167,21 +167,79 @@ def render_slide(slide, chapter, number, total):
 
 # ------------------------------------------------------------------ audio --
 
-def make_audio(text, lang, path, voice=None, rate="-10%"):
+# ---- AI4Bharat Indic Parler-TTS (free, open source; Punjabi voices Divjot / Gurpreet) ----
+PARLER_MODEL = "ai4bharat/indic-parler-tts"
+PARLER_STYLE = ("{speaker} speaks in a warm, cheerful and gentle tone at a slow, clear pace, "
+                "like a kind teacher talking to small children. Very clear audio, close recording, "
+                "no background noise.")
+_parler = None
+
+
+def parler_say(text, speaker, path, style=None):
+    """Speak `text` sentence by sentence with Indic Parler-TTS; write a WAV file."""
+    global _parler
+    import re
+    import soundfile as sf
+    import torch
+    if _parler is None:
+        from parler_tts import ParlerTTSForConditionalGeneration
+        from transformers import AutoTokenizer
+        token = os.environ.get("HF_TOKEN")
+        torch.set_num_threads(os.cpu_count() or 4)
+        model = ParlerTTSForConditionalGeneration.from_pretrained(
+            PARLER_MODEL, token=token, low_cpu_mem_usage=True).eval()
+        _parler = (model, AutoTokenizer.from_pretrained(PARLER_MODEL, token=token),
+                   AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path),
+                   model.config.sampling_rate)
+        print("  Indic Parler-TTS loaded", file=sys.stderr)
+    model, tok, desc_tok, sr = _parler
+    desc = desc_tok((style or PARLER_STYLE).format(speaker=speaker), return_tensors="pt")
+    parts = [p for p in re.split(r"(?<=[।?!.])\s+", text.strip()) if p]
+    gap = np.zeros(int(sr * 0.3), dtype=np.float32)
+    chunks = []
+    with torch.inference_mode():
+        for i, sent in enumerate(parts):
+            torch.manual_seed(7)
+            prompt = tok(sent, return_tensors="pt")
+            audio = model.generate(input_ids=desc.input_ids, attention_mask=desc.attention_mask,
+                                   prompt_input_ids=prompt.input_ids,
+                                   prompt_attention_mask=prompt.attention_mask)
+            if i:
+                chunks.append(gap)
+            chunks.append(audio.cpu().numpy().squeeze().astype(np.float32))
+    audio = np.concatenate(chunks)
+    audio = audio / (float(np.max(np.abs(audio))) or 1.0) * 0.9
+    sf.write(path, audio, sr)
+
+
+def make_audio(text, lang, path, voice=None, rate="-10%", engine="edge", style=None):
+    """Write narration to `path` (no extension); return the file actually written."""
+    if engine == "parler":
+        try:
+            parler_say(text, voice or "Divjot", path + ".wav", style)
+            return path + ".wav"
+        except Exception as e:
+            print(f"  Indic Parler-TTS failed ({type(e).__name__}: {e}); using Google voice", file=sys.stderr)
+            voice = None
+        path_mp3 = path + ".mp3"
+        from gtts import gTTS
+        gTTS(text=text, lang=lang if lang != "pa" else "pa").save(path_mp3)
+        return path_mp3
+    path = path + ".mp3"
     voice = voice or VOICES.get(lang)
     if voice:
         try:
             import asyncio
             import edge_tts
             asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
-            return
+            return path
         except Exception as e:
             print(f"  edge-tts unavailable ({type(e).__name__}); using Google voice", file=sys.stderr)
     from gtts import gTTS
     for code in [lang, "hi"]:
         try:
             gTTS(text=text, lang=code, slow=False).save(path)
-            return
+            return path
         except Exception as e:
             print(f"  gTTS failed for lang={code}: {e}", file=sys.stderr)
     raise RuntimeError("Could not make narration audio")
@@ -203,11 +261,13 @@ class Narrator:
         if not text or self.no_audio:
             return None, float(slide.get("duration", default_len))
         self.n += 1
-        mp3 = os.path.join(self.tmp, f"a{self.n:03d}.mp3")
-        make_audio(text, slide.get("narration_language", self.chapter.get("narration_language", "pa")),
-                   mp3, voice=slide.get("voice", self.chapter.get("voice")),
-                   rate=self.chapter.get("voice_speed", "-10%"))
-        return mp3, duration(mp3)
+        base = os.path.join(self.tmp, f"a{self.n:03d}")
+        audio = make_audio(text, slide.get("narration_language", self.chapter.get("narration_language", "pa")),
+                           base, voice=slide.get("voice", self.chapter.get("voice")),
+                           rate=self.chapter.get("voice_speed", "-10%"),
+                           engine=self.chapter.get("tts_engine", "edge"),
+                           style=self.chapter.get("voice_style"))
+        return audio, duration(audio)
 
 
 AUDIO_OUT = ["-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "128k"]
