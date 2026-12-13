@@ -5,6 +5,8 @@ title: "ਪੈਂਤੀ ਅੱਖਰੀ — ਪਹਿਲੀ ਲਾਈਨ"
 channel: "Manraj Yuvraj Studies"
 theme: sunny                 # sunny | sky | leaf
 narration_language: pa       # pa = Punjabi, hi = Hindi, en = English
+voice: pa-IN-VaaniNeural     # female Punjabi voice (male: pa-IN-OjasNeural)
+voice_speed: "-10%"          # a little slower for small kids
 
 youtube_title: "ਪੰਜਾਬੀ ਅੱਖਰ ੳ ਅ ੲ ਸ ਹ | Class 1 Punjabi | Manraj Yuvraj Studies"
 youtube_description: |
