@@ -1,99 +1,114 @@
 name: Build lesson videos
 
+# Push: builds only the chapter folders that changed in that push.
+# Run workflow (manual): enter chapter folder names separated by commas, or "all".
 on:
   push:
     branches: [main]
     paths:
       - "chapters/**"
-      - "scripts/**"
-      - ".github/workflows/build-videos.yml"
   workflow_dispatch:
     inputs:
       chapter:
-        description: "Chapter folder name to build (leave empty to build all)"
-        required: false
-        default: ""
+        description: "Chapter folder(s) to build, comma separated (or: all)"
+        required: true
+        default: "all"
 
 permissions:
   contents: write   # needed to publish videos as release downloads
 
 jobs:
-  build:
+  pick:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    outputs:
+      list: ${{ steps.p.outputs.list }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-
-      - name: Install ffmpeg, Punjabi fonts and text shaping
+      - id: p
+        env:
+          INPUT: ${{ github.event.inputs.chapter }}
+          EVENT: ${{ github.event_name }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-freefont-ttf fonts-noto-core libraqm0
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess, glob
+          all_ch = sorted(os.path.basename(os.path.dirname(f)) for f in glob.glob("chapters/*/chapter.yaml"))
+          if os.environ["EVENT"] == "push":
+              out = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout
+              want = sorted({p.split("/")[1] for p in out.split() if p.startswith("chapters/") and p.count("/") >= 2})
+          else:
+              raw = os.environ.get("INPUT", "all").strip()
+              want = all_ch if raw in ("", "all") else [c.strip() for c in raw.split(",")]
+          want = [c for c in want if c in all_ch]
+          print("list=" + json.dumps(want))
+          PY
+
+  build:
+    needs: pick
+    if: needs.pick.outputs.list != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(needs.pick.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg, fonts (Punjabi + emoji) and text shaping
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-freefont-ttf fonts-noto-core fonts-noto-color-emoji libraqm0 >/dev/null
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install Python packages
-        run: pip install -r requirements.txt
+        run: pip install -q -r requirements.txt scikit-image scipy
 
-      - name: Model cache (Indic Parler-TTS)
+      - name: Does this chapter use the AI voices?
+        id: ai
+        run: |
+          if grep -qE "tts_engine: *(parler|vits)" chapters/${{ matrix.chapter }}/chapter.yaml; then echo "need=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Model cache (AI4Bharat voices)
+        if: steps.ai.outputs.need == '1'
         uses: actions/cache@v4
         with: {path: ~/.cache/huggingface, key: indic-parler-tts-v1}
 
-      - name: Install Indic Parler-TTS (free Punjabi voices Divjot / Gurpreet)
+      - name: Install AI4Bharat voices (Divjot / Gurpreet / VITS)
+        if: steps.ai.outputs.need == '1'
         run: |
           pip install -q torch torchaudio torchvision --index-url https://download.pytorch.org/whl/cpu
           pip freeze | grep -E '^(torch|torchaudio|torchvision)==' > cpu-pins.txt
           pip install -q -c cpu-pins.txt --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile "accelerate>=0.26.0"
           pip install -q -U "protobuf>=5.28" sentencepiece
 
-      - name: Pick chapters to build
-        id: pick
-        run: |
-          if [ -n "${{ github.event.inputs.chapter }}" ]; then
-            files="chapters/${{ github.event.inputs.chapter }}/chapter.yaml"
-          elif [ "${{ github.event_name }}" = "push" ] && \
-               ! git diff --name-only HEAD~1 HEAD | grep -q '^scripts/\|^\.github/' && \
-               git rev-parse HEAD~1 >/dev/null 2>&1; then
-            # only chapters changed in this push
-            files=$(git diff --name-only HEAD~1 HEAD | grep '^chapters/' | cut -d/ -f2 | sort -u \
-                    | while read c; do [ -f "chapters/$c/chapter.yaml" ] && echo "chapters/$c/chapter.yaml"; done)
-          else
-            files=$(ls chapters/*/chapter.yaml)
-          fi
-          echo "Building: $files"
-          echo "files=$(echo $files)" >> "$GITHUB_OUTPUT"
-
-      - name: Build videos
-        if: steps.pick.outputs.files != ''
+      - name: Build video
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}   # Indic Parler-TTS is gated on Hugging Face
-        run: python scripts/build_video.py ${{ steps.pick.outputs.files }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/build_video.py chapters/${{ matrix.chapter }}/chapter.yaml
 
-      - name: Upload videos
-        if: steps.pick.outputs.files != ''
+      - name: Upload video
         uses: actions/upload-artifact@v4
         with:
-          name: lesson-videos
+          name: video-${{ matrix.chapter }}
           path: output/
           retention-days: 30
 
-      - name: Publish videos as direct downloads (GitHub Releases)
-        if: steps.pick.outputs.files != ''
+      - name: Publish as direct download (GitHub Release)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for mp4 in output/*.mp4; do
-            slug=$(basename "$mp4" .mp4)
-            tag="lesson-$slug"
-            title=$(head -n 1 "output/$slug-description.txt")
-            files="$mp4 output/$slug-thumbnail.jpg output/$slug-description.txt"
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release upload "$tag" $files --clobber
-            else
-              gh release create "$tag" $files --title "$title" --notes-file "output/$slug-description.txt"
-            fi
-            echo "Direct link: https://github.com/${{ github.repository }}/releases/download/$tag/$slug.mp4"
-          done
+          slug=${{ matrix.chapter }}
+          tag="lesson-$slug"
+          title=$(head -n 1 "output/$slug-description.txt")
+          files="output/$slug.mp4 output/$slug-thumbnail.jpg output/$slug-description.txt"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" $files --clobber
+          else
+            gh release create "$tag" $files --title "$title" --notes-file "output/$slug-description.txt"
+          fi
+          echo "Direct link: https://github.com/${{ github.repository }}/releases/download/$tag/$slug.mp4"
