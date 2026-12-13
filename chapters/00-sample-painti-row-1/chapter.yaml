@@ -1,0 +1,44 @@
+# SAMPLE chapter — shows the format. Real chapters will follow the book's pages.
+# Copy this folder, rename it (e.g. 01-painti-row-1), and edit the text below.
+
+title: "ਪੈਂਤੀ ਅੱਖਰੀ — ਪਹਿਲੀ ਲਾਈਨ"
+channel: "Manraj Yuvraj Studies"
+theme: sunny                 # sunny | sky | leaf
+narration_language: pa       # pa = Punjabi, hi = Hindi, en = English
+
+youtube_title: "ਪੰਜਾਬੀ ਅੱਖਰ ੳ ਅ ੲ ਸ ਹ | Class 1 Punjabi | Manraj Yuvraj Studies"
+youtube_description: |
+  ਆਓ ਪੰਜਾਬੀ ਦੇ ਪਹਿਲੇ ਪੰਜ ਅੱਖਰ ਸਿੱਖੀਏ: ੳ ਅ ੲ ਸ ਹ
+  Learn the first row of the Gurmukhi alphabet (Painti Akhri) for Class 1 kids.
+
+slides:
+  - heading: "ਆਓ ਅੱਖਰ ਸਿੱਖੀਏ!"
+    big: "ੳ ਅ ੲ ਸ ਹ"
+    narration: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਬੱਚਿਓ! ਅੱਜ ਆਪਾਂ ਪੈਂਤੀ ਦੇ ਪਹਿਲੇ ਪੰਜ ਅੱਖਰ ਸਿੱਖਾਂਗੇ।"
+
+  - big: "ੳ"
+    text: "ੳ — ਉੱਲੂ"
+    narration: "ਇਹ ਹੈ ਊੜਾ। ਊੜੇ ਤੋਂ ਉੱਲੂ।"
+    # image: owl.png        # put a picture in this folder and un-comment
+
+  - big: "ਅ"
+    text: "ਅ — ਅਨਾਰ"
+    narration: "ਇਹ ਹੈ ਐੜਾ। ਐੜੇ ਤੋਂ ਅਨਾਰ।"
+
+  - big: "ੲ"
+    text: "ੲ — ਇੱਟ"
+    narration: "ਇਹ ਹੈ ਈੜੀ। ਈੜੀ ਤੋਂ ਇੱਟ।"
+
+  - big: "ਸ"
+    text: "ਸ — ਸੇਬ"
+    narration: "ਇਹ ਹੈ ਸੱਸਾ। ਸੱਸੇ ਤੋਂ ਸੇਬ।"
+
+  - big: "ਹ"
+    text: "ਹ — ਹਾਥੀ"
+    narration: "ਇਹ ਹੈ ਹਾਹਾ। ਹਾਹੇ ਤੋਂ ਹਾਥੀ।"
+
+  - heading: "ਸ਼ਾਬਾਸ਼!"
+    big: "ੳ ਅ ੲ ਸ ਹ"
+    text: "ਹੁਣ ਤੁਸੀਂ ਬੋਲੋ!"
+    narration: "ਸ਼ਾਬਾਸ਼ ਬੱਚਿਓ! ਹੁਣ ਮੇਰੇ ਨਾਲ ਬੋਲੋ। ੳ, ਅ, ੲ, ਸ, ਹ।"
+    pause: 3
