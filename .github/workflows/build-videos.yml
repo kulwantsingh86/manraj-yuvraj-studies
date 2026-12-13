@@ -15,7 +15,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write   # needed to publish videos as release downloads
 
 jobs:
   build:
@@ -66,3 +66,21 @@ jobs:
           name: lesson-videos
           path: output/
           retention-days: 30
+
+      - name: Publish videos as direct downloads (GitHub Releases)
+        if: steps.pick.outputs.files != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for mp4 in output/*.mp4; do
+            slug=$(basename "$mp4" .mp4)
+            tag="lesson-$slug"
+            title=$(head -n 1 "output/$slug-description.txt")
+            files="$mp4 output/$slug-thumbnail.jpg output/$slug-description.txt"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" $files --clobber
+            else
+              gh release create "$tag" $files --title "$title" --notes-file "output/$slug-description.txt"
+            fi
+            echo "Direct link: https://github.com/${{ github.repository }}/releases/download/$tag/$slug.mp4"
+          done
