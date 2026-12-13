@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Build a YouTube lesson video from a chapter.yaml file.
 
-Each slide becomes one picture (1920x1080) with spoken narration.
-The video length of a slide follows the length of its narration.
+Slide kinds
+  normal slide : heading / big / text / image + narration (one still picture)
+  write slide  : `write: "ੳ"` + `steps:` — the letter is drawn stroke by stroke,
+                 each step with its own narration, timed to the voice.
 
 Usage:
-    python scripts/build_video.py chapters/01-some-chapter/chapter.yaml
+    python scripts/build_video.py chapters/01-oorha/chapter.yaml
     python scripts/build_video.py --all
-    python scripts/build_video.py --all --no-audio     # quick test, silent
+    python scripts/build_video.py --all --no-audio     # quick silent test
 """
 import argparse
 import glob
@@ -16,18 +18,24 @@ import subprocess
 import sys
 import tempfile
 
+import numpy as np
 import yaml
 from PIL import Image, ImageDraw, ImageFont, features
 
 W, H = 1920, 1080
+FPS = 30
 OUT_DIR = "output"
 
 FONT_CANDIDATES = [
+    "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
     "fonts/NotoSansGurmukhi-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansGurmukhi-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansGurmukhi-Regular.ttf",
+    "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
+# The writing animation's stroke paths are traced on this font's letter shapes.
+WRITE_FONT = "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf"
 
 THEMES = {
     "sunny": {"bg": "#FFF6D5", "band": "#FFB830", "text": "#2B2B52", "accent": "#E8505B"},
@@ -35,16 +43,11 @@ THEMES = {
     "leaf":  {"bg": "#EAF8E6", "band": "#4CB963", "text": "#1E3A2A", "accent": "#D9480F"},
 }
 
-
-def find_font():
-    for path in FONT_CANDIDATES:
-        if os.path.exists(path):
-            if "Gurmukhi" not in path:
-                print(f"WARNING: no Gurmukhi font found, using {path}. "
-                      "Punjabi letters will not show correctly.", file=sys.stderr)
-            return path
-    sys.exit("No usable font found.")
-
+VOICES = {  # natural-sounding female voices (Microsoft Edge neural voices)
+    "pa": "pa-IN-VaaniNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "en": "en-IN-NeerjaNeural",
+}
 
 FONT_PATH = None
 LAYOUT = ImageFont.Layout.RAQM if features.check("raqm") else ImageFont.Layout.BASIC
@@ -52,9 +55,21 @@ if LAYOUT == ImageFont.Layout.BASIC:
     print("WARNING: libraqm missing; Gurmukhi vowel signs may be placed wrongly.", file=sys.stderr)
 
 
-def font(size):
-    return ImageFont.truetype(FONT_PATH, size, layout_engine=LAYOUT)
+def find_font():
+    for path in FONT_CANDIDATES:
+        if os.path.exists(path):
+            if "FreeSans" not in path:
+                print(f"NOTE: FreeSans Bold not found, using {path}. "
+                      "Install fonts-freefont-ttf for the intended look.", file=sys.stderr)
+            return path
+    sys.exit("No usable font found.")
 
+
+def font(size, path=None):
+    return ImageFont.truetype(path or FONT_PATH, size, layout_engine=LAYOUT)
+
+
+# ---------------------------------------------------------------- drawing --
 
 def wrap(draw, text, fnt, max_w):
     lines = []
@@ -72,7 +87,7 @@ def wrap(draw, text, fnt, max_w):
     return lines
 
 
-def centered(draw, y, text, fnt, fill, max_w=W - 200, spacing=1.25):
+def centered(draw, y, text, fnt, fill, max_w=W - 200, spacing=1.3):
     for line in wrap(draw, text, fnt, max_w):
         w = draw.textlength(line, font=fnt)
         draw.text(((W - w) / 2, y), line, font=fnt, fill=fill)
@@ -80,57 +95,77 @@ def centered(draw, y, text, fnt, fill, max_w=W - 200, spacing=1.25):
     return y
 
 
-def render_slide(slide, chapter, path, number, total):
-    theme = THEMES.get(slide.get("theme", chapter.get("theme", "sunny")), THEMES["sunny"])
+def centered_ink(draw, top, text, fnt, fill, gap=1.15):
+    """Centre each line horizontally; put the top of the ink at `top`. Returns bottom."""
+    y = top
+    for line in str(text).split("\n"):
+        bb = draw.textbbox((0, 0), line, font=fnt)
+        draw.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y - bb[1]), line, font=fnt, fill=fill)
+        y += int((bb[3] - bb[1]) * gap)
+    return y
+
+
+def theme_of(slide, chapter):
+    return THEMES.get(slide.get("theme", chapter.get("theme", "sunny")), THEMES["sunny"])
+
+
+def base_canvas(slide, chapter, number, total):
+    theme = theme_of(slide, chapter)
     img = Image.new("RGB", (W, H), theme["bg"])
     d = ImageDraw.Draw(img)
-
-    # top band with channel + chapter title
     d.rectangle([0, 0, W, 130], fill=theme["band"])
     d.text((60, 30), chapter.get("channel", "Manraj Yuvraj Studies"), font=font(52), fill="white")
     title = chapter.get("title", "")
     tw = d.textlength(title, font=font(52))
     d.text((W - 60 - tw, 30), title, font=font(52), fill="white")
-
-    y = 190
-    if slide.get("heading"):
-        y = centered(d, y, slide["heading"], font(80), theme["text"]) + 20
-
-    image_file = slide.get("image")
-    if image_file:
-        p = os.path.join(chapter["_dir"], image_file)
-        pic = Image.open(p).convert("RGBA")
-        pic.thumbnail((700, 520))
-        if slide.get("big"):
-            # letter on the left, picture on the right
-            d.text((560 - d.textlength(slide["big"], font=font(380)) / 2, y - 40),
-                   slide["big"], font=font(380), fill=theme["accent"])
-            img.paste(pic, (1000, y), pic)
-            y += 560
-        else:
-            img.paste(pic, ((W - pic.width) // 2, y), pic)
-            y += pic.height + 30
-    elif slide.get("big"):
-        y = centered(d, y - 30, slide["big"], font(360), theme["accent"], spacing=1.1)
-
-    if slide.get("text"):
-        centered(d, max(y, 700), slide["text"], font(72), theme["text"])
-
-    # page dots
     for i in range(total):
         cx = W / 2 + (i - (total - 1) / 2) * 34
         r = 10 if i == number else 7
         d.ellipse([cx - r, H - 50 - r, cx + r, H - 50 + r],
                   fill=theme["band"] if i == number else "#C8C8C8")
-    img.save(path)
+    return img, d, theme
 
 
-VOICES = {  # natural-sounding female voices (Microsoft Edge neural voices)
-    "pa": "pa-IN-VaaniNeural",
-    "hi": "hi-IN-SwaraNeural",
-    "en": "en-IN-NeerjaNeural",
-}
+def render_slide(slide, chapter, number, total):
+    img, d, theme = base_canvas(slide, chapter, number, total)
+    y = 175
+    if slide.get("heading"):
+        y = centered(d, y, slide["heading"], font(84), theme["text"]) + 10
 
+    image_file = slide.get("image")
+    if image_file:
+        pic = Image.open(os.path.join(chapter["_dir"], image_file)).convert("RGBA")
+        if slide.get("big"):
+            pic.thumbnail((760, 600))
+            big = font(380)
+            bb = d.textbbox((0, 0), slide["big"], font=big)
+            d.text((520 - (bb[0] + bb[2]) / 2, y + 20 - bb[1]), slide["big"], font=big, fill=theme["accent"])
+            img.paste(pic, (960, y), pic)
+            y += max(pic.height, 520)
+        else:
+            pic.thumbnail((900, 560))
+            img.paste(pic, ((W - pic.width) // 2, y), pic)
+            y += pic.height + 10
+    elif slide.get("big"):
+        size = int(slide.get("big_size", 360))
+        y = centered_ink(d, y + 20, slide["big"], font(size), theme["accent"]) + 40
+
+    if slide.get("word"):  # word with first letter coloured
+        word = slide["word"]
+        first = slide.get("first", word[0])
+        wf = font(130)
+        total_w = d.textlength(word, font=wf)
+        x = (W - total_w) / 2
+        d.text((x, y), word, font=wf, fill=theme["text"])
+        d.text((x, y), first, font=wf, fill=theme["accent"])
+        y += 170
+
+    if slide.get("text"):
+        centered(d, max(y, 600), slide["text"], font(int(slide.get("text_size", 72))), theme["text"])
+    return img
+
+
+# ------------------------------------------------------------------ audio --
 
 def make_audio(text, lang, path, voice=None, rate="-10%"):
     voice = voice or VOICES.get(lang)
@@ -141,13 +176,13 @@ def make_audio(text, lang, path, voice=None, rate="-10%"):
             asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
             return
         except Exception as e:
-            print(f"  edge-tts failed for voice={voice}: {e}; falling back to gTTS", file=sys.stderr)
+            print(f"  edge-tts unavailable ({type(e).__name__}); using Google voice", file=sys.stderr)
     from gtts import gTTS
     for code in [lang, "hi"]:
         try:
-            gTTS(text=text, lang=code, slow=True).save(path)
+            gTTS(text=text, lang=code, slow=False).save(path)
             return
-        except Exception as e:  # language not supported or network hiccup
+        except Exception as e:
             print(f"  gTTS failed for lang={code}: {e}", file=sys.stderr)
     raise RuntimeError("Could not make narration audio")
 
@@ -158,45 +193,210 @@ def duration(path):
     return float(out.stdout.strip())
 
 
+class Narrator:
+    def __init__(self, chapter, tmp, no_audio):
+        self.chapter, self.tmp, self.no_audio, self.n = chapter, tmp, no_audio, 0
+
+    def say(self, text, slide, default_len=3.0):
+        """Return (mp3 path or None, length in seconds)."""
+        text = (text or "").strip()
+        if not text or self.no_audio:
+            return None, float(slide.get("duration", default_len))
+        self.n += 1
+        mp3 = os.path.join(self.tmp, f"a{self.n:03d}.mp3")
+        make_audio(text, slide.get("narration_language", self.chapter.get("narration_language", "pa")),
+                   mp3, voice=slide.get("voice", self.chapter.get("voice")),
+                   rate=self.chapter.get("voice_speed", "-10%"))
+        return mp3, duration(mp3)
+
+
+AUDIO_OUT = ["-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "128k"]
+VIDEO_OUT = ["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+
+
+def audio_input(mp3, length, pause):
+    if mp3:
+        return ["-i", mp3], ["-af", f"apad=pad_dur={pause + 1}"]
+    return ["-f", "lavfi", "-t", f"{length + pause:.2f}", "-i", "anullsrc=r=44100:cl=stereo"], []
+
+
+def still_segment(png, mp3, length, pause, out, zoom=False):
+    total = length + pause
+    a_in, a_f = audio_input(mp3, length, pause)
+    vf = ["-vf", "scale=3840:2160,zoompan=z='min(1+0.0003*on,1.04)':x='iw/2-(iw/zoom/2)':"
+          f"y='ih/2-(ih/zoom/2)':d={int(total * FPS) + 5}:s={W}x{H}:fps={FPS}"] if zoom else []
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", png,
+           *a_in, *vf, *a_f, "-t", f"{total:.2f}", *VIDEO_OUT, "-tune", "stillimage", *AUDIO_OUT, out]
+    subprocess.run(cmd, check=True)
+
+
+def frames_segment(frames_iter, n_frames, mp3, length, pause, out):
+    a_in, a_f = audio_input(mp3, length, pause)
+    total = n_frames / FPS
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *a_in, *a_f, "-t", f"{total:.2f}",
+           *VIDEO_OUT, *AUDIO_OUT, out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for fr in frames_iter:
+        p.stdin.write(fr.tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError("ffmpeg failed")
+
+
+# ------------------------------------------------------ writing animation --
+
+def write_slide_segments(slide, chapter, number, total, narrator, tmp, tag):
+    """Draw a letter stroke by stroke. Stroke paths are in 0..1 letter-box coordinates."""
+    letter = slide["write"]
+    steps = slide["steps"]
+    img, d, theme = base_canvas(slide, chapter, number, total)
+    if slide.get("heading"):
+        centered(d, 160, slide["heading"], font(76), theme["text"])
+
+    # letter mask (from the font) placed in the middle
+    size = 640
+    wf = ImageFont.truetype(WRITE_FONT if os.path.exists(WRITE_FONT) else FONT_PATH, size,
+                            layout_engine=LAYOUT)
+    bb = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), letter, font=wf)
+    gw, gh = bb[2] - bb[0], bb[3] - bb[1]
+    ox, oy = (W - gw) // 2, 300
+    mask_img = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask_img).text((ox - bb[0], oy - bb[1]), letter, font=wf, fill=255)
+    mask = np.array(mask_img) > 127
+
+    # writing lines behind the letter + faint guide letter
+    for yy in (oy, oy + gh * 0.37, oy + gh):
+        d.line([(300, yy), (W - 300, yy)], fill="#D6CFC0", width=4)
+    guide = Image.new("RGB", (W, H), "#E4DED0")
+    img.paste(guide, (0, 0), mask_img.point(lambda v: 110 if v > 127 else 0))
+    base = np.array(img)
+
+    # assign every letter pixel to the nearest point of the stroke paths -> "time"
+    pts, owner = [], []
+    for si, st in enumerate(steps):
+        path = np.array(st["path"], dtype=float)
+        path[:, 0] = ox + path[:, 0] * gw
+        path[:, 1] = oy + path[:, 1] * gh
+        dense = []
+        for a, b in zip(path[:-1], path[1:]):
+            n = max(2, int(np.hypot(*(b - a)) / 4))
+            dense.extend(a + (b - a) * t for t in np.linspace(0, 1, n, endpoint=False))
+        dense.append(path[-1])
+        pts.extend(dense)
+        owner.extend((si, k / max(1, len(dense) - 1)) for k in range(len(dense)))
+    pts = np.array(pts)
+    ys, xs = np.nonzero(mask)
+    owner_step = np.array([o[0] for o in owner])
+    owner_t = np.array([o[1] for o in owner])
+    # distance from each pixel to each stroke; take the EARLIEST stroke that is
+    # almost as close as the nearest one, so crossings don't leave notches
+    n_steps = len(steps)
+    best_d = np.full((n_steps, len(xs)), np.inf)
+    best_i = np.zeros((n_steps, len(xs)), dtype=int)
+    for si in range(n_steps):
+        idx = np.nonzero(owner_step == si)[0]
+        sp = pts[idx]
+        for c in range(0, len(xs), 20000):
+            dx = xs[c:c + 20000, None] - sp[None, :, 0]
+            dy = ys[c:c + 20000, None] - sp[None, :, 1]
+            dd = dx * dx + dy * dy
+            k = np.argmin(dd, axis=1)
+            best_d[si, c:c + 20000] = np.sqrt(dd[np.arange(len(k)), k])
+            best_i[si, c:c + 20000] = idx[k]
+    # a pixel belongs to the EARLIEST stroke whose band it lies inside
+    # (radius ~ half the pen width); otherwise to the nearest stroke
+    radius = float(slide.get("stroke_radius", 0.065)) * gh
+    inside = best_d <= radius
+    pix_step = np.where(inside.any(axis=0), np.argmax(inside, axis=0), np.argmin(best_d, axis=0))
+    chosen = best_i[pix_step, np.arange(len(xs))]
+    pix_t = owner_t[chosen]
+
+    ink = np.array(Image.new("RGB", (1, 1), theme["accent"]))[0, 0]
+    done = base.copy()
+    segments = []
+    badge_font = font(60)
+    for si, st in enumerate(steps):
+        mp3, length = narrator.say(st.get("narration"), st, default_len=2.5)
+        pause = float(st.get("pause", 0.6))
+        n_frames = int((length + pause) * FPS)
+        draw_frames = max(1, int(min(length, max(1.2, length * 0.8)) * FPS))
+        sel = pix_step == si
+        sy, sx, st_t = ys[sel], xs[sel], pix_t[sel]
+        path = np.array(st["path"], dtype=float)
+        label = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(label)
+        bx, by = ox + path[0, 0] * gw, oy + path[0, 1] * gh
+        ld.ellipse([bx - 42, by - 42, bx + 42, by + 42], fill=theme["band"])
+        num = str(si + 1)
+        ld.text((bx - ld.textlength(num, font=badge_font) / 2, by - 40), num, font=badge_font, fill="white")
+        label_np = np.array(label)
+        alpha = label_np[..., 3:4] / 255.0
+
+        idx_s = np.nonzero(owner_step == si)[0]
+
+        def frames(sy=sy, sx=sx, st_t=st_t, draw_frames=draw_frames, n_frames=n_frames, idx_s=idx_s):
+            cur = done.copy()
+            for f in range(n_frames):
+                t = min(1.0, (f + 1) / draw_frames)
+                on = st_t <= t
+                cur[sy[on], sx[on]] = ink
+                frame = (cur * (1 - alpha) + label_np[..., :3] * alpha).astype(np.uint8)
+                if t < 1.0:  # pencil tip, on the centre line of the stroke
+                    k = idx_s[np.argmin(np.abs(owner_t[idx_s] - t))]
+                    px, py = int(pts[k, 0]), int(pts[k, 1])
+                    yy, xx = np.ogrid[-16:17, -16:17]
+                    dot = (xx * xx + yy * yy) <= 256
+                    region = frame[py - 16:py + 17, px - 16:px + 17]
+                    if region.shape[:2] == dot.shape:
+                        region[dot] = (45, 45, 45)
+                yield frame
+            done[sy, sx] = ink
+
+        out = os.path.join(tmp, f"{tag}_w{si}.mp4")
+        frames_segment(frames(), n_frames, mp3, length, pause, out)
+        segments.append(out)
+    return segments
+
+
+# ------------------------------------------------------------------ build --
+
 def build(chapter_file, no_audio=False):
     with open(chapter_file, encoding="utf-8") as f:
         chapter = yaml.safe_load(f)
     chapter["_dir"] = os.path.dirname(chapter_file)
     slug = os.path.basename(chapter["_dir"])
     slides = chapter["slides"]
-    lang = chapter.get("narration_language", "pa")
     os.makedirs(OUT_DIR, exist_ok=True)
     print(f"Building {slug}: {len(slides)} slides")
 
     with tempfile.TemporaryDirectory() as tmp:
+        narrator = Narrator(chapter, tmp, no_audio)
         parts = []
         for i, slide in enumerate(slides):
-            png = os.path.join(tmp, f"s{i:03d}.png")
-            mp4 = os.path.join(tmp, f"s{i:03d}.mp4")
-            render_slide(slide, chapter, png, i, len(slides))
-            if i == 0:
-                Image.open(png).convert("RGB").resize((1280, 720)).save(
-                    os.path.join(OUT_DIR, f"{slug}-thumbnail.jpg"), quality=90)
-
-            pause = float(slide.get("pause", 1.0))
-            narration = (slide.get("narration") or "").strip()
-            if narration and not no_audio:
-                mp3 = os.path.join(tmp, f"s{i:03d}.mp3")
-                make_audio(narration, slide.get("narration_language", lang), mp3,
-                           voice=slide.get("voice", chapter.get("voice")),
-                           rate=chapter.get("voice_speed", "-10%"))
-                length = duration(mp3) + pause
-                cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png, "-i", mp3,
-                       "-af", f"apad=pad_dur={pause}", "-t", f"{length:.2f}"]
+            tag = f"s{i:03d}"
+            if slide.get("write"):
+                if slide.get("narration"):
+                    intro = dict(slide, text=None)
+                    png = os.path.join(tmp, f"{tag}.png")
+                    render_slide({**intro, "big": slide["write"]}, chapter, i, len(slides)).save(png)
+                    mp3, length = narrator.say(slide["narration"], slide)
+                    out = os.path.join(tmp, f"{tag}_intro.mp4")
+                    still_segment(png, mp3, length, 0.5, out)
+                    parts.append(out)
+                parts += write_slide_segments(slide, chapter, i, len(slides), narrator, tmp, tag)
             else:
-                length = float(slide.get("duration", 3 if no_audio else 4))
-                cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png,
-                       "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", f"{length:.2f}"]
-            cmd += ["-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
-                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "128k", mp4]
-            subprocess.run(cmd, check=True)
-            parts.append(mp4)
-            print(f"  slide {i + 1}/{len(slides)} done ({length:.1f}s)")
+                png = os.path.join(tmp, f"{tag}.png")
+                render_slide(slide, chapter, i, len(slides)).save(png)
+                if i == 0:
+                    Image.open(png).resize((1280, 720)).save(
+                        os.path.join(OUT_DIR, f"{slug}-thumbnail.jpg"), quality=90)
+                mp3, length = narrator.say(slide.get("narration"), slide)
+                out = os.path.join(tmp, f"{tag}.mp4")
+                still_segment(png, mp3, length, float(slide.get("pause", 1.0)), out,
+                              zoom=bool(slide.get("image")) and chapter.get("zoom", True))
+                parts.append(out)
+            print(f"  slide {i + 1}/{len(slides)} done")
 
         listing = os.path.join(tmp, "list.txt")
         with open(listing, "w") as f:
@@ -205,11 +405,10 @@ def build(chapter_file, no_audio=False):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
                         "-i", listing, "-c", "copy", "-movflags", "+faststart", out], check=True)
 
-    # text for the YouTube description box
     with open(os.path.join(OUT_DIR, f"{slug}-description.txt"), "w", encoding="utf-8") as f:
         f.write(chapter.get("youtube_title", chapter.get("title", slug)) + "\n\n")
         f.write(chapter.get("youtube_description", "").strip() + "\n")
-    print(f"Done: {out}")
+    print(f"Done: {out} ({duration(out):.1f}s)")
 
 
 def main():
