@@ -273,6 +273,14 @@ NUM_HI = {0: "शून्य", 1: "एक", 2: "दो", 3: "तीन", 4: "�
 NUM_EN = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 0: "Zero",
           10: "Ten"}
 
+_HI100 = """शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे सौ""".split()
+NUM_HI.update({i: w for i, w in enumerate(_HI100)})
+_ONES = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen".split()
+_TENS = "_ _ Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety".split()
+for _i in range(100):
+    NUM_EN.setdefault(_i, _ONES[_i] if _i < 20 else _TENS[_i // 10] + ("" if _i % 10 == 0 else " " + _ONES[_i % 10]))
+NUM_EN[100] = "Hundred"
+
 
 def hands(n):
     """Fingers for n (1-10) as one or two hands."""
@@ -727,8 +735,584 @@ def ch6():
                h="Project Work", rows=[["🌱*1", "→", "🪴*1", "→", "🍅*3"]], theme="sunny"))
     return chapter(6, "Vegetable Farm", "सब्ज़ियों का खेत", s, "Lina's Family", "बीस तक जोड़ना और घटाना, और कहानी वाले सवाल")
 
+# ---------------------------------------------------------------- chapter 7
+def ch7():
+    s = []
+    fam = ["sz:👴:200", "sz:👵:185", "sz:👨:215", "sz:👩:195", "sz:🧔:260", "sz:👱:205", "sz:👦:150", "sz:👧:130",
+           "sz:🧒:120", "sz:👶:90"]
+    s.append(S("यह लीना है। वह अपने दादा-दादी, मम्मी-पापा और भाई शानबोर के साथ गाँव में रहती है। पास में उसके चाचा, चाची और "
+               "भाई-बहन भी रहते हैं। फ़ोटो खिंचवाते समय लीना स्टूल पर खड़ी हो गई — ताकि वह लंबी दिखे!",
+               h="Lina's Family", rows=[fam[:5], fam[5:]], theme="sunny"))
+    s += QA("How many members are there in Lina's family?", [fam], "लीना के परिवार में कितने लोग हैं? गिनो।",
+            "एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ, दस। लीना के परिवार में दस लोग हैं।",
+            arows=[fam, ["T:10"]], theme="sunny")
+    s += QA("Who is the tallest?", [fam], "सबसे लंबा कौन है?",
+            "दाढ़ी वाले चाचा सबसे लंबे हैं। और सबसे छोटा — गोद वाला बच्चा।",
+            arows=[["sz:🧔:300", "tick", "gap", "sz:👶:90"], ["t:tallest", "sp:300", "t:shortest"]], theme="sunny")
+    s.append(S("लंबा और छोटा — ऊँचाई की तुलना। पापा, मम्मी से लंबे हैं। मम्मी, पापा से छोटी हैं। "
+               "मम्मी लीना से लंबी हैं, पर पापा से छोटी।",
+               h="Tall and Short", rows=[["sz:👨:260", "sz:👩:220", "sz:👧:150"], ["t:taller", "sp:60", "t:shorter"]],
+               theme="sky"))
+    # near / far
+    road = [["cap:🏠:house", "sp:40", "cap:🏪:shop", "sp:420", "cap:🏫:school"]]
+    s.append(S("पास और दूर। लीना का घर पहाड़ी पर है। देखो — घर के पास दुकान है, और स्कूल दूर है।",
+               h="Near and Far", rows=road, theme="leaf"))
+    s += QA("Which is nearest to the shop? Which is farthest from the school?", road,
+            "दुकान के सबसे पास क्या है? और स्कूल से सबसे दूर क्या है?",
+            "घर, दुकान के सबसे पास है। और घर ही स्कूल से सबसे दूर है।",
+            arows=[["cap:🏠:house", "tick", "cap:🏪:shop", "sp:300", "cap:🏫:school"], ["t:near", "sp:500", "t:far"]])
+    road2 = [["cap:🧒:child", "sp:30", "cap:🚌:bus", "sp:450", "cap:🏫:school"]]
+    s += QA("The child is near the ...? far from the ...?", road2, "बच्चा किसके पास है, और किससे दूर?",
+            "बच्चा बस के पास है, और स्कूल से दूर।", arows=road2 + [["t:near the bus", "sp:120", "t:far from the school"]])
+    s.append(S("क्या आप जानते हो? दुनिया की सबसे ऊँची मूर्ति हमारे देश में है — स्टैच्यू ऑफ़ यूनिटी। यह गुजरात में है, "
+               "सरदार वल्लभभाई पटेल की मूर्ति।",
+               h="Statue of Unity", rows=[["flag"], ["T:Tallest statue"], ["t:Gujarat, India"]], theme="sunny"))
+    # longest / shortest / thickest / thinnest
+    s.append(S("अब लंबाई देखेंगे — सबसे लंबा, सबसे छोटा, सबसे मोटा और सबसे पतला।",
+               h="Longest, Shortest", rows=[["rod:700:40:#f1c40f"], ["rod:420:40:#3498db"], ["rod:200:40:#e74c3c"]],
+               theme="sky"))
+    pens = [["rod:520:34:#f1c40f"], ["rod:760:34:#2ecc71"], ["rod:330:34:#e74c3c"]]
+    s += QA("Tick the longest pencil.", pens, "कौन-सी पेंसिल सबसे लंबी है?",
+            "हरी पेंसिल सबसे लंबी है। लाल सबसे छोटी।",
+            arows=[["rod:520:34:#f1c40f"], ["rod:760:34:#2ecc71", "tick"], ["rod:330:34:#e74c3c"]], theme="sky")
+    plaits = [["vrod:260:46:#5d4037", "sp:80", "vrod:470:46:#5d4037", "sp:80", "vrod:360:46:#5d4037"]]
+    s += QA("Tick the longest plait.", plaits, "किसकी चोटी सबसे लंबी है?", "बीच वाली चोटी सबसे लंबी है।",
+            arows=[["vrod:260:46:#5d4037", "sp:80", "vrod:470:46:#5d4037", "tick", "vrod:360:46:#5d4037"]], theme="sky")
+    veg = [["cap:🌶️:chilli", "gap", "rod:620:110:#8bc34a"], ["sp:300", "t:bottle gourd"]]
+    s += QA("Tick the shortest.", veg, "मिर्ची और लौकी — कौन छोटी है?", "मिर्ची सबसे छोटी है। लौकी बहुत लंबी होती है।",
+            arows=[["cap:🌶️:chilli", "tick", "rod:620:110:#8bc34a"]], theme="sky")
+    shirts = [["sz:👕:260", "sz:👕:200", "sz:👕:120"]]
+    s += QA("Tick the shortest shirt.", shirts, "कौन-सी कमीज़ सबसे छोटी है?", "सबसे छोटी कमीज़ — आख़िरी वाली।",
+            arows=[["sz:👕:260", "sz:👕:200", "sz:👕:120", "tick"]], theme="sky")
+    books = [["rod:420:40:#e74c3c"], ["rod:420:120:#3498db"], ["rod:420:70:#2ecc71"]]
+    s += QA("Tick the thickest book.", books, "कौन-सी किताब सबसे मोटी है?", "नीली किताब सबसे मोटी है।",
+            arows=[["rod:420:40:#e74c3c"], ["rod:420:120:#3498db", "tick"], ["rod:420:70:#2ecc71"]], theme="leaf")
+    trees = [["vrod:420:110:#795548", "sp:90", "vrod:420:30:#795548", "sp:90", "vrod:420:65:#795548"]]
+    s += QA("Tick the thinnest tree.", trees, "कौन-सा पेड़ का तना सबसे पतला है?", "बीच वाला तना सबसे पतला है।",
+            arows=[["vrod:420:110:#795548", "sp:90", "vrod:420:30:#795548", "tick", "vrod:420:65:#795548"]], theme="leaf")
+    candles = [["vrod:300:80:#f8bbd0", "sp:90", "vrod:300:36:#f8bbd0", "sp:90", "vrod:300:130:#f8bbd0"]]
+    s += QA("Tick the thinnest candle.", candles, "कौन-सी मोमबत्ती सबसे पतली है?", "बीच वाली मोमबत्ती सबसे पतली।",
+            arows=[["vrod:300:80:#f8bbd0", "sp:90", "vrod:300:36:#f8bbd0", "tick", "vrod:300:130:#f8bbd0"]], theme="leaf")
+    s += QA("Draw a stick longer than this. Draw a rope shorter than this.", [["rod:360:30:#795548"], ["rod:500:18:#9e9e9e"]],
+            "इस छड़ी से लंबी छड़ी बनाओ। और इस रस्सी से छोटी रस्सी बनाओ।",
+            "लंबी छड़ी — दिए गए से आगे तक खींचो। छोटी रस्सी — पहले ही रोक दो।",
+            arows=[["rod:360:30:#795548"], ["rod:600:30:#795548", "tick"], ["rod:500:18:#9e9e9e"], ["rod:260:18:#9e9e9e", "tick"]])
+    # handspan
+    s.append(S("दादी, चित्रा का स्वेटर बुन रही हैं। वह बित्ते से नापती हैं — अँगूठे से छोटी उँगली तक हाथ फैलाकर। "
+               "इसे हैंडस्पैन कहते हैं। छोटी चीज़ें हम उँगलियों से नापते हैं।",
+               h="Handspan", rows=[["emoji:🖐️", "gap", "emoji:🧶"]], theme="sunny"))
+    s.append(S("अपने बित्ते से नापो — मेज़, बस्ता, ब्लैकबोर्ड, गणित की किताब, अपनी बाँह। हर एक कितने बित्ते का है? "
+               "पेन और रबर बित्ते से छोटे हैं — इन्हें उँगलियों से नापो।",
+               h="Measure with handspans", rows=[["cap:🪑:table", "cap:🎒:bag", "cap:📘:book", "cap:✏️:pen"]], theme="sunny"))
+    for nm, e, a, hi in (("bottle", "#cylinder/#4fc3f7", 0, "बोतल"), ("pencil", "✏️", 1, "पेंसिल"), ("friend's nose", "👃", 1, "दोस्त की नाक"),
+                         ("leg", "🦵", 0, "टाँग"), ("key", "🔑", 1, "चाबी")):
+        s += QA("Handspan or fingers?", [[f"cap:{e}:{nm}"]], f"{hi} — बित्ते से नापोगे या उँगलियों से?",
+                f"{hi} — " + ("बड़ी है, तो बित्ते से।" if a == 0 else "छोटी है, तो उँगलियों से।"),
+                opts=["Handspan", "Fingers"], ans=a, think=2.0, theme="sunny")
+    s.append(S("पैरों से भी नाप सकते हैं — एक पैर के आगे दूसरा पैर रखकर। अपनी सीट से दरवाज़े तक, कितने क़दम?",
+               h="Footspan", rows=[["emoji:🦶", "→", "cap:🚪:door"]], theme="sunny"))
+    # heavy / light
+    s.append(S("भारी और हल्का। जिसे उठाने में ज़्यादा ज़ोर लगे, वह भारी है।", h="Heavier, Lighter",
+               rows=[["emoji:🍉", "gap", "emoji:🍓"], ["t:heavier", "sp:120", "t:lighter"]], theme="leaf"))
+    for h, a, b, an, q, ex in (
+            ("Which is heavier?", "cap:🪣:bucket", "cap:☕:mug", 0, "बाल्टी या मग — कौन भारी?", "पानी से भरी बाल्टी भारी है।"),
+            ("Which is heavier?", "cap:🍉:watermelon", "cap:🍊:orange", 0, "तरबूज़ या संतरा — कौन भारी?", "तरबूज़ भारी है।"),
+            ("Which is lighter?", "cap:🧂:salt", "cap:🌾:rice bag", 0, "नमक का पैकेट या चावल की बोरी — कौन हल्का?",
+             "नमक का पैकेट हल्का है।"),
+            ("Which is lighter?", "cap:🎒:school bag", "cap:#cylinder/#4fc3f7:bottle", 1, "स्कूल बैग या पानी की बोतल — कौन हल्की?",
+             "बोतल हल्की है।"),
+            ("Colour the heavier one.", "cap:🧺:empty basket", "pos:🐈:inside:🧺", 1, "ख़ाली टोकरी या बिल्ली वाली टोकरी?",
+             "बिल्ली वाली टोकरी भारी है।"),
+            ("Colour the heavier one.", "cap:🥛:glass", "cap:#cylinder/#4fc3f7:big bottle", 1, "गिलास या बड़ी बोतल?", "बड़ी बोतल भारी है।"),
+            ("Colour the heavier one.", "cap:🛏️:quilt", "cap:#rect/#fff176:sponge", 0, "रज़ाई या स्पंज?", "रज़ाई भारी है।"),
+            ("Colour the lighter one.", "cap:🥥:coconut", "cap:🍋:lemon", 1, "नारियल या नींबू — कौन हल्का?", "नींबू हल्का है।"),
+            ("Colour the lighter one.", "cap:⚾:small ball", "cap:🏀:big ball", 0, "छोटी गेंद या बड़ी गेंद?", "छोटी गेंद हल्की है।"),
+            ("Colour the lighter one.", "cap:🧺:empty basket", "pos:🥕:inside:🧺", 0,
+             "ख़ाली टोकरी या सब्ज़ियों से भरी टोकरी?", "ख़ाली टोकरी हल्की है।")):
+        s += QA(h, [[a, "sp:160", b]], q, ex,
+                arows=[[a, "tick", "sp:60", b]] if an == 0 else [[a, "sp:160", b, "tick"]], think=2.0, theme="leaf")
+    # capacity
+    s.append(S("किसमें ज़्यादा पानी आता है? बाल्टी को भरने के लिए कितने जग लगेंगे? कितने गिलास? "
+               "जिस बर्तन में ज़्यादा पानी आता है, वह ज़्यादा भरता है।",
+               h="Which holds more?", rows=[["cap:🪣:bucket", "=", "T:? ", "cap:🫖:jugs"]], theme="sky"))
+    for a, b, an, q, ex in (("cap:🪣:bucket", "cap:☕:mug", 0, "बाल्टी या मग?", "बाल्टी में ज़्यादा पानी आता है।"),
+                            ("cap:☕:cup", "cap:🥛:glass", 1, "कप या गिलास?", "गिलास में ज़्यादा।"),
+                            ("sz:🍲:260", "sz:🍲:130", 0, "बड़ा पतीला या छोटा पतीला?", "बड़े पतीले में ज़्यादा।"),
+                            ("cap:🥣:small bowl", "cap:#cylinder/#4fc3f7:bottle", 1, "छोटी कटोरी या बोतल?", "बोतल में ज़्यादा।"),
+                            ("cap:🧴:small bottle", "cap:🫖:kettle", 1, "छोटी बोतल या केतली?", "केतली में ज़्यादा।")):
+        s += QA("Which holds more?", [[a, "sp:160", b]], q, ex,
+                arows=[[a, "tick", "sp:60", b]] if an == 0 else [[a, "sp:160", b, "tick"]], think=2.0, theme="sky")
+    s.append(S("कितना पानी चाहिए? दाँत साफ़ करने के लिए — एक मग। नहाने के लिए — एक बाल्टी, पूरी टंकी नहीं। "
+               "दो गिलास नींबू पानी के लिए — एक जग। पौधे को पानी देने के लिए — एक मग। पानी बचाओ!",
+               h="How much water do we need?",
+               rows=[["cap:🪥:brushing", "→", "cap:☕:mug", "sp:120", "cap:🛁:bathing", "→", "cap:🪣:bucket"],
+                     ["cap:🍋:lemon water", "→", "cap:🫖:jug", "sp:120", "cap:🪴:plant", "→", "cap:☕:mug"]], pause=2, theme="sky"))
+    s.append(S("प्रोजेक्ट — काग़ज़ की पट्टियाँ काटो, छोटी और लंबी। घर के बर्तनों में पानी भरकर देखो — किसमें ज़्यादा आता है।",
+               h="Project Work", rows=[["rod:200:40:#e74c3c", "rod:400:40:#3498db", "rod:600:40:#2ecc71"]], theme="sunny"))
+    return chapter(7, "Lina's Family", "लीना का परिवार", s, "Fun with Numbers",
+                   "लंबा-छोटा, पास-दूर, मोटा-पतला, भारी-हल्का और ज़्यादा-कम भरना")
 
-CHAPTERS = {1: ch1, 2: ch2, 3: ch3, 4: ch4, 5: ch5, 6: ch6}
+
+# ---------------------------------------------------------------- chapter 8
+def tens(n, how="bundle"):
+    t, o = divmod(n, 10)
+    r = [f"bundle:{t}"] if t else []
+    if o:
+        r.append(f"stick:{o}")
+    return r
+
+
+def ch8():
+    s = []
+    s.append(S("सिमरन संतरे डिब्बों में रख रही थी। एक डिब्बे में दस संतरे आते हैं। उसके पास बाईस संतरे थे। "
+               "उसने दो डिब्बे भरे — दस और दस, बीस। और दो संतरे बच गए। बीस और दो — बाईस।",
+               h="Fun with Numbers", rows=[["🍊*22"], ["frame:22", "=", "T:22"]], theme="sunny"))
+    s.append(S("दस-दस के समूह बनाकर गिनना आसान है। दस का एक समूह — एक दहाई। बचे हुए — इकाई।",
+               h="Tens and Ones", rows=[["bundle:2", "stick:3"], ["T:2 tens + 3 ones = 23"]], theme="sunny"))
+    for n in (21, 23, 25, 26, 29):
+        s += QA("Do you know how many oranges are there?", [[f"frame:{n}"]], f"दो भरे डिब्बे और {n - 20} संतरे — कितने?",
+                f"बीस और {n - 20} — {NUM_HI.get(n, n)}।", arows=[[f"frame:{n}"], [f"T:{n}", f"t:{NUM_EN[n]}"]],
+                think=2.0, theme="sunny")
+    s += QA("Write 21 to 30", [["seq:21,_,_,_,25,_,_,_,_,30"]], "इक्कीस से तीस तक ख़ाली जगह भरो।",
+            "इक्कीस, बाईस, तेईस, चौबीस, पच्चीस, छब्बीस, सत्ताईस, अट्ठाईस, उनतीस, तीस।",
+            arows=[["seq:21,22,23,24,25,26,27,28,29,30"]], theme="sunny")
+    s.append(S("एक माली फूलों की मालाएँ बेच रहा है — हर माला में दस फूल। और एक दादी नीम की दातुन बेच रही हैं — हर गट्ठर में दस दातुन। "
+               "चलो गिनें — इकतीस से पचास तक।", h="Number 31 to 50", rows=[["emoji:🌼", "T:= 10", "gap", "bundle:1", "T:= 10"]],
+               theme="leaf"))
+    for n in (31, 33, 34, 37, 38, 40):
+        s += QA("Number 31 to 50", [tens(n)], f"{n // 10} गट्ठर और {n % 10} दातुन — कितनी?",
+                f"{n // 10} दहाई, {n % 10} इकाई — {NUM_HI.get(n, n)}।", arows=[tens(n), [f"T:{n}", f"t:{NUM_EN[n]}"]],
+                think=2.0, theme="leaf")
+    for n in (42, 44, 45, 47, 48, 50):
+        s += QA("Number 41 to 50", [tens(n)], "गिनो — दस-दस करके, फिर एक-एक।",
+                f"चालीस, फिर {n % 10} और — {NUM_HI.get(n, n)}।" if n % 10 else "पाँच गट्ठर — पचास।",
+                arows=[tens(n), [f"T:{n}", f"t:{NUM_EN[n]}"]], think=2.0, theme="leaf")
+    s += QA("Count and write the numbers.", [["🌼*10", "T:× 4"], ["🌼*5"]],
+            "चार मालाएँ — हर एक में दस फूल — और पाँच अलग फूल। कुल कितने?",
+            "दस, बीस, तीस, चालीस — और पाँच। पैंतालीस।", arows=[["frame:45"], ["T:4 tens + 5 = 45"]], theme="sky")
+    s += QA("Count and write the numbers.", [tens(47)], "चार गट्ठर दातुन और सात दातुन — कितनी?",
+            "चालीस और सात — सैंतालीस। ध्यान रखो — पहले दहाई लिखते हैं, फिर इकाई: चार, सात — सैंतालीस।",
+            arows=[tens(47), ["T:47"]], theme="sky")
+    s += QA("Count and write the numbers.", [["🏺*3", "+", "✏️*2"]], "तीन डिब्बों में दस-दस पेंसिलें, और दो अलग। कुल?",
+            "तीस और दो — बत्तीस।", arows=[["frame:32"], ["T:30 + 2 = 32"]], theme="sky")
+    s += QA("Fill up the tens frames to show the number.", [["T:29"], ["T:41"], ["T:30"]],
+            "उनतीस, इकतालीस और तीस को टेन-फ़्रेम में कैसे दिखाओगे?",
+            "उनतीस — दो पूरे फ़्रेम और नौ। इकतालीस — चार पूरे फ़्रेम और एक। तीस — तीन पूरे फ़्रेम।",
+            arows=[["T:29", "frame:29"], ["T:41", "frame:41"], ["T:30", "frame:30"]], think=3.5, theme="sky")
+    s += QA("Fill up the missing numbers.", [["seq:34,_,_,_,_,39,_"], ["seq:_,42,_,_,_,46"]],
+            "सड़क के मील के पत्थरों पर संख्याएँ भरो — चौंतीस से छियालीस तक।",
+            "चौंतीस, पैंतीस, छत्तीस, सैंतीस, अड़तीस, उनतालीस, चालीस, इकतालीस, बयालीस, तैंतालीस, चवालीस, पैंतालीस, छियालीस।",
+            arows=[["seq:34,35,36,37,38,39,40"], ["seq:41,42,43,44,45,46"]], think=3.5, theme="leaf")
+    s.append(S("प्रोजेक्ट — फ़रहा ने कहा, उसकी माचिस की डिब्बी में पचास से ज़्यादा चीज़ें हैं! आप भी छोटी-छोटी चीज़ें — दाने, बीज, "
+               "मोती — इकट्ठी करो और देखो, एक माचिस की डिब्बी में कितनी आती हैं। दस-दस के ढेर बनाकर गिनना।",
+               h="Project Work", rows=[["cap:#rect/#f9e79f:matchbox", "gap", "🫘*10"]], theme="sunny"))
+    s.append(S("अंकिता अपने घर की दीवार पर छोटे-छोटे शीशे लगा रही है। इन्हें गिनना हो तो — दस-दस की कतारें बनाकर गिनो।",
+               h="Numbers from 51 – 99", rows=[["frame:50"], ["T:10, 20, 30, 40, 50"]], theme="sunny"))
+    for grp in ((53, 54, 56), (57, 58, 55)):
+        s += QA("Count and write the numbers from 51 to 60", [tens(n) for n in grp], "हर पंक्ति में कितनी दातुन हैं?",
+                " ".join(f"{NUM_HI.get(n, n)}।" for n in grp), arows=[tens(n) + [f"T:= {n}"] for n in grp], think=3, theme="sunny")
+    for grp in ((63, 66, 69), (73, 75, 77), (79, 80)):
+        s += QA("Count and write the numbers from 61 to 80", [tens(n) for n in grp], "गट्ठर दस-दस, फिर अलग दातुन — गिनो।",
+                " ".join(f"{n // 10} गट्ठर, {n % 10} दातुन — {NUM_HI.get(n, n)}।" if n % 10 else f"{n // 10} गट्ठर — {NUM_HI.get(n, n)}।"
+                         for n in grp), arows=[tens(n) + [f"T:= {n}"] for n in grp], think=3, theme="leaf")
+    for grp in ((82, 85, 88), (92, 94, 98)):
+        s += QA("Count and write the numbers from 81 to 100", [tens(n) for n in grp], "अब बड़ी संख्याएँ — गिनो।",
+                " ".join(f"{NUM_HI.get(n, n)}।" for n in grp), arows=[tens(n) + [f"T:= {n}"] for n in grp], think=3, theme="sky")
+    s.append(S("निन्यानवे के बाद? दस गट्ठर — दस दहाई — यानी सौ! सौ में तीन अंक होते हैं — एक, शून्य, शून्य।",
+               h="100 — Hundred", rows=[["bundle:10"], ["T:10 tens = 100"]], theme="sky"))
+    s.append(S("गिनलड़ी का खेल — एक तरफ़ से दूसरी तरफ़ मोतियों की माला बाँधो। कोई भी संख्या कार्ड चुनो — एक से निन्यानवे तक — "
+               "और उसे माला पर सही जगह क्लिप से लगाओ। दोस्तों के साथ खेलो!",
+               h="Let us Do — ginladi", rows=[["beads2:20:10:5"], ["T:15"]], theme="sunny"))
+    s += QA("Count and write the numbers.", [tens(47)], "कितनी दातुन?", "चार गट्ठर और सात — सैंतालीस।",
+            arows=[tens(47), ["T:47"]], think=2.0)
+    s += QA("Count and write the numbers.", [["frame:40"], ["frame:43"]], "आठ पूरी दस की पट्टियाँ और तीन — कितने?",
+            "अस्सी और तीन — तिरासी।", arows=[["frame:40"], ["frame:43"], ["T:83"]], think=2.0)
+    s += QA("Count and write the numbers.", [["tower:10", "tower:10", "tower:10", "tower:10", "tower:10", "tower:10", "🟪*6"]],
+            "छह मीनारें — हर एक में दस ब्लॉक — और छह अलग ब्लॉक। कुल?", "साठ और छह — छियासठ।",
+            arows=[["T:6 tens + 6 = 66"]], think=2.0)
+    for a, miss, ex in ((1, "4,6,10,14,16,23,29,37,39,44,46,49",
+                         "हर खाना, पिछले से एक ज़्यादा। तीन के बाद चार, पाँच के बाद छह, नौ के बाद दस, तेरह के बाद चौदह, अड़तीस के बाद उनतालीस, अड़तालीस के बाद उनचास।"),
+                        (51, "55,57,62,67,70,75,78,85,89,93,99",
+                         "चौवन के बाद पचपन, छियासठ के बाद सड़सठ, उनहत्तर के बाद सत्तर, अट्ठानवे के बाद निन्यानवे, और फिर सौ।")):
+        s += QA("Make a slide and ladder game by filling the missing numbers.", [[f"grid:{a}:{a + 49}::{miss}"]],
+                f"सांप-सीढ़ी का बोर्ड — {NUM_HI[a]} से {NUM_HI[a + 49]} तक। ख़ाली खाने भरो।", ex,
+                arows=[[f"grid:{a}:{a + 49}:{miss}"]], think=4, theme="sunny")
+    s.append(S("यह चित्र देखो — इसे वारली चित्रकला कहते हैं। यह महाराष्ट्र की मशहूर कला है। इसमें एक झोपड़ी है, पेड़ हैं, "
+               "और बहुत सारे लोग काम कर रहे हैं। गिनो — कितने लोग हैं? पेड़ की पत्तियाँ कितनी रेखाओं से बनी हैं?",
+               h="Look at the Picture — Warli", rows=[["cap:🛖:1 house", "gap", "🧍*8"], ["T:Warli — Maharashtra"]], pause=2,
+               theme="leaf"))
+    return chapter(8, "Fun with Numbers", "संख्याओं के साथ मज़ा", s, "Utsav", "इक्कीस से सौ तक संख्याएँ, दहाई और इकाई")
+
+
+# ---------------------------------------------------------------- chapter 9
+def ch9():
+    s = []
+    s.append(S("उत्सव! जनवरी में देश भर में त्योहार मनाए जाते हैं — मकर संक्रांति, पोंगल, बिहू, लोहड़ी। लोग पतंग उड़ाते हैं, "
+               "दरवाज़े पर तोरण लगाते हैं, आँगन में रंगोली बनाते हैं। इन सब में एक चीज़ बार-बार दोहराई जाती है — इसे पैटर्न कहते हैं।",
+               h="Utsav", rows=[["🪁*3", "🪔*3", "🌼*3"]], theme="sunny"))
+    s.append(S("पैटर्न में कुछ चीज़ें एक क्रम में बार-बार आती हैं। जैसे — पत्ता, फूल, पत्ता, फूल। अगला क्या आएगा? पत्ता!",
+               h="What is a pattern?", rows=[["🍃*1", "🌼*1", "🍃*1", "🌼*1", "🍃*1", "box:"]], theme="sunny"))
+    pats = [("A. stone, stick", ["🪨*1", "stick:1"], "पत्थर, डंडी"),
+            ("B. leaf, flower (toran)", ["🍃*1", "🌼*1"], "पत्ता, फूल"),
+            ("C. diya, candle", ["🪔*1", "🕯️*1"], "दीया, मोमबत्ती"),
+            ("D. star, bead, bead", ["⭐*1", "🔵*1", "🔵*1"], "तारा, मोती, मोती"),
+            ("E. flags", ["shape:triangle:#e74c3c", "shape:triangle:#f1c40f", "shape:triangle:#2ecc71"], "लाल, पीला, हरा झंडा")]
+    for h, unit, hi in pats:
+        seq = (unit * 4)[:7 if len(unit) == 2 else 7]
+        nxt = (unit * 4)[len(seq)]
+        s += QA("Extend the pattern. " + h, [seq + ["box:"]], f"{hi} — यह दोहराता है। अगला क्या आएगा?",
+                f"क्रम है — {hi}। इसलिए अगला यही आएगा।", arows=[seq + [nxt, "tick"]], think=2.5, theme="sunny")
+    thumb = ["shape:circle:#f48fb1", "shape:circle:#333333"]
+    s += QA("Munna's thumb print pattern", [(thumb * 3)[:5] + ["box:"]],
+            "मुन्ना ने अँगूठे की छाप से पैटर्न बनाया — गुलाबी, काला, गुलाबी, काला, गुलाबी। अगला?",
+            "गुलाबी के बाद काला। अगला — काला।", arows=[(thumb * 3)[:6] + ["tick"]], theme="leaf")
+    colour = [("red, blue", ["shape:circle:#e74c3c", "shape:circle:#3498db"], "लाल, नीला"),
+              ("triangle, square", ["shape:triangle:#f1c40f", "shape:square:#2ecc71"], "पीला त्रिभुज, हरा वर्ग"),
+              ("arrows", ["arrow:up", "arrow:right", "arrow:down"], "ऊपर, दाएँ, नीचे"),
+              ("hexagon, star, star", ["shape:hexagon:#9b59b6", "shape:star:#f39c12", "shape:star:#f39c12"], "षट्भुज, तारा, तारा")]
+    for h, unit, hi in colour:
+        n = 5 if len(unit) == 2 else 6
+        seq = (unit * 4)[:n]
+        ans = (unit * 4)[n:n + 3]
+        s += QA("Extend the pattern by colouring. " + h, [seq + ["box:", "box:", "box:"]],
+                f"{hi} — आगे के तीन ख़ाने भरो।", f"क्रम दोहराओ — {hi}।", arows=[seq + ans], think=3.0, theme="leaf")
+    s += QA("Complete the pattern — growing", [["🔺*1", "sp:40", "🔺*2", "sp:40", "🔺*3", "sp:40", "box:", "box:"]],
+            "एक त्रिभुज, दो, तीन — हर बार एक बढ़ता है। आगे?", "चार त्रिभुज, फिर पाँच। यह बढ़ता हुआ पैटर्न है।",
+            arows=[["🔺*1", "sp:40", "🔺*2", "sp:40", "🔺*3", "sp:40", "🔺*4", "sp:40", "🔺*5"]], theme="sky")
+    s += QA("Complete the pattern — getting smaller", [["🌲*4", "sp:50", "🌲*3", "sp:50", "🌲*2", "sp:50", "box:"]],
+            "चार पेड़, तीन, दो — हर बार एक कम। आगे?", "एक पेड़! यह घटता हुआ पैटर्न है।",
+            arows=[["🌲*4", "sp:50", "🌲*3", "sp:50", "🌲*2", "sp:50", "🌲*1"]], theme="sky")
+    s.append(S("अब संख्याओं के पैटर्न। देखो — हर बार कितना बढ़ रहा है या घट रहा है।", h="Number Patterns",
+               rows=[["seq:2,4,6,8"], ["T:+2  +2  +2"]], theme="sky"))
+    nums = [("1,3,5,7,_,11,_", "1,3,5,7,9,11,13", "एक, तीन, पाँच, सात — हर बार दो बढ़ता है।", "नौ और तेरह।"),
+            ("22,21,20,_,_,17,_", "22,21,20,19,18,17,16", "इल्ली पर — बाईस, इक्कीस, बीस — हर बार एक घटता है।",
+             "उन्नीस, अठारह, और सोलह।"),
+            ("10,20,30,_,50,_", "10,20,30,40,50,60", "रेलगाड़ी के डिब्बे — दस, बीस, तीस — हर बार दस बढ़ता है।", "चालीस और साठ।"),
+            ("11,22,33,_,55,66,_", "11,22,33,44,55,66,77", "ग्यारह, बाईस, तैंतीस — हर बार ग्यारह बढ़ता है। दोनों अंक एक जैसे!",
+             "चवालीस और सतहत्तर।"),
+            ("5,10,_,20,_,_", "5,10,15,20,25,30", "कमल के पत्तों पर — पाँच, दस — हर बार पाँच बढ़ता है।", "पंद्रह, पच्चीस, तीस।"),
+            ("2,5,8,_,_,_,_", "2,5,8,11,14,17,20", "फूलों पर — दो, पाँच, आठ — हर बार तीन बढ़ता है।",
+             "ग्यारह, चौदह, सत्रह, बीस।")]
+    for q, a, say, ans in nums:
+        s += QA("Complete the number pattern.", [[f"seq:{q}"]], say + " ख़ाली जगह भरो।", "जवाब — " + ans,
+                arows=[[f"seq:{a}"]], think=3.0, theme="sky")
+    s.append(S("कोलम — दक्षिण भारत में घर के आगे बिंदुओं के चारों ओर सुंदर डिज़ाइन बनाते हैं। इसका एक हिस्सा, दूसरे हिस्से जैसा होता है। "
+               "किताब में आधा कोलम बना है — दूसरा आधा वैसा ही बनाकर पूरा करो।",
+               h="Kolam", rows=[["dots:9", "gap", "shape:star:#e91e63", "gap", "dots:9"]], pause=2, theme="sunny"))
+    s.append(S("प्रोजेक्ट — अपने आस-पास पैटर्न ढूँढो। सूरजमुखी के बीज, शहद का छत्ता, ज़ेबरा की धारियाँ, सीप — "
+               "प्रकृति में बहुत सारे पैटर्न हैं। पत्तों और फूलों से अपना पैटर्न बनाओ।",
+               h="Project Work — patterns in nature", rows=[["cap:🌻:sunflower", "cap:🐝:honeycomb", "cap:🦓:zebra", "cap:🐚:shell"]],
+               theme="sunny"))
+    return chapter(9, "Utsav", "उत्सव", s, "How do I Spend my Day?", "चीज़ों, रंगों, आकारों और संख्याओं के पैटर्न")
+
+
+# ---------------------------------------------------------------- chapter 10
+def ch10():
+    s = []
+    s.append(S("यह पीहू है, छह साल की। चलो देखें, पीहू अपना दिन कैसे बिताती है।", h="How do I Spend my Day?",
+               rows=[["sz:👧:260"]], theme="sunny"))
+    s.append(S("सुबह — सूरज उग रहा है। पीहू उठती है, गुनगुना पानी पीती है, योग करती है, ब्रश करती है, नहाती है, नाश्ता करती है "
+               "और स्कूल जाती है।", h="Morning", rows=[["emoji:🌅"], ["cap:🧘:yoga", "cap:🪥:brush", "cap:🛁:bath", "cap:🍳:breakfast",
+                                                                 "cap:🏫:school"]], theme="sunny"))
+    s.append(S("दोपहर — सूरज सिर के ऊपर है। पीहू दोस्तों के साथ खाना खाती है। घर आकर थोड़ा आराम करती है।",
+               h="Afternoon", rows=[["emoji:☀️"], ["cap:🍛:lunch", "cap:🛋️:rest"]], theme="sunny"))
+    s.append(S("शाम — सूरज डूब रहा है। पीहू खेलती है और फिर पढ़ाई करती है।", h="Evening",
+               rows=[["emoji:🌇"], ["cap:⚽:play", "cap:📚:study"]], theme="sky"))
+    s.append(S("रात — आसमान में चाँद और तारे। पीहू खाना खाती है, कहानी की किताब पढ़ती है, और सो जाती है।", h="Night",
+               rows=[["emoji:🌙"], ["cap:🍽️:dinner", "cap:📖:story", "cap:😴:sleep"]], theme="sky"))
+    for h, items, a, q, ex in (
+            ("Tick the morning activities.", ["cap:🛁:bath", "cap:🪥:brush", "cap:😴:sleeping", "cap:🧘:yoga"], (0, 1, 3),
+             "इनमें से सुबह के काम कौन-से हैं?", "नहाना, ब्रश करना और योग — सुबह के काम। सोना सुबह का काम नहीं।"),
+            ("Tick the day-time activities.", ["cap:📚:study", "cap:😴:sleep", "cap:⚽:play", "cap:🌙:moon"], (0, 2),
+             "दिन में हम क्या करते हैं?", "पढ़ना और खेलना — दिन के काम।"),
+            ("Tick the night activities.", ["cap:😴:sleep", "cap:🏫:school", "cap:🌙:look at the moon", "cap:🧘:yoga"], (0, 2),
+             "रात के काम कौन-से हैं?", "सोना और चाँद देखना — रात के काम।")):
+        s += QA(h, [items], q, ex, arows=[[x for i, it in enumerate(items) for x in ([it, "tick"] if i in a else [it])]],
+                think=3.0, theme="leaf")
+    for e, a, hi in (("🌅", 0, "सूरज उग रहा है — सुबह।"), ("☀️", 1, "सूरज सिर के ऊपर — दोपहर।"),
+                     ("🌇", 2, "सूरज डूब रहा है — शाम।"), ("🌃", 3, "चाँद और तारे — रात।")):
+        s += QA("Guess the time of the day.", [[f"emoji:{e}"]], "चित्र देखकर बताओ — दिन का कौन-सा समय है?", hi,
+                opts=["Morning", "Afternoon", "Evening", "Night"], ans=a, think=2.0, theme="sky")
+    s += QA("Which takes longer?", [["cap:🍳:cooking", "sp:160", "cap:🍽️:eating"]], "खाना बनाना या खाना खाना — किसमें ज़्यादा समय लगता है?",
+            "खाना बनाने में ज़्यादा समय लगता है।", arows=[["cap:🍳:cooking", "tick", "sp:60", "cap:🍽️:eating"]], theme="sunny")
+    s += QA("Which takes longer?", [["cap:🧼:washing hands", "sp:160", "cap:🛢️:filling a tank"]],
+            "हाथ धोना या टंकी भरना — किसमें ज़्यादा समय?", "टंकी भरने में ज़्यादा समय लगता है।",
+            arows=[["cap:🧼:washing hands", "sp:160", "cap:🛢️:filling a tank", "tick"]], theme="sunny")
+    s.append(S("अब मौसम। साल में अलग-अलग मौसम आते हैं — गर्मी, बसंत, बरसात और सर्दी।", h="Seasons",
+               rows=[["cap:☀️:summer", "cap:🌸:spring", "cap:🌧️:monsoon", "cap:❄️:winter"]], theme="leaf"))
+    for h, items, ans, hi in (
+            ("Summer", ["🍦*1", "🥤*1", "🏖️*1"], "गर्मी", "आइसक्रीम, ठंडा पेय, समुद्र तट — ये गर्मी की चीज़ें हैं।"),
+            ("Winter", ["🧣*1", "🧤*1", "☕*1"], "सर्दी", "मफ़लर, दस्ताने, गरम चाय — ये सर्दी की चीज़ें हैं।"),
+            ("Monsoon", ["🐸*1", "☂️*1", "🌧️*1"], "बरसात", "मेंढक, छाता, बादल और बारिश — ये बरसात की चीज़ें हैं।"),
+            ("Spring", ["🌼*1", "🦋*1", "🍎*1"], "बसंत", "फूल, तितली, फल — ये बसंत की चीज़ें हैं।")):
+        s += QA("Which season?", [items], "ये चीज़ें किस मौसम की हैं?", hi, opts=["Summer", "Spring", "Monsoon", "Winter"],
+                ans=["Summer", "Spring", "Monsoon", "Winter"].index(h), think=2.5, theme="leaf")
+    s += QA("Match the clothes with the season.", [["🧥*1", "🧤*1", "☂️*1", "🥾*1", "👒*1", "🩳*1"]],
+            "कौन-से कपड़े किस मौसम में पहनते हैं?",
+            "स्वेटर और दस्ताने — सर्दी में। छाता और गमबूट — बरसात में। टोपी और निक्कर — गर्मी में।",
+            arows=[["🧥*1", "🧤*1", "→", "t:winter"], ["☂️*1", "🥾*1", "→", "t:monsoon"], ["👒*1", "🩳*1", "→", "t:summer"]],
+            think=3.5, theme="sky")
+    s.append(S("आप अपना दिन कैसे बिताते हो? सुबह, दोपहर, शाम और रात में क्या-क्या करते हो — एक चित्र बनाओ।",
+               h="Let us Do", rows=[["emoji:🌅", "emoji:☀️", "emoji:🌇", "emoji:🌙"]], theme="sunny"))
+    return chapter(10, "How do I Spend my Day?", "मैं अपना दिन कैसे बिताता हूँ?", s, "How Many Times?",
+                   "सुबह, दोपहर, शाम, रात, ज़्यादा-कम समय और मौसम")
+
+
+# ---------------------------------------------------------------- chapter 11
+def groups(e, n, k):
+    r = []
+    for i in range(n):
+        if i:
+            r.append("+")
+        r.append(f"{e}*{k}")
+    return r
+
+
+def ch11():
+    s = []
+    s.append(S("चलो मेले में चलें! झूले, रेलगाड़ी, बड़ा झूला और जलेबी। यहाँ हम सीखेंगे — एक जैसे समूहों को जल्दी कैसे गिनें।",
+               h="How Many Times?", rows=[["🎠*1", "🚂*1", "🎡*1", "🥨*1"]], theme="sunny"))
+
+    def ask(h, rows, n, k, q, theme, unit=""):
+        add = " + ".join([str(k)] * n)
+        steps = ", ".join(NUM_HI[k * (i + 1)] for i in range(n))
+        return QA(h, rows, q, f"{NUM_HI[k]}-{NUM_HI[k]} करके गिनो — {steps}। यानी {NUM_HI[n]} बार {NUM_HI[k]} — {NUM_HI[n * k]}{unit}।",
+                  arows=rows + [[f"T:{add} = {n * k}"], [f"T:{n} times {k} = {n * k}"]], think=3.0, theme=theme)
+
+    def rows_of(e, n, k, per=3):
+        out = []
+        for i in range(0, n, per):
+            out.append([f"{e}*{k}" for _ in range(min(per, n - i))])
+        return out
+
+    s += ask("Horse swing", rows_of("🧒", 4, 2, 4), 4, 2, "घोड़े वाले झूले पर चार घोड़े हैं। हर घोड़े पर दो बच्चे। कुल कितने बच्चे?",
+             "sunny", " बच्चे")
+    s += ask("Toy train", rows_of("🧒", 3, 3), 3, 3, "खिलौना रेलगाड़ी में तीन डिब्बे, हर डिब्बे में तीन बच्चे। कुल?", "sunny", " बच्चे")
+    s += ask("Giant wheel", rows_of("🧒", 5, 4, 3), 5, 4, "बड़े झूले में पाँच डिब्बे, हर एक में चार बच्चे। कुल?", "sunny", " बच्चे")
+    s += ask("Jalebi", rows_of("🥨", 6, 3), 6, 3, "छह प्लेटें, हर प्लेट में तीन जलेबियाँ। कुल कितनी जलेबियाँ?", "sunny", " जलेबियाँ")
+    s.append(S("जब एक ही संख्या बार-बार जोड़ते हैं, तो कहते हैं — इतने बार इतना। जैसे — चार बार दो, आठ। "
+               "संख्या पट्टी पर दो-दो की छलाँग लगाओ — दो, चार, छह, आठ।",
+               h="Times", rows=[["seq:2,4,6,8"], ["T:4 times 2 = 8"]], theme="sky"))
+    s.append(S("पाँच-पाँच की छलाँग — पाँच, दस, पंद्रह, बीस। और दस-दस की — दस, बीस, तीस, चालीस, पचास।",
+               h="Skip counting", rows=[["seq:5,10,15,20,25,30"], ["seq:10,20,30,40,50"]], theme="sky"))
+    s += ask("Bus — 9 rows of 2 seats", rows_of("💺", 9, 2, 5), 9, 2, "बस में नौ पंक्तियाँ हैं, हर पंक्ति में दो सीटें। कुल कितनी सीटें?",
+             "sky", " सीटें")
+    s += ask("Bottle crates — 4 crates of 5", rows_of("🥛", 4, 5, 2), 4, 5, "चार क्रेट, हर क्रेट में पाँच बोतलें। कुल कितनी?",
+             "sky", " बोतलें")
+    s.append(S("चीनू स्कूल का सामान ख़रीदने गया।", h="Cheenu goes shopping", rows=[["sz:🧒:200", "🛒*1"]], theme="leaf"))
+    er = [["shape:cube:#f48fb1", "shape:cube:#f48fb1", "sp:90", "shape:cube:#f48fb1", "shape:cube:#f48fb1"]] * 2
+    s += ask("Erasers — 4 packs of 2", er, 4, 2, "रबर के चार पैकेट, हर पैकेट में दो रबर। कुल?", "leaf", " रबर")
+    s += ask("Pencils — 5 boxes of 3", rows_of("✏️", 5, 3, 3), 5, 3, "पेंसिल के पाँच डिब्बे, हर डिब्बे में तीन पेंसिलें। कुल?", "leaf",
+             " पेंसिलें")
+    s += ask("Apples — 3 baskets of 3", rows_of("🍎", 3, 3), 3, 3, "तीन टोकरियाँ, हर एक में तीन सेब। कुल?", "leaf", " सेब")
+    s.append(S("घर पर खेलो — मुट्ठी भर दाने लो, दो-दो के ढेर बनाओ, फिर तीन-तीन के। गिनो — कितने बार?",
+               h="Let us Do", rows=[["🫘*2", "🫘*2", "🫘*2", "🫘*2"]], theme="sunny"))
+    return chapter(11, "How Many Times?", "कितनी बार?", s, "How Much Can We Spend?", "एक जैसे समूह जोड़ना — बार-बार जोड़ना")
+
+
+# ---------------------------------------------------------------- chapter 12
+def ch12():
+    s = []
+    s.append(S("रिया और साहिल अपनी गुल्लक के पैसे गिन रहे हैं। रिया सिक्के गिन रही है — एक, दो, पाँच और दस रुपये के। "
+               "साहिल नोट गिन रहा है — दस, बीस, पचास और सौ रुपये के।", h="How Much Can We Spend?",
+               rows=[["coin:1", "coin:2", "coin:5", "coin:10"], ["note:10", "note:20", "note:50", "note:100"]], theme="sunny"))
+    s += QA("Write their denominations.", [["coin:1", "coin:2", "coin:5", "coin:10"]], "हर सिक्के पर कितने रुपये लिखे हैं?",
+            "एक रुपया, दो रुपये, पाँच रुपये, दस रुपये।", arows=[["coin:1", "coin:2", "coin:5", "coin:10"], ["T:₹1   ₹2   ₹5   ₹10"]],
+            think=2.5, theme="sunny")
+    s += QA("Write their denominations.", [["note:10", "note:20"], ["note:50", "note:100"]], "और ये नोट कितने-कितने रुपये के हैं?",
+            "दस रुपये, बीस रुपये, पचास रुपये और सौ रुपये।", arows=[["note:10", "note:20", "note:50", "note:100"], ["T:₹10  ₹20  ₹50  ₹100"]],
+            think=2.5, theme="sunny")
+    toys = [["cap:🪈:₹10", "cap:🚗:₹14", "cap:🐘:₹15", "cap:⚽:₹20"]]
+    s.append(S("रहीम काका खिलौने बेचते हैं। बाँसुरी दस रुपये की, कार चौदह की, हाथी पंद्रह का, और गेंद बीस रुपये की।",
+               h="Rahim Kaka — The Toy Seller", rows=toys, theme="leaf"))
+    s += QA("A. One ball costs ₹20. Riya gives ___ coins of ₹5.", [["cap:⚽:₹20"], ["coin:5", "T:× ?"]],
+            "गेंद बीस रुपये की है। रिया पाँच-पाँच के कितने सिक्के देगी?", "पाँच, दस, पंद्रह, बीस — चार सिक्के।",
+            arows=[["coin:5", "coin:5", "coin:5", "coin:5", "=", "T:₹20"]], theme="leaf")
+    s += QA("Sahil gives ___ notes of ₹10.", [["cap:⚽:₹20"], ["note:10", "T:× ?"]], "साहिल दस-दस के कितने नोट देगा?",
+            "दस और दस, बीस — दो नोट।", arows=[["note:10", "note:10", "=", "T:₹20"]], theme="leaf")
+    s += QA("B. Name the toys you can buy for ₹10.", toys, "दस रुपये में कौन-सा खिलौना ले सकते हो?", "बाँसुरी — वह दस रुपये की है।",
+            arows=[["cap:🪈:₹10", "tick", "cap:🚗:₹14", "cap:🐘:₹15", "cap:⚽:₹20"]], theme="leaf")
+    s += QA("C. Name the toys you can buy for ₹20.", toys, "बीस रुपये में?",
+            "गेंद — बीस की। या बाँसुरी। कार, चौदह की भी — छह रुपये बचेंगे। हाथी भी — पाँच बचेंगे।",
+            arows=[["cap:🪈:₹10", "tick", "cap:🚗:₹14", "tick", "cap:🐘:₹15", "tick", "cap:⚽:₹20", "tick"]], theme="leaf")
+    s += QA("D. Car costs ₹14. Riya has ₹10. How much more?", [["cap:🚗:₹14", "gap", "note:10"]],
+            "कार चौदह रुपये की है, रिया के पास दस रुपये। उसे और कितने चाहिए?", "दस से चौदह — ग्यारह, बारह, तेरह, चौदह — चार रुपये और।",
+            arows=[["T:14 − 10 = 4"], ["T:₹4 more"]], theme="leaf")
+    s += QA("E. Riya and Sahil together have ₹30.", toys, "दोनों के पास मिलाकर तीस रुपये हैं। कौन-से खिलौने ले सकते हैं?",
+            "जैसे — गेंद और बाँसुरी, बीस और दस, तीस। या हाथी और कार — पंद्रह और चौदह, उनतीस — यह भी ले सकते हैं, एक रुपया बचेगा।",
+            arows=[["cap:⚽:₹20", "+", "cap:🪈:₹10", "=", "T:₹30"], ["cap:🐘:₹15", "+", "cap:🚗:₹14", "=", "T:₹29"]], think=3.5,
+            theme="leaf")
+    for coins, opts, a, say in ((["coin:1", "coin:1", "coin:5"], ["11", "7", "3"], 1, "एक, दो, और पाँच — सात रुपये।"),
+                                (["note:10", "coin:2", "coin:2", "coin:2"], ["13", "18", "16"], 2,
+                                 "दस, फिर दो-दो — बारह, चौदह, सोलह। सोलह रुपये।"),
+                                (["coin:5", "coin:5", "coin:5", "coin:2", "coin:2"], ["9", "19", "17"], 1,
+                                 "पाँच, दस, पंद्रह, फिर सत्रह, उन्नीस। उन्नीस रुपये।")):
+        s += QA("Find the total amount and tick the correct option.", [coins], "कुल कितने रुपये?", say,
+                opts=opts, ans=a, think=3.0, theme="sky")
+    for amt, ways, say in ((20, [["note:10", "note:10"], ["coin:5", "coin:5", "coin:5", "coin:5"], ["note:10", "coin:5", "coin:5"]],
+                            "बीस रुपये — दस और दस। या चार पाँच के सिक्के। या दस, पाँच और पाँच।"),
+                           (10, [["note:10"], ["coin:5", "coin:5"], ["coin:5", "coin:2", "coin:2", "coin:1"]],
+                            "दस रुपये — एक नोट। या दो पाँच के सिक्के। या पाँच, दो, दो और एक।"),
+                           (13, [["note:10", "coin:2", "coin:1"], ["coin:5", "coin:5", "coin:2", "coin:1"]],
+                            "तेरह रुपये — दस, दो और एक। या पाँच, पाँच, दो और एक।"),
+                           (8, [["coin:5", "coin:2", "coin:1"], ["coin:2", "coin:2", "coin:2", "coin:2"]],
+                            "आठ रुपये — पाँच, दो और एक। या चार दो-दो के सिक्के।")):
+        s += QA(f"Make ₹{amt} in different ways.", [[f"T:₹{amt}"]], f"{NUM_HI[amt]} रुपये — अलग-अलग तरह से कैसे बनाओगे?", say,
+                arows=ways, think=3.5, theme="sunny")
+    s += QA("Match the same amount.", [["coin:5", "note:10"], ["coin:5", "coin:5"], ["coin:5", "coin:5", "coin:2"]],
+            "इतने ही रुपये दूसरी तरह से कैसे होंगे? मिलाओ।",
+            "पाँच और दस — पंद्रह, यानी दस का नोट और पाँच का सिक्का। पाँच और पाँच — दस, यानी दस का सिक्का। पाँच, पाँच और दो — बारह, यानी दस और दो।",
+            arows=[["coin:5", "note:10", "=", "T:₹15"], ["coin:5", "coin:5", "=", "coin:10"], ["coin:5", "coin:5", "coin:2", "=", "note:10", "coin:2"]],
+            think=3.5, theme="sky")
+    s.append(S("पैसे बचाना अच्छी आदत है। प्रोजेक्ट — एक पुराने डिब्बे से अपनी गुल्लक बनाओ, घर के बड़ों की मदद से। "
+               "और कक्षा में काग़ज़ के नोट-सिक्के बनाकर दुकान-दुकान खेलो!",
+               h="Saving money — Gullak", rows=[["emoji:🐷", "coin:1", "coin:2", "coin:5"]], theme="sunny"))
+    return chapter(12, "How Much Can We Spend?", "हम कितना ख़र्च कर सकते हैं?", s, "So Many Toys", "सिक्के, नोट, जोड़ और ख़रीदारी")
+
+
+# ---------------------------------------------------------------- chapter 13
+def ch13():
+    s = []
+
+    def cg(t):  # car emoji overlap when grouped, so lay them out one by one
+        e, _, n = t.partition("*")
+        return [f"{e}*1"] * int(n) if e == "🚗" else [t]
+
+    shop = [["🐘*4"], ["🧸*3", "gap", "🚗*1", "🚗*1"], ["🪆*5"]]
+    s.append(S("खिलौनों की दुकान! अलमारी में हाथी, टेडी बियर, कारें और गुड़ियाँ हैं। चलो गिनें — कौन-सा खिलौना कितना है।",
+               h="So Many Toys", rows=shop, theme="sunny"))
+    for e, n, nm, hi in (("🐘", 4, "Elephants", "हाथी"), ("🧸", 3, "Teddy Bears", "टेडी बियर"), ("🚗", 2, "Cars", "कारें"),
+                         ("🪆", 5, "Dolls", "गुड़ियाँ")):
+        s += QA(f"Find the number of {nm}.", [cg(f"{e}*{n}")], f"कितने {hi}?", f"{NUM_HI[n]} {hi}।",
+                arows=[cg(f"{e}*{n}") + ["=", f"box:{n}"]], think=2.0, theme="sunny")
+    s.append(S("अब तुलना करें — ज़्यादा, कम या बराबर। जिसकी संख्या बड़ी, वह ज़्यादा।", h="More than / Less than / Equal to",
+               rows=[["cap:🐘:4", "cap:🧸:3", "cap:🚗:2", "cap:🪆:5"]], theme="leaf"))
+    for q, ra, rb, a, say in (("A. The number of dolls is ___ the number of cars.", "🪆*5", "🚗*2", 0,
+                               "गुड़ियाँ पाँच, कारें दो। पाँच, दो से ज़्यादा है — गुड़ियाँ कारों से ज़्यादा।"),
+                              ("B. The number of elephants is ___ the number of dolls.", "🐘*4", "🪆*5", 1,
+                               "हाथी चार, गुड़ियाँ पाँच। चार कम है — हाथी गुड़ियों से कम।"),
+                              ("C. The number of teddy bears is ___ the number of elephants.", "🧸*3", "🐘*4", 1,
+                               "टेडी तीन, हाथी चार — टेडी कम।"),
+                              ("D. The number of cars is ___ the number of teddy bears.", "🚗*2", "🧸*3", 1,
+                               "कारें दो, टेडी तीन — कारें कम।")):
+        s += QA(q, [cg(ra), cg(rb)], "ज़्यादा, कम या बराबर?", say, opts=["more than", "less than", "equal to"], ans=a, think=2.5, theme="leaf")
+    flowers = [("Blue", "shape:flower:#42a5f5", 7, "नीले"), ("Orange", "shape:flower:#ff7043", 6, "नारंगी"),
+               ("Red", "shape:flower:#e53935", 9, "लाल"), ("Purple", "shape:flower:#8e24aa", 8, "बैंगनी")]
+    s.append(S("रंग-बिरंगे फूल! बगीचे में आप किस रंग के फूल सबसे ज़्यादा देखते हो? अब इन फूलों को गिनो।",
+               h="Colourful Flowers", rows=[[f"{e}"] * 4 for _, e, _, _ in flowers], theme="sky"))
+    for nm, e, n, hi in flowers:
+        s += QA(f"{nm} flowers", [[e] * n], f"{hi} फूल कितने हैं?", f"{NUM_HI[n]} {hi} फूल।",
+                arows=[[e] * n + ["=", f"box:{n}"]], think=2.0, theme="sky")
+    s += QA("Least and most", [["T:Blue 7   Orange 6"], ["T:Red 9   Purple 8"]],
+            "सबसे कम किस रंग के फूल हैं? और सबसे ज़्यादा?", "सबसे कम — नारंगी, छह। सबसे ज़्यादा — लाल, नौ।",
+            arows=[["T:Least: Orange (6)"], ["T:Most: Red (9)"]], think=3.0, theme="sky")
+    s += QA("True or False: Red flowers are more than blue flowers.", [["T:Red 9", "T:Blue 7"]], "सही या ग़लत?",
+            "लाल नौ, नीले सात। नौ ज़्यादा है — सही।", opts=["True", "False"], ans=0, think=2.0, theme="sky")
+    s += QA("True or False: Orange flowers are less than purple flowers.", [["T:Orange 6", "T:Purple 8"]], "सही या ग़लत?",
+            "नारंगी छह, बैंगनी आठ। छह कम है — सही।", opts=["True", "False"], ans=0, think=2.0, theme="sky")
+    s.append(S("प्रोजेक्ट — रंगीन फूलों की किनारी वाला कार्ड बनाओ। और अपनी कक्षा में पता करो — कितने बच्चों के नाम में तीन अक्षर हैं, "
+               "कितनों में चार, और कितनों में चार से ज़्यादा।", h="Project Work", rows=[["🌸*3", "📝*1", "🧒*3"]], theme="sunny"))
+    return chapter(13, "So Many Toys", "इतने सारे खिलौने", s, "Puzzles", "गिनना, तुलना करना — ज़्यादा, कम और बराबर")
+
+
+# ---------------------------------------------------------------- puzzles
+def ch14():
+    s = []
+    s.append(S("आज पहेलियों का दिन है! हर पहेली को ध्यान से देखो, सोचो, और फिर जवाब मिलाओ।", h="Puzzles",
+               rows=[["emoji:🧩"]], theme="sunny"))
+    s += QA("A. Kopal hid number cards with bowls. Recognise the numbers.", [["T:2  3  8  9  0"], ["T:5  4"]],
+            "कटोरियों के नीचे से संख्याओं का आधा हिस्सा दिख रहा है। ये कौन-सी संख्याएँ हैं?",
+            "ऊपर की पंक्ति में — दो, तीन, आठ, नौ और शून्य। नीचे — पाँच और चार। अपने दोस्तों के साथ हाथ से संख्या छिपाकर यह खेल खेलो।",
+            arows=[["seq:2,3,8,9,0"], ["seq:5,4"]], think=3.0, theme="sunny")
+    s.append(S("B. लकड़ी के लट्ठे — एक तरफ़ से गिनो तो चार दिखते हैं, दूसरी तरफ़ से तीन! यह आँखों का धोखा है — "
+               "ऐसा चित्र जानबूझकर बनाया गया है। दोनों बच्चे अपनी-अपनी तरफ़ से सही हैं।",
+               h="B. Is it 3 logs or 4 logs?", rows=[["T:3 ?", "rod:600:40:#a1887f", "T:4 ?"]], pause=2, theme="sunny"))
+    s += QA("C. Help Zarina extend the glasses.", [["🥛*1", "sp:60", "🥛*3", "sp:60", "🥛*6"], ["seq:1,3,6,_,_"]],
+            "ज़रीना ने गिलास ऐसे रखे — एक, तीन, छह। आगे कितने?",
+            "हर बार नीचे एक पंक्ति बढ़ती है — एक, फिर दो और, फिर तीन और। छह और चार — दस। दस और पाँच — पंद्रह।",
+            arows=[["seq:1,3,6,10,15"], ["T:+2  +3  +4  +5"]], theme="sunny")
+    s.append(S("D. अक्षरों के जाल में एक से दस तक की संख्याओं के अंग्रेज़ी नाम ढूँढो — वन, टू, थ्री, फ़ोर, फ़ाइव, सिक्स, सेवन, एट, नाइन, टेन। "
+               "जैसे पहली पंक्ति में — एट।", h="D. Find the numbers from 1 to 10.",
+               rows=[["seq:" + ",".join(w)] for w in ("eightts", "fivehte", "otworxv", "unineoe", "rnttenn", "sixowen")],
+               pause=3, theme="leaf"))
+    s += QA("E. Fill 1 to 5 so that the sum on both sides is equal.", [["box:"], ["box:", "sp:160", "box:"], ["box:", "sp:420", "box:"]],
+            "एक से पाँच तक की संख्याएँ गोलों में भरो, ताकि दोनों तरफ़ का जोड़ बराबर हो।",
+            "ऊपर पाँच रखो। बाईं तरफ़ एक और चार, दाईं तरफ़ दो और तीन। पाँच, एक, चार — दस। पाँच, दो, तीन — दस। बराबर!",
+            arows=[["box:5"], ["box:1", "sp:160", "box:2"], ["box:4", "sp:420", "box:3"], ["T:5+1+4 = 10 = 5+2+3"]], think=4,
+            theme="leaf")
+    s += QA("F. Gillu's favourite number is 8.", [["emoji:🐿️", "n:8"]], "ऐसे सवाल बनाओ जिनका जवाब आठ हो — गिल्लू ख़ुश हो जाएगी!",
+            "चार और चार। पाँच और तीन। दस माइनस दो। नौ माइनस एक। छह और दो।",
+            arows=[["T:4 + 4 = 8", "T:5 + 3 = 8"], ["T:10 − 2 = 8", "T:9 − 1 = 8"]], theme="leaf")
+    tri, sq, ci = "shape:triangle:#f1c40f", "shape:square:#3498db", "shape:circle:#e74c3c"
+    s += QA("G. Each shape only once in every row and column.", [[tri, "box:", "box:"], ["box:", sq, "box:"], ["box:", "box:", ci]],
+            "त्रिभुज, वर्ग और गोला — हर पंक्ति और हर खड़ी कतार में हर आकार सिर्फ़ एक बार।",
+            "पहली पंक्ति — त्रिभुज, गोला, वर्ग। दूसरी — गोला, वर्ग, त्रिभुज। तीसरी — वर्ग, त्रिभुज, गोला।",
+            arows=[[tri, ci, sq], [ci, sq, tri], [sq, tri, ci]], think=4, theme="sky")
+    s.append(S("H. यही खेल चार चीज़ों से — चार बटन, चार कंकड़, चार बीज, चार मिट्टी की गोलियाँ। चार-चार के खानों में ऐसे रखो कि "
+               "हर पंक्ति और कतार में हर चीज़ एक ही बार आए। और भी तरीक़े ढूँढो!", h="H. Try with 4 objects",
+               rows=[["🔘*1", "🪨*1", "🫘*1", "🟤*1"], ["🫘*1", "🟤*1", "🔘*1", "🪨*1"], ["🪨*1", "🔘*1", "🟤*1", "🫘*1"],
+                     ["🟤*1", "🫘*1", "🪨*1", "🔘*1"]], pause=2, theme="sky"))
+    s += QA("I. Who am I? (A mirror can help you.)", [["mirror:25", "mirror:73"], ["mirror:52", "mirror:39"]],
+            "ये संख्याएँ उल्टी लिखी हैं। शीशे में देखो तो कौन-सी हैं?", "पच्चीस, तिहत्तर, बावन और उनतालीस।",
+            arows=[["T:25", "T:73"], ["T:52", "T:39"]], theme="sky")
+    who = [("i. Between 5 and 10. Three more when upside down.", 6, "पाँच और दस के बीच, उल्टा करने पर तीन ज़्यादा — छह, उल्टा नौ।"),
+           ("ii. 3 more than 8 and 3 less than 14.", 11, "आठ से तीन ज़्यादा — ग्यारह। चौदह से तीन कम — ग्यारह।"),
+           ("iii. After 50, before 54. Sum of digits is 7.", 52, "इक्यावन, बावन, तिरपन — बावन, क्योंकि पाँच और दो सात।"),
+           ("iv. Just before 40.", 39, "चालीस से ठीक पहले — उनतालीस।"),
+           ("v. Add 5 to me and you get 24.", 19, "उन्नीस और पाँच — चौबीस।"),
+           ("vi. Just after 35.", 36, "पैंतीस के ठीक बाद — छत्तीस।"),
+           ("vii. Reduce 8 from me and 14 is left.", 22, "बाईस में से आठ — चौदह।")]
+    for i in range(0, 7, 2):
+        grp = who[i:i + 2]
+        s += QA("J. Who am I?", [[f"t:{q}"] for q, _, _ in grp], "मैं कौन हूँ?", " ".join(e for _, _, e in grp),
+                arows=[[f"t:{q}", f"box:{a}"] for q, a, _ in grp], think=4, theme="leaf")
+    s.append(S("K. छह तीलियों से शून्य बना है। एक तीली खिसकाकर दूसरी संख्या बनाओ — बीच में एक तीली लगाओ तो छह या नौ बन जाता है!",
+               h="K. Matchstick puzzle", rows=[["n:0", "→", "n:6", "n:9"]], theme="leaf"))
+    s.append(S("L और O — घड़े का टूटा टुकड़ा उसके आकार से मिलाकर ढूँढो। और बंदर की परछाईं में वह चुनो जो बिल्कुल बंदर जैसी हो — "
+               "पूँछ, हाथ, पैर सब एक जैसे।", h="L. Missing piece   O. Identical shadow", rows=[["🏺*1", "gap", "🐒*1"]], theme="leaf"))
+    s += QA("M. How many times can you subtract 5 from 25?", [["T:25"]], "पच्चीस में से पाँच कितनी बार घटा सकते हो?",
+            "पच्चीस, बीस, पंद्रह, दस, पाँच, शून्य — पाँच बार।", arows=[["seq:25,20,15,10,5,0"], ["T:5 times"]], theme="sky")
+    chart = "seq:4,9,6,7", "seq:16,0,8,5", "seq:15,13,1,2", "seq:17,10,3,12"
+    s += QA("N. Place 3 seeds so the sum is 17.", [[c] for c in chart], "तीन बीज ऐसे रखो कि संख्याओं का जोड़ सत्रह हो।",
+            "कई तरीक़े हैं — चार, छह, सात। नौ, आठ, शून्य। सोलह, एक, शून्य। दस, सात, शून्य। बारह, पाँच, शून्य।",
+            arows=[["T:4 + 6 + 7 = 17"], ["T:9 + 8 + 0 = 17"], ["T:10 + 7 + 0 = 17"]], think=4, theme="sky")
+    s += QA("With 2 seeds — total 17?", [[c] for c in chart], "और सिर्फ़ दो बीज हों तो?",
+            "सत्रह और शून्य, सोलह और एक, पंद्रह और दो, तेरह और चार, बारह और पाँच, दस और सात, नौ और आठ।",
+            arows=[["T:17+0  16+1  15+2"], ["T:13+4  12+5  10+7  9+8"]], think=3, theme="sky")
+    s += QA("P. Write 5 to 9 so row and column have the same total.", [["sp:150", "box:", "sp:150"], ["box:", "box:", "box:"],
+                                                                         ["sp:150", "box:", "sp:150"]],
+            "पाँच से नौ तक की संख्याएँ ऐसे भरो कि पंक्ति और कतार का जोड़ बराबर हो।",
+            "बीच में सात। पंक्ति में पाँच, सात, नौ — इक्कीस। कतार में छह, सात, आठ — इक्कीस।",
+            arows=[["sp:150", "box:6", "sp:150"], ["box:5", "box:7", "box:9"], ["sp:150", "box:8", "sp:150"]], think=4, theme="sunny")
+    s += QA("Q. Get the centre number by addition or subtraction.", [["n:6", "gap", "n:11", "gap", "n:15"]],
+            "बीच की संख्या जोड़ या घटाव से बनाओ।",
+            "छह — सात माइनस एक, तीन और तीन। ग्यारह — दस और एक, बारह माइनस एक। पंद्रह — दस और पाँच, आठ और सात, बीस माइनस पाँच।",
+            arows=[["T:6 = 7 − 1 = 3 + 3"], ["T:11 = 10 + 1 = 12 − 1"], ["T:15 = 10 + 5 = 20 − 5"]], think=3.5, theme="sunny")
+    s += QA("R. Write the correct numbers — make 15.", [["seq:3,6,10,4,9,7,2,8"]], "हर संख्या के साथ क्या जोड़ें कि पंद्रह बने?",
+            "तीन और बारह, छह और नौ, दस और पाँच, चार और ग्यारह, नौ और छह, सात और आठ, दो और तेरह, आठ और सात।",
+            arows=[["T:3+12  6+9  10+5  4+11"], ["T:9+6  7+8  2+13  8+7"]], think=4, theme="sunny")
+    s += QA("S. Sarita has coins of ₹10, ₹5, ₹2, ₹1. Fewest coins for ₹49?", [["coin:10", "coin:5", "coin:2", "coin:1"]],
+            "उनचास रुपये, कम से कम कितने सिक्कों से?",
+            "पहले बड़े सिक्के — चार दस के, चालीस। फिर पाँच — पैंतालीस। फिर दो और दो — उनचास। कुल सात सिक्के।",
+            arows=[["coin:10", "coin:10", "coin:10", "coin:10"], ["coin:5", "coin:2", "coin:2", "=", "T:₹49"], ["T:7 coins"]], think=4,
+            theme="leaf")
+    s += QA("T. Find out the value of orange.", [["🍉*1", "+", "🍉*1", "=", "T:8"], ["🍎*1", "+", "🍉*1", "=", "T:10"], ["🍎*1", "=", "box:"]],
+            "दो तरबूज़ आठ, तो एक तरबूज़ कितना? और संतरा?",
+            "चार और चार — आठ, तो तरबूज़ चार। संतरा और चार — दस, तो संतरा छह।",
+            arows=[["🍉*1", "=", "box:4"], ["🍎*1", "=", "box:6"]], theme="leaf")
+    s += QA("U. Ball game — balls 2, 4, 6, 8 (turn one!)", [["seq:2,4,6,8"]],
+            "तीन गेंदें चुनो — जोड़ पंद्रह हो। फिर सबसे बड़ा जोड़, और सबसे छोटा। संकेत — गेंद घुमाओ, छह उल्टा होकर नौ बनता है!",
+            "पंद्रह — दो, चार, नौ। सबसे बड़ा — चार, आठ, नौ — इक्कीस। सबसे छोटा — दो, चार, छह — बारह।",
+            arows=[["T:2 + 4 + 9 = 15"], ["T:4 + 8 + 9 = 21"], ["T:2 + 4 + 6 = 12"]], think=4, theme="sky")
+    d = chapter(14, "Puzzles", "पहेलियाँ", s, None, "संख्याओं की मज़ेदार पहेलियाँ")
+    d["title"] = "कक्षा 1 गणित — पहेलियाँ"
+    d["youtube_title"] = "Class 1 Maths Puzzles | पहेलियाँ | हिंदी में"
+    d["slides"][0]["heading"] = "पहेलियाँ"
+    d["slides"][0]["narration"] = d["slides"][0]["narration"].replace("आज हम गणित का अध्याय 14 पढ़ेंगे — पहेलियाँ", "आज किताब की आख़िरी पहेलियाँ हल करेंगे")
+    return d
+
+
+CHAPTERS = {1: ch1, 2: ch2, 3: ch3, 4: ch4, 5: ch5, 6: ch6, 7: ch7, 8: ch8, 9: ch9, 10: ch10, 11: ch11, 12: ch12, 13: ch13, 14: ch14}
 
 
 def write(n, data):

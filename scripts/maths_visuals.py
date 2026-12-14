@@ -321,6 +321,14 @@ def _shape(kind, color, size=170):
             a = -math.pi / 2 + i * math.pi / 5
             pts.append((size / 2 + r * math.cos(a), size / 2 + r * math.sin(a)))
         d.polygon(pts, fill=c, outline=INK, width=4)
+    elif kind == "flower":
+        cx = cy = size / 2
+        r = size * 0.2
+        for k in range(6):
+            a = k * math.pi / 3
+            px, py = cx + math.cos(a) * size * 0.24, cy + math.sin(a) * size * 0.24
+            d.ellipse([px - r, py - r, px + r, py + r], fill=c, outline=INK, width=3)
+        d.ellipse([cx - r * 0.8, cy - r * 0.8, cx + r * 0.8, cy + r * 0.8], fill=(255, 213, 79), outline=INK, width=3)
     elif kind == "hexagon":
         pts = [(size / 2 + (s - o) / 2 * math.cos(math.pi / 3 * i), size / 2 + (s - o) / 2 * math.sin(math.pi / 3 * i))
                for i in range(6)]
@@ -450,6 +458,50 @@ def _tower(n, block=70):
     return im
 
 
+def _rod(spec, vertical=False):
+    """rod:LEN:THICK:#color — a long/short, thick/thin stick (pixels)."""
+    parts = spec.split(":")
+    L, T = int(parts[0]), int(parts[1])
+    c = parts[2] if len(parts) > 2 and parts[2] else "#e67e22"
+    w, h = (T + 8, L + 8) if vertical else (L + 8, T + 8)
+    im = _rgba(w, h)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4, 4, w - 4, h - 4], radius=min(T // 2, 30), fill=c, outline=INK, width=4)
+    return im
+
+
+def _arrow(direction, size=150, color=(52, 120, 220)):
+    im = _rgba(size, size)
+    d = ImageDraw.Draw(im)
+    m, sh = size / 2, size * 0.16
+    pts = [(m - sh, size * 0.92), (m - sh, size * 0.45), (size * 0.15, size * 0.45), (m, size * 0.06),
+           (size * 0.85, size * 0.45), (m + sh, size * 0.45), (m + sh, size * 0.92)]
+    d.polygon(pts, fill=color, outline=INK)
+    ang = {"up": 0, "left": 90, "down": 180, "right": 270}[direction]
+    return im.rotate(ang, resample=Image.BICUBIC)
+
+
+def _grid(ctx, spec, cell=88):
+    """grid:START:END:h1,h2,..  — a number chart, 10 per row, highlighted cells."""
+    parts = spec.split(":")
+    a, b = int(parts[0]), int(parts[1])
+    hl = {int(x) for x in parts[2].split(",") if x} if len(parts) > 2 and parts[2] else set()
+    blank = {int(x) for x in parts[3].split(",") if x} if len(parts) > 3 and parts[3] else set()
+    n = b - a + 1
+    rows = math.ceil(n / 10)
+    im = _rgba(10 * cell + 8, rows * cell + 8)
+    d = ImageDraw.Draw(im)
+    for i in range(n):
+        v = a + i
+        x, y = 4 + (i % 10) * cell, 4 + (i // 10) * cell
+        d.rectangle([x, y, x + cell, y + cell], fill=(255, 236, 150) if v in hl else (255, 255, 255), outline=INK, width=2)
+        if v in blank:
+            continue
+        t = _text(ctx, str(v), 40, INK)
+        im.paste(t, (int(x + (cell - t.width) / 2), int(y + (cell - t.height) / 2)), t)
+    return im
+
+
 def token(ctx, tok):
     tok = str(tok)
     if tok in OPS:
@@ -530,6 +582,19 @@ def token(ctx, tok):
         return _flag()
     if kind == "emoji":
         return ctx.emoji(rest, 260)
+    if kind == "sz":  # sz:🧑:180 — an emoji at a chosen height (tall/short, big/small)
+        emo, _, h = rest.rpartition(":")
+        return ctx.emoji(emo, int(h))
+    if kind == "rod":
+        return _rod(rest)
+    if kind == "vrod":
+        return _rod(rest, vertical=True)
+    if kind == "arrow":
+        return _arrow(rest)
+    if kind == "grid":
+        return _grid(ctx, rest)
+    if kind == "sp":  # sp:N — blank space of N px
+        return _rgba(int(rest), 10)
     return _text(ctx, tok, 70, ctx.theme["text"])
 
 
