@@ -1,0 +1,173 @@
+# Sample Hindi lesson (Google Hindi female voice).
+title: हिंदी वर्णमाला — स्वर (नमूना)
+theme: sunny
+narration_language: hi
+tts_engine: google
+zoom: false
+youtube_title: 'हिंदी वर्णमाला: स्वर अ से ऊ | Hindi Alphabet for Kids | Class 1'
+youtube_description: 'हिंदी वर्णमाला के स्वर अ, आ, इ, ई, उ, ऊ — चित्रों वाले शब्द और अभ्यास।
+
+  Learn Hindi vowels (अ to ऊ) with picture words and a practice quiz. For Class 1 / UKG kids.
+
+
+  #HindiAlphabet #Varnamala #HindiForKids #Class1Hindi'
+slides:
+- heading: हिंदी वर्णमाला — स्वर
+  big: अ आ इ
+  big_size: 300
+  text: अ से ऊ तक
+  text_size: 80
+  narration: नमस्ते बच्चो! आज हम हिंदी वर्णमाला के स्वर सीखेंगे। अ, आ, इ, ई, उ, ऊ।
+  pause: 1
+- heading: अ
+  big: अ
+  big_size: 420
+  theme: sunny
+  narration: यह है अ। मेरे साथ बोलो, अ! अ!
+  pause: 1.2
+- big: अ
+  emoji: 🍍
+  word: अनानास
+  first: अ
+  text: अनानास मीठा और रसीला होता है।
+  text_size: 64
+  theme: sunny
+  narration: अ से अनानास। अनानास मीठा और रसीला होता है। बोलो, अनानास!
+  pause: 1.2
+- heading: आ
+  big: आ
+  big_size: 420
+  theme: sky
+  narration: यह है आ। मेरे साथ बोलो, आ! आ!
+  pause: 1.2
+- big: आ
+  emoji: 🥭
+  word: आम
+  first: आ
+  text: आम फलों का राजा है।
+  text_size: 64
+  theme: sky
+  narration: आ से आम। आम फलों का राजा है। बोलो, आम!
+  pause: 1.2
+- heading: इ
+  big: इ
+  big_size: 420
+  theme: leaf
+  narration: यह है इ। मेरे साथ बोलो, इ! इ!
+  pause: 1.2
+- big: इ
+  emoji: 🚂
+  word: इंजन
+  first: इ
+  text: इंजन रेलगाड़ी को खींचता है।
+  text_size: 64
+  theme: leaf
+  narration: इ से इंजन। इंजन रेलगाड़ी को खींचता है। बोलो, इंजन!
+  pause: 1.2
+- heading: ई
+  big: ई
+  big_size: 420
+  theme: sunny
+  narration: यह है ई। मेरे साथ बोलो, ई! ई!
+  pause: 1.2
+- big: ई
+  emoji: 🧱
+  word: ईंट
+  first: ई
+  text: ईंटों से घर बनता है।
+  text_size: 64
+  theme: sunny
+  narration: ई से ईंट। ईंटों से घर बनता है। बोलो, ईंट!
+  pause: 1.2
+- heading: उ
+  big: उ
+  big_size: 420
+  theme: sky
+  narration: यह है उ। मेरे साथ बोलो, उ! उ!
+  pause: 1.2
+- big: उ
+  emoji: 🦉
+  word: उल्लू
+  first: उ
+  text: उल्लू रात में जागता है।
+  text_size: 64
+  theme: sky
+  narration: उ से उल्लू। उल्लू रात में जागता है। बोलो, उल्लू!
+  pause: 1.2
+- heading: ऊ
+  big: ऊ
+  big_size: 420
+  theme: leaf
+  narration: यह है ऊ। मेरे साथ बोलो, ऊ! ऊ!
+  pause: 1.2
+- big: ऊ
+  emoji: 🧶
+  word: ऊन
+  first: ऊ
+  text: ऊन से गरम स्वेटर बनता है।
+  text_size: 64
+  theme: leaf
+  narration: ऊ से ऊन। ऊन से गरम स्वेटर बनता है। बोलो, ऊन!
+  pause: 1.2
+- heading: आओ अभ्यास करें!
+  big: '? ? ?'
+  big_size: 260
+  theme: leaf
+  text: तस्वीर देखो और बताओ — यह किस अक्षर से शुरू होता है?
+  text_size: 60
+  narration: आओ अभ्यास करें! तस्वीर देखो, और बताओ यह किस अक्षर से शुरू होता है।
+  pause: 1
+- heading: बताओ!
+  emoji: 🥭
+  text: '?'
+  text_size: 140
+  theme: leaf
+  narration: यह क्या है? यह किस अक्षर से शुरू होता है?
+  pause: 3
+- big: आ
+  emoji: 🥭
+  word: आम
+  first: आ
+  theme: leaf
+  narration: शाबाश! यह है आम। आम आ से शुरू होता है।
+  pause: 1
+- heading: बताओ!
+  emoji: 🦉
+  text: '?'
+  text_size: 140
+  theme: leaf
+  narration: यह क्या है? यह किस अक्षर से शुरू होता है?
+  pause: 3
+- big: उ
+  emoji: 🦉
+  word: उल्लू
+  first: उ
+  theme: leaf
+  narration: शाबाश! यह है उल्लू। उल्लू उ से शुरू होता है।
+  pause: 1
+- heading: बताओ!
+  emoji: 🧱
+  text: '?'
+  text_size: 140
+  theme: leaf
+  narration: यह क्या है? यह किस अक्षर से शुरू होता है?
+  pause: 3
+- big: ई
+  emoji: 🧱
+  word: ईंट
+  first: ई
+  theme: leaf
+  narration: शाबाश! यह है ईंट। ईंट ई से शुरू होता है।
+  pause: 1
+- heading: आओ दोहराएँ
+  big: अ आ इ ई उ ऊ
+  big_size: 200
+  theme: sunny
+  narration: आओ दोहराएँ। अ, आ, इ, ई, उ, ऊ। एक बार फिर मेरे साथ। अ, आ, इ, ई, उ, ऊ।
+  pause: 2
+- heading: शाबाश बच्चो!
+  emoji: ⭐
+  text: 'अगला: ए ऐ ओ औ'
+  text_size: 70
+  narration: शाबाश बच्चो! अगले पाठ में हम ए, ऐ, ओ, औ सीखेंगे। फिर मिलेंगे!
+  pause: 2
