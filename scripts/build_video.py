@@ -12,6 +12,7 @@ Usage:
     python scripts/build_video.py --all --no-audio     # quick silent test
 """
 import argparse
+import unicodedata
 import glob
 import os
 import subprocess
@@ -174,7 +175,8 @@ def cluster_span(word, letter):
     if i < 0:
         i = next((k for k, c in enumerate(word) if c in CARRIERS.get(base, base)), 0)
     j = i + 1
-    while j < len(word) and (word[j] in MARKS or (word[j - 1] == "\u0a4d")):
+    while j < len(word) and (word[j] in MARKS or unicodedata.category(word[j]) in ("Mn", "Mc")
+                              or word[j - 1] in "\u0a4d\u094d"):
         j += 1
     return i, j
 
