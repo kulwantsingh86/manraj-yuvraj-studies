@@ -34,30 +34,32 @@ def S(say, h=None, rows=None, text=None, opts=None, ans=None, pause=1.2, theme=N
 
 def QA(h, rows, q, a, opts=None, ans=None, text=None, arows=None, atext=None, think=3.0, theme="leaf"):
     """Question (child thinks), then the solved answer."""
-    return [S(q + " सोचिए।", h=h, rows=rows, opts=opts, text=text, pause=think, theme=theme),
+    return [S(q + " सोचो!", h=h, rows=rows, opts=opts, text=text, pause=think, theme=theme),
             S(a, h=h, rows=arows or rows, opts=opts, ans=ans, text=atext or text, pause=1.2, theme=theme)]
 
 
 def chapter(n, en, hi, slides, nxt, about):
-    intro = S(f"नमस्ते बच्चो! आज हम गणित का अध्याय {n} पढ़ेंगे — {hi}। "
-              f"इसमें हम {about} सीखेंगे। तो चलिए, शुरू करते हैं!",
-              h=f"अध्याय {n}", rows=[[f"T:{en}"]], text=hi, text_size=80, theme="sunny", pause=1)
-    end = S(f"शाबाश बच्चो! आज आपने {about} सीखा। " + (f"अगले वीडियो में हम पढ़ेंगे — {nxt}। फिर मिलेंगे!" if nxt else
-                                                    "आपने पूरी किताब पूरी कर ली। फिर मिलेंगे!"),
-            h="शाबाश बच्चो!", rows=[["emoji:⭐"]], text=(f"अगला: {nxt}" if nxt else "बहुत बढ़िया!"),
+    """Intro/end slides. Everything on screen is English; narration is Hinglish."""
+    intro = S(f"Hello bachcho! आज हम Maths का Chapter {n} पढ़ेंगे — {en}. "
+              f"इसमें हम {about} सीखेंगे। तो चलो, शुरू करते हैं!",
+              h=f"Chapter {n}", rows=[[f"T:{en}"]], text="Class 1 Maths", text_size=70, theme="sunny", pause=1)
+    end = S(f"Well done, bachcho! आज आपने {about} सीखा। " + (f"Next video में हम पढ़ेंगे — {nxt}. फिर मिलेंगे, bye bye!"
+                                                          if nxt else "आपने पूरी book complete कर ली। Bye bye!"),
+            h="Well done!", rows=[["emoji:⭐"]], text=(f"Next: {nxt}" if nxt else "Great job!"),
             text_size=66, theme="sunny", pause=2)
     return dict(
-        title=f"कक्षा 1 गणित — अध्याय {n}",
+        title=f"Class 1 Maths — Chapter {n}",
         theme="sunny",
         narration_language="hi",
         tts_engine="google",
         speed=1.1,
         zoom=False,
-        youtube_title=f"Class 1 Maths Chapter {n}: {en} | {hi} | हिंदी में",
+        youtube_title=f"Class 1 Maths Chapter {n}: {en} | Explained in Hinglish",
         youtube_description=(
-            f"कक्षा 1 गणित, अध्याय {n} — {en} ({hi})। किताब के हर पेज और हर अभ्यास को हल करके समझाया गया है।\n"
-            f"Class 1 Mathematics (Joyful Mathematics) Chapter {n}: {en} — every page and exercise explained "
-            f"in Hindi with solved answers.\n\n#Class1Maths #JoyfulMathematics #MathsInHindi #KidsLearning"),
+            f"Class 1 Mathematics (Joyful Mathematics) Chapter {n}: {en} — every page and every exercise solved, "
+            f"explained in easy Hinglish (Hindi + English).\n"
+            f"कक्षा 1 गणित, Chapter {n} — हर page और हर exercise आसान Hinglish में।\n\n"
+            f"#Class1Maths #JoyfulMathematics #MathsInHinglish #KidsLearning"),
         slides=[intro] + slides + [end],
     )
 
@@ -65,126 +67,128 @@ def chapter(n, en, hi, slides, nxt, about):
 # ---------------------------------------------------------------- chapter 1
 def ch1():
     s = []
-    s.append(S("किताब में एक प्यारी सी कविता है — फ़री कैट। एक बच्चा अपनी रोएँदार बिल्ली को ढूँढ रहा है। "
-               "बिल्ली कभी किसी चीज़ के ऊपर छिपती है, कभी नीचे, कभी अंदर। आओ, बिल्ली के साथ जगह बताने वाले शब्द सीखें।",
+    s.append(S("Book में एक प्यारी सी poem है — Finding the Furry Cat. एक बच्चा अपनी furry cat को ढूँढ रहा है। "
+               "Cat कभी किसी चीज़ के on होती है, कभी under, कभी inside. चलो, cat के साथ position words सीखते हैं।",
                h="Let us Sing — Finding the Furry Cat", rows=[["emoji:🐈"]], theme="sky"))
     words = [
-        ("on", "पर", "🐈", "🚗", "बिल्ली कार के ऊपर बैठी है। इसे इंग्लिश में कहते हैं — ऑन। कैट इज़ ऑन द कार।"),
-        ("under", "नीचे", "🐈", "🛏️", "अब बिल्ली बिस्तर के नीचे छिपी है। नीचे को कहते हैं — अंडर। कैट इज़ अंडर द बेड।"),
-        ("inside", "अंदर", "🐈", "🧺", "बिल्ली टोकरी के अंदर है। अंदर को कहते हैं — इनसाइड।"),
-        ("outside", "बाहर", "🐈", "🏠", "बिल्ली घर के बाहर खड़ी है। बाहर को कहते हैं — आउटसाइड।"),
-        ("above", "ऊपर (हवा में)", "🎩", "🐈", "टोपी बिल्ली के ऊपर है, पर उसे छू नहीं रही। इसे कहते हैं — अबव।"),
-        ("below", "नीचे", "🐈", "🧶", "ऊन का गोला ऊपर है और बिल्ली उसके नीचे है। इसे कहते हैं — बिलो।"),
-        ("near", "पास", "🐈", "🌳", "बिल्ली पेड़ के पास है। पास को कहते हैं — नियर।"),
-        ("far", "दूर", "🐈", "🌳", "अब बिल्ली पेड़ से दूर है। दूर को कहते हैं — फ़ार।"),
+        ("on", "🐈", "🚗", "Cat car के ऊपर बैठी है। ऊपर, छूते हुए — इसे कहते हैं on. The cat is on the car."),
+        ("under", "🐈", "🛏️", "अब cat bed के नीचे छिपी है। नीचे को कहते हैं under. The cat is under the bed."),
+        ("inside", "🐈", "🧺", "Cat basket के अंदर है। अंदर मतलब inside. The cat is inside the basket."),
+        ("outside", "🐈", "🏠", "Cat घर के बाहर खड़ी है। बाहर मतलब outside. The cat is outside the house."),
+        ("above", "🎩", "🐈", "Hat cat के ऊपर है, पर उसे छू नहीं रही। इसे कहते हैं above. The hat is above the cat."),
+        ("below", "🐈", "🧶", "Wool का गोला ऊपर है और cat उसके नीचे। इसे कहते हैं below. The cat is below the ball of wool."),
+        ("near", "🐈", "🌳", "Cat tree के पास है। पास मतलब near. The cat is near the tree."),
+        ("far", "🐈", "🌳", "अब cat tree से दूर है। दूर मतलब far. The cat is far from the tree."),
     ]
-    for i, (en, hi, a, b, say) in enumerate(words):
+    for i, (en, a, b, say) in enumerate(words):
         rel = {"above": "above", "below": "under"}.get(en, en)
-        s.append(S(say, h=f"{en} — {hi}", rows=[[f"pos:{a}:{rel}:{b}"], [f"T:{en}"]], theme=THEMES[i % 3]))
-    s.append(S("कविता में आया — बिल्ली जार की बॉटम यानी तली पर खुरच रही थी, और कार के टॉप यानी सबसे ऊपर खेल रही थी। "
-               "टॉप मतलब सबसे ऊपर, बॉटम मतलब सबसे नीचे।",
+        s.append(S(say, h=en, rows=[[f"pos:{a}:{rel}:{b}"], [f"T:{en}"]], theme=THEMES[i % 3]))
+    s.append(S("Poem में cat jar के bottom पर थी, और car के top पर खेल रही थी। "
+               "Top मतलब सबसे ऊपर, और bottom मतलब सबसे नीचे।",
                h="top — bottom", rows=[["T:top"], ["emoji:🫙"], ["T:bottom"]], theme="sunny"))
-    # Look at the pictures of the poem and encircle the correct word.
-    s.append(S("अब किताब का पहला अभ्यास। कविता की तस्वीरें देखो और सही शब्द पर गोला लगाओ।",
+    s.append(S("अब book की पहली exercise. Look at the pictures and encircle the correct word. "
+               "Picture देखो और सही word पर circle लगाओ।",
                h="Encircle the correct word", rows=[["emoji:✏️"]], theme="leaf"))
     s += QA("A. The red ball is ___ the bed.", [["pos:🔴:under:🛏️"]],
-            "लाल गेंद बिस्तर के — अबव है, अंडर है, या ऑन है?",
-            "सही जवाब है — अंडर। लाल गेंद बिस्तर के नीचे है। द रेड बॉल इज़ अंडर द बेड।",
+            "The red ball is ___ the bed. Red ball bed के above है, under है, या on है?",
+            "सही answer है — under. Ball bed के नीचे है। The red ball is under the bed.",
             opts=["above", "under", "on"], ans=1)
     s += QA("B. The cat is ___ the car.", [["pos:🐈:on:🚗"]],
-            "बिल्ली कार के — इनसाइड है, आउटसाइड है, या ऑन है?",
-            "सही जवाब है — ऑन। बिल्ली कार के ऊपर बैठी है। द कैट इज़ ऑन द कार।",
+            "The cat is ___ the car. Cat car के inside है, outside है, या on है?",
+            "सही answer है — on. Cat car के ऊपर बैठी है। The cat is on the car.",
             opts=["inside", "outside", "on"], ans=2)
     s += QA("C. The man is lying ___ the tree.", [["pos:🧑:under:🌳"]],
-            "आदमी पेड़ के — अंडर लेटा है, इनसाइड लेटा है, या ऑन लेटा है?",
-            "सही जवाब है — अंडर। आदमी पेड़ के नीचे छाँव में लेटा है।",
+            "The man is lying ___ the tree. Man tree के under है, inside है, या on है?",
+            "सही answer है — under. Man tree के नीचे छाँव में लेटा है। The man is lying under the tree.",
             opts=["under", "inside", "on"], ans=0)
     s += QA("D. The cow is ___ the house.", [["pos:🐄:outside:🏠"]],
-            "गाय घर के — इनसाइड है, टॉप ऑफ़ है, या आउटसाइड है?",
-            "सही जवाब है — आउटसाइड। गाय घर के बाहर खड़ी है।",
+            "The cow is ___ the house. Cow घर के inside है, top of है, या outside है?",
+            "सही answer है — outside. Cow घर के बाहर खड़ी है। The cow is outside the house.",
             opts=["inside", "top of", "outside"], ans=2)
-    s.append(S("अब सोचो और बताओ।", h="Think and Answer", rows=[["emoji:🤔"]], theme="sky"))
+    s.append(S("Think and answer — सोचो और बताओ।", h="Think and Answer", rows=[["emoji:🤔"]], theme="sky"))
     s += QA("Where do you put your shoes?", [["cap:👟:shoes", "gap", "cap:🚪:room"]],
-            "आप अपने जूते कहाँ रखते हो — कमरे के अंदर या कमरे के बाहर?",
-            "जूते हम कमरे के बाहर उतारते हैं, ताकि कमरा साफ़ रहे। आउटसाइड द रूम।",
+            "Where do you put your shoes? Shoes कहाँ रखते हो — inside the room या outside the room?",
+            "Shoes हम room के बाहर उतारते हैं, ताकि room साफ़ रहे। Outside the room.",
             opts=["Inside", "Outside"], ans=1, theme="sky")
     s += QA("Where do you throw the garbage?", [["cap:🍌:peel", "gap", "cap:🗑️:dustbin"]],
-            "कूड़ा कहाँ डालते हैं — कूड़ेदान के अंदर या बाहर?",
-            "कूड़ा हमेशा कूड़ेदान के अंदर डालते हैं। इनसाइड द डस्टबिन। सफ़ाई रखना अच्छी आदत है।",
+            "Where do you throw the garbage? Garbage यानी कूड़ा — dustbin के inside या outside?",
+            "Garbage हमेशा dustbin के inside डालते हैं। Inside the dustbin. सफ़ाई रखना good habit है।",
             opts=["Inside", "Outside"], ans=0, theme="sky")
-    s.append(S("खेल का समय! दो टीमें बनाओ। एक टीम सफ़ेद चॉक या लाल गेंद छिपाएगी, और जगह के शब्दों से इशारा देगी — "
-               "जैसे, सफ़ेद चीज़ बोर्ड के पास और मेज़ के नीचे है। दूसरी टीम ढूँढेगी।",
+    s.append(S("Game time! Let us play. दो teams बनाओ। एक team white chalk या red ball छिपाएगी, और position words से hint देगी — "
+               "जैसे, the white thing is near the board and under the table. दूसरी team ढूँढेगी।",
                h="Let us Play — Find the Things", rows=[["pos:⚪:under:🪑"]], text="near the board, under the table",
                theme="sunny"))
-    s.append(S("एक और खेल — गेंद फेंको! गेंद टोकरी के अंदर गई तो सब बोलेंगे — इन! बाहर गिरी तो बोलेंगे — आउट!",
+    s.append(S("एक और game — ball फेंको! Ball basket के inside गई तो सब बोलेंगे — IN! बाहर गिरी तो बोलेंगे — OUT!",
                h="Let us Play — Throw the Ball", rows=[["pos:⚽:inside:🧺", "T:IN"], ["pos:⚽:outside:🧺", "T:OUT"]],
                theme="sunny"))
-    s.append(S("अब करके देखो — लेट अस डू।", h="Let us Do", rows=[["emoji:✏️"]], theme="leaf"))
+    s.append(S("अब करके देखो — Let us do.", h="Let us Do", rows=[["emoji:✏️"]], theme="leaf"))
     s += QA("A. Tick the things which are inside.", [["pos:🌼:inside:🧺", "pos:👧:inside:🚗"]],
-            "इनमें से कौन सी चीज़ें अंदर हैं?",
-            "फूल टोकरी के अंदर हैं, और बच्ची कार के अंदर बैठी है। दोनों पर टिक लगेगा।",
+            "Tick the things which are inside. कौन सी चीज़ें अंदर हैं?",
+            "Flowers basket के inside हैं, और girl car के inside बैठी है। दोनों पर tick.",
             arows=[["pos:🌼:inside:🧺", "tick", "pos:👧:inside:🚗", "tick"]])
     s += QA("B. Tick the things which are outside.", [["pos:🐻:outside:⛺", "pos:🦆:outside:📦"]],
-            "इनमें से कौन सी चीज़ें बाहर हैं?",
-            "भालू गुफ़ा जैसे तंबू के बाहर है, और बत्तख डिब्बे के बाहर है। दोनों पर टिक।",
+            "Tick the things which are outside. कौन सी चीज़ें बाहर हैं?",
+            "Bear tent के outside है, और duck box के outside है। दोनों पर tick.",
             arows=[["pos:🐻:outside:⛺", "tick", "pos:🦆:outside:📦", "tick"]])
     s += QA("C. i. A boy is sitting ___ the tree.", [["pos:👦:under:🌳"]],
-            "लड़का पेड़ के ऑन बैठा है या अंडर?",
-            "लड़का पेड़ के नीचे बैठकर पढ़ रहा है — अंडर द ट्री।", opts=["on", "under"], ans=1)
+            "A boy is sitting ___ the tree. On या under?",
+            "Boy tree के नीचे बैठकर पढ़ रहा है — a boy is sitting under the tree.", opts=["on", "under"], ans=1)
     s += QA("C. ii. Birds are ___ the tree.", [["pos:🐦:on:🌳"]],
-            "चिड़ियाँ पेड़ के ऑन हैं या अंडर?",
-            "चिड़ियाँ पेड़ की डाल पर बैठी हैं — ऑन द ट्री।", opts=["on", "under"], ans=0)
-    s.append(S("डी — चेहरे में नाक के नीचे मुस्कान बनाओ, और आँखों के ऊपर भौंहें बनाओ। "
-               "मुस्कान नाक के बिलो, और भौंहें आँखों के अबव।",
+            "Birds are ___ the tree. On या under?",
+            "Birds tree की डाल पर बैठी हैं — birds are on the tree.", opts=["on", "under"], ans=0)
+    s.append(S("D. Draw a smile below the nose, and eyebrows above the eyes. "
+               "मतलब — nose के नीचे smile बनाओ, और eyes के ऊपर eyebrows.",
                h="D. Draw a smile below the nose, eyebrows above the eyes", rows=[["emoji:🙂"]], theme="sunny"))
-    s.append(S("ई — हमारा राष्ट्रीय झंडा, तिरंगा। इसमें तीन रंग हैं — केसरिया, सफ़ेद और हरा। बीच में नीला अशोक चक्र है।",
-               h="E. Our National Flag — tiranga", rows=[["flag"]], theme="sky"))
+    s.append(S("E. Our National Flag — तिरंगा। इसमें तीन colours हैं — saffron, white और green. बीच में blue Ashoka Chakra है।",
+               h="E. Our National Flag", rows=[["flag"]], theme="sky"))
     flag = [["flag"]]
-    s += QA("i. Which colour is at the top of the tiranga?", flag, "तिरंगे में सबसे ऊपर कौन सा रंग है?",
-            "सबसे ऊपर केसरिया रंग है — सैफ़रन।", opts=["white", "saffron", "green"], ans=1, theme="sky")
-    s += QA("ii. Which colour is below the white colour?", flag, "सफ़ेद रंग के नीचे कौन सा रंग है?",
-            "सफ़ेद के नीचे हरा रंग है — ग्रीन।", opts=["pink", "saffron", "green"], ans=2, theme="sky")
-    s += QA("iii. Which colour is above the green colour?", flag, "हरे रंग के ऊपर कौन सा रंग है?",
-            "हरे के ऊपर सफ़ेद रंग है — व्हाइट।", opts=["white", "saffron", "yellow"], ans=0, theme="sky")
-    s += QA("iv. Where is the ashoka chakra?", flag, "अशोक चक्र कहाँ है — कोने में, बीच में, या एक तरफ़?",
-            "अशोक चक्र ठीक बीच में है — इन द मिडल।", opts=["on a corner", "in the middle", "on a side"], ans=1,
+    s += QA("i. Which colour is at the top of the tiranga?", flag,
+            "Which colour is at the top of the tiranga? सबसे ऊपर कौन सा colour है?",
+            "सबसे ऊपर saffron colour है।", opts=["white", "saffron", "green"], ans=1, theme="sky")
+    s += QA("ii. Which colour is below the white colour?", flag,
+            "Which colour is below the white colour? White के नीचे कौन सा colour है?",
+            "White के नीचे green colour है।", opts=["pink", "saffron", "green"], ans=2, theme="sky")
+    s += QA("iii. Which colour is above the green colour?", flag,
+            "Which colour is above the green colour? Green के ऊपर?",
+            "Green के ऊपर white colour है।", opts=["white", "saffron", "yellow"], ans=0, theme="sky")
+    s += QA("iv. Where is the ashoka chakra?", flag,
+            "Where is the Ashoka Chakra? Corner पर, middle में, या side पर?",
+            "Ashoka Chakra ठीक बीच में है — in the middle.", opts=["on a corner", "in the middle", "on a side"], ans=1,
             theme="sky")
-    # train
     tr = "white,blue,red,white,white"
-    s.append(S("अब एक और कविता — छुक छुक चली हमारी रेल! इसमें दो नए शब्द हैं — बिफ़ोर, यानी पहले; और आफ़्टर, यानी बाद में। "
-               "इंजन सबसे आगे है, उसके बाद डिब्बे आते हैं।",
+    s.append(S("अब — Chhuk Chhuk goes our Train! इसमें दो नए words हैं — before, यानी पहले; और after, यानी बाद में। "
+               "Engine सबसे आगे है, उसके after bogies आती हैं।",
                h="Chhuk Chhuk goes our Train!", rows=[[f"train:{tr}"], ["T:before", "T:after"]], theme="sunny"))
     s += QA("A. How many bogies are there after the engine?", [[f"train:{tr}"]],
-            "इंजन के बाद कितने डिब्बे हैं? गिनो।",
-            "एक, दो, तीन, चार, पाँच। इंजन के बाद पाँच डिब्बे हैं।", arows=[[f"train:{tr}"], ["box:5"]])
+            "How many bogies are there after the engine? Engine के बाद कितनी bogies हैं? गिनो।",
+            "One, two, three, four, five. Engine के after पाँच bogies हैं — five.", arows=[[f"train:{tr}"], ["box:5"]])
     s += QA("B. How many bogies are there before the red bogie?", [[f"train:{tr}"]],
-            "लाल डिब्बे से पहले कितने डिब्बे हैं?",
-            "लाल डिब्बे से पहले — सफ़ेद और नीला — दो डिब्बे हैं।", arows=[[f"train:{tr}"], ["box:2"]])
-    s.append(S("सी — लाल डिब्बे के बाद वाले डिब्बों में नारंगी रंग भरो। डी — लाल डिब्बे से पहले वाले डिब्बों में नीला रंग भरो। "
-               "देखो, ऐसी बनेगी हमारी रेल।",
+            "How many bogies are there before the red bogie? Red bogie से पहले कितनी?",
+            "Red bogie से पहले — white और blue — दो bogies हैं। Two.", arows=[[f"train:{tr}"], ["box:2"]])
+    s.append(S("C. Colour the bogies after the red bogie orange. मतलब red के बाद वाली bogies में orange colour. "
+               "D. Colour the bogies before the red bogie blue — red से पहले वाली bogies blue. ऐसी बनेगी हमारी train.",
                h="C, D. Colour the bogies", rows=[["train:blue,blue,red,orange,orange"]],
                text="before red: blue     after red: orange", theme="sunny"))
-    s.append(S("खेल — सब बच्चे एक-दूसरे के कंधे पकड़कर रेल बनाओ। हर बच्चा बताएगा कि उससे पहले कौन है और बाद में कौन। "
-               "जैसे — मुझसे पहले कोई नहीं, और मीरा मेरे बाद है।",
+    s.append(S("Let us play — सब बच्चे एक-दूसरे के कंधे पकड़कर train बनाओ। हर बच्चा बताएगा कि उससे before कौन है और after कौन। "
+               "जैसे — No one is before me and Meera is after me.",
                h="Let us Play", rows=[["🧒*5"]], text="No one is before me and Meera is after me.", theme="sky"))
-    # sorting
-    s.append(S("सुवाली और रोहित चीज़ों के समूह बना रहे हैं। सुवाली ने सारे कंकड़ एक साथ रखे। "
-               "रोहित ने पत्तियाँ एक समूह में और चॉक के टुकड़े दूसरे समूह में रखे। एक जैसी चीज़ों को साथ रखना — इसे छाँटना कहते हैं।",
+    s.append(S("Suwali और Rohit चीज़ों के groups बना रहे हैं। Suwali ने सारे pebbles एक साथ रखे। "
+               "Rohit ने leaves एक group में और chalk pieces दूसरे group में। एक जैसी चीज़ों को साथ रखना — इसे sorting कहते हैं।",
                h="Making groups", rows=[["🪨*5", "gap", "🍃*5", "gap", "⚪*4"]], theme="leaf"))
     s += QA("Why did Suwali make such groups?", [["🔵*5", "gap", "🔴*4", "gap", "🟢*3"]],
-            "सुवाली ने बटनों के तीन समूह बनाए। उसने ऐसे समूह क्यों बनाए?",
-            "सुवाली ने बटनों को रंग के हिसाब से छाँटा — नीले बटन एक साथ, लाल एक साथ, और हरे एक साथ।",
+            "Suwali ने buttons के तीन groups बनाए। Why did Suwali make such groups?",
+            "Suwali ने buttons को colour के हिसाब से sort किया — blue एक साथ, red एक साथ, green एक साथ। By colour.",
             text="by colour")
-    s.append(S("बटनों को और तरीक़ों से भी छाँट सकते हैं — आकार से, जैसे गोल और चौकोर; नाप से, जैसे बड़े और छोटे; "
-               "या छेदों की गिनती से, दो छेद वाले और चार छेद वाले।",
+    s.append(S("Buttons को और तरीक़ों से भी sort कर सकते हैं — by shape, जैसे round और square; by size, बड़े और छोटे; "
+               "या by holes — दो holes वाले और चार holes वाले।",
                h="Sort in other ways", rows=[["shape:circle:#3498db", "shape:circle:#e74c3c", "gap",
                                               "shape:square:#2ecc71", "shape:square:#f1c40f"]],
                text="by shape • by size • by holes", theme="leaf"))
-    s.append(S("घर का काम — अपने कमरे या कक्षा की अलमारी सजाओ। दो चीज़ें नीचे के खाने में रखो, एक चीज़ ऊपर के खाने में। "
-               "और बताओ कौन सी चीज़ किसके ऊपर, नीचे, अंदर या बाहर है।",
+    s.append(S("Project work — अपने room या class की shelf सजाओ। दो चीज़ें नीचे वाले खाने में, एक चीज़ ऊपर वाले में। "
+               "फिर बताओ कौन सी चीज़ किसके on, under, inside या outside है।",
                h="Project Work", rows=[["emoji:🗄️"]], theme="sky"))
-    return chapter(1, "Finding the Furry Cat!", "फ़री कैट को ढूँढो", s, "What is Long, What is Round?",
-                   "जगह बताने वाले शब्द — ऊपर, नीचे, अंदर, बाहर, पहले और बाद में")
+    return chapter(1, "Finding the Furry Cat!", "", s, "What is Long, What is Round?",
+                   "position words — on, under, inside, outside, above, below, before और after")
 
 
 # ---------------------------------------------------------------- chapter 2
