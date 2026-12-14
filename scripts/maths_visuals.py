@@ -97,27 +97,40 @@ def _box(ctx, s, size=150):
 
 
 def _hand(n, size=260):
-    """A simple hand: palm plus five fingers, n of them raised (thumb counts last)."""
-    w, h = int(size * 0.8), size
-    im = _rgba(w, h)
+    """A hand showing n fingers (0-5): separate fingers, folded ones are just knuckles; the thumb is the 5th."""
+    W, H = int(size * 0.95), size
+    big = 3  # draw large, then shrink for smooth edges
+    im = _rgba(W * big, H * big)
     d = ImageDraw.Draw(im)
-    skin, line = (245, 200, 160), (180, 120, 80)
-    pw, ph = w * 0.7, h * 0.42
-    px, py = (w - pw) / 2 + w * 0.06, h - ph - 4
-    fw = pw / 4.3
-    for i in range(4):  # index .. little finger, left to right
+    skin, line = (246, 204, 166), (170, 110, 70)
+    lw = 4 * big
+    fw, gap = 0.13 * W * big, 0.035 * W * big
+    px0 = 0.26 * W * big
+    py = 0.52 * H * big
+    lengths = [0.40, 0.45, 0.42, 0.33]  # index, middle, ring, little
+    for i in range(4):
+        x0 = px0 + i * (fw + gap)
         up = i < min(n, 4)
-        fh = h * (0.5 if up else 0.14) * (1 - 0.12 * abs(i - 1))
-        x0 = px + i * (pw / 4) + (pw / 4 - fw) / 2
-        d.rounded_rectangle([x0, py - fh, x0 + fw, py + 20], radius=fw / 2, fill=skin, outline=line, width=3)
-    thumb_up = n >= 5
-    if thumb_up:
-        d.rounded_rectangle([px - fw * 1.1, py - h * 0.05, px + fw * 0.2, py + ph * 0.55], radius=fw / 2,
-                            fill=skin, outline=line, width=3)
-    else:
-        d.rounded_rectangle([px - fw * 0.3, py + ph * 0.25, px + fw * 0.9, py + ph * 0.7], radius=fw / 2,
-                            fill=skin, outline=line, width=3)
-    d.rounded_rectangle([px, py, px + pw, h - 4], radius=pw * 0.2, fill=skin, outline=line, width=3)
+        top = py - (lengths[i] * H * big if up else 0.06 * H * big)
+        d.rounded_rectangle([x0, top, x0 + fw, py + fw], radius=fw / 2, fill=skin, outline=line, width=lw)
+        if up:
+            d.line([(x0 + fw * 0.25, top + fw * 0.9), (x0 + fw * 0.75, top + fw * 0.9)], fill=line, width=lw // 2)
+    palm_r = px0 + 4 * fw + 3 * gap
+    d.rounded_rectangle([px0 - 0.02 * W * big, py, palm_r + 0.02 * W * big, 0.97 * H * big], radius=0.12 * W * big,
+                        fill=skin, outline=line, width=lw)
+    for i in range(4):  # hide the finger bottoms behind the palm, redraw palm top edge between fingers
+        x0 = px0 + i * (fw + gap)
+        d.rectangle([x0 + lw, py + lw, x0 + fw - lw, py + fw + lw], fill=skin)
+    # thumb
+    t = _rgba(int(fw * 1.25), int(0.44 * H * big) if n >= 5 else int(0.2 * H * big))
+    td = ImageDraw.Draw(t)
+    td.rounded_rectangle([lw, lw, t.width - lw, t.height - lw], radius=t.width / 2, fill=skin, outline=line, width=lw)
+    t = t.rotate(35 if n >= 5 else 70, expand=True, resample=Image.BICUBIC)
+    tx = int(px0 - t.width * (0.62 if n >= 5 else 0.45))
+    ty = int(py - t.height * (0.15 if n >= 5 else -0.2))
+    im.paste(t, (tx, ty), t)
+    d.rectangle([px0 + lw, py + 0.12 * H * big, px0 + 0.1 * W * big, 0.9 * H * big], fill=skin)
+    im = im.resize((W, H), Image.LANCZOS)
     return im
 
 
@@ -171,6 +184,35 @@ def _beads(total, coloured, size=60):
         x = 30 + i * (size + 6)
         fill = BEAD if i < coloured else (255, 255, 255)
         d.ellipse([x, 20, x + size, 20 + size], fill=fill, outline=(120, 120, 120), width=3)
+    return im
+
+
+def _beads2(total, a, b, size=52):
+    """beads2:20:13:4 -> 13 red then 4 blue beads on a string of 20 (counting on)."""
+    im = _rgba(total * (size + 5) + 60, size + 40)
+    d = ImageDraw.Draw(im)
+    d.line([(10, size / 2 + 20), (im.width - 10, size / 2 + 20)], fill=(150, 100, 60), width=6)
+    for i in range(total):
+        x = 30 + i * (size + 5)
+        fill = BEAD if i < a else (60, 120, 220) if i < a + b else (255, 255, 255)
+        d.ellipse([x, 20, x + size, 20 + size], fill=fill, outline=(120, 120, 120), width=3)
+    return im
+
+
+def _vert(ctx, spec, size=130):
+    """vert:2:+:3:5  -> a sum written the up-down way, answer in a box ("" = empty box)."""
+    a, op, b, ans = spec.split(":")
+    f = ctx.font(size)
+    w = int(size * 2.6)
+    im = _rgba(w, int(size * 3.9))
+    d = ImageDraw.Draw(im)
+    for i, txt in enumerate((a, f"{op} {b}")):
+        tw = d.textlength(txt, font=f)
+        d.text((w - tw - 20, i * size * 1.15), txt, font=f, fill=INK)
+    y = int(size * 2.45)
+    d.line([(10, y), (w - 10, y)], fill=INK, width=8)
+    bx = _box(ctx, ans, int(size * 1.1))
+    im.paste(bx, (w - bx.width - 10, y + 15), bx)
     return im
 
 
@@ -396,6 +438,18 @@ def _flag(w=420):
     return im
 
 
+TOWER = [(231, 76, 60), (52, 152, 219), (46, 204, 113), (241, 196, 15), (155, 89, 182), (230, 126, 34)]
+
+
+def _tower(n, block=70):
+    im = _rgba(block * 1.6 + 8, n * (block + 4) + 8)
+    d = ImageDraw.Draw(im)
+    for i in range(n):
+        y = im.height - 4 - (i + 1) * (block + 4)
+        d.rectangle([4, y, 4 + block * 1.6, y + block], fill=TOWER[i % len(TOWER)], outline=INK, width=4)
+    return im
+
+
 def token(ctx, tok):
     tok = str(tok)
     if tok in OPS:
@@ -421,7 +475,11 @@ def token(ctx, tok):
         return _text(ctx, rest, 110, ctx.theme["accent"])
     if kind == "cap":
         emo, _, label = rest.partition(":")
-        e = ctx.emoji(emo, 200)
+        if emo.startswith("#"):  # cap:#cube/#f48fb1:eraser  -> a drawn shape with a label
+            k, _, c = emo[1:].partition("/")
+            e = _shape(k, c or None, 200)
+        else:
+            e = ctx.emoji(emo, 200)
         t = _text(ctx, label, 56, ctx.theme["text"])
         im = _rgba(max(e.width, t.width), e.height + 15 + t.height)
         im.paste(e, ((im.width - e.width) // 2, 0), e)
@@ -455,6 +513,15 @@ def token(ctx, tok):
         return ImageOps.mirror(_text(ctx, rest, 170, ctx.theme["accent"]))
     if kind == "seq":
         return _seq(ctx, rest)
+    if kind == "beads2":
+        t, a, b = rest.split(":")
+        return _beads2(int(t), int(a), int(b))
+    if kind == "vert":
+        return _vert(ctx, rest)
+    if kind == "tower":
+        return _tower(int(rest))
+    if kind == "bar":
+        return _text(ctx, "|", 170, (120, 80, 40))
     if kind == "pos":
         return _pos(ctx, rest)
     if kind == "train":
@@ -498,7 +565,23 @@ def _hstack(ims, gap):
 
 
 def rows_block(ctx, rows, max_w=1760):
-    lines = [_hstack([token(ctx, t) for t in row], 45) for row in rows or [] if row]
+    def line(row):
+        ims, gaps = [], []
+        for i, t in enumerate(row):
+            ims.append(token(ctx, t))
+            if i:  # two pieces of text side by side need clear space between them
+                both_text = str(row[i - 1]).startswith(("T:", "t:", "box:")) and str(t).startswith(("T:", "t:"))
+                gaps.append(130 if both_text else 45)
+        w = sum(i.width for i in ims) + sum(gaps)
+        h = max(i.height for i in ims)
+        out = _rgba(w, h)
+        x = 0
+        for i, im in enumerate(ims):
+            out.paste(im, (x, (h - im.height) // 2), im)
+            x += im.width + (gaps[i] if i < len(gaps) else 0)
+        return out
+
+    lines = [line(row) for row in rows or [] if row]
     if not lines:
         return None
     lines = [l if l.width <= max_w else l.resize((max_w, int(l.height * max_w / l.width)), Image.LANCZOS)
