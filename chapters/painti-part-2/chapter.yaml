@@ -5,9 +5,9 @@ narration_language: pa
 tts_engine: google
 zoom: false
 youtube_title: 'ਪੈਂਤੀ ਅੱਖਰੀ ਭਾਗ 2: ਚ ਤੋਂ ਣ | Punjabi Alphabet for Kids | Class 1'
-youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 2 (ਚ ਤੋਂ ਣ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ, ਅੱਖਰ ਲਿਖਣ ਦਾ ਤਰੀਕਾ ਅਤੇ ਅਭਿਆਸ।
+youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 2 (ਚ ਤੋਂ ਣ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ ਅਤੇ ਅਭਿਆਸ।
 
-  Learn the Gurmukhi alphabet (ਚ to ਣ) with picture words, step-by-step writing and practice quizzes. For Class 1 / UKG kids learning Punjabi.
+  Learn the Gurmukhi alphabet (ਚ to ਣ) with picture words and practice quizzes. For Class 1 / UKG kids learning Punjabi.
 
 
   #PunjabiAlphabet #Gurmukhi #PaintiAkhri #Class1Punjabi #ManrajYuvrajStudies'
@@ -49,11 +49,6 @@ slides:
   narration: ਚੱਚੇ ਤੋਂ ਚਾਕੂ। ਚਾਕੂ ਨਾਲ ਫਲ ਕੱਟਦੇ ਹਨ। ਚਾਕੂ ਵੱਡੇ ਹੀ ਵਰਤਦੇ ਹਨ। ਬੋਲੋ, ਚਾਕੂ!
   pause: 1.2
   emoji: 🔪
-- heading: ਆਓ ਚੱਚਾ ਲਿਖੀਏ!
-  write: ਚ
-  theme: sky
-  write_narration: ਆਓ ਚੱਚਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਚੱਚਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਛੱਛਾ
   big: ਛ
   big_size: 420
@@ -85,11 +80,6 @@ slides:
   narration: ਛੱਛੇ ਤੋਂ ਛੈਣੇ। ਛੈਣੇ ਵਜਾ ਕੇ ਗਾਉਂਦੇ ਹਨ। ਬੋਲੋ, ਛੈਣੇ!
   pause: 1.2
   word_size: 230
-- heading: ਆਓ ਛੱਛਾ ਲਿਖੀਏ!
-  write: ਛ
-  theme: sky
-  write_narration: ਆਓ ਛੱਛਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਛੱਛਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਜੱਜਾ
   big: ਜ
   big_size: 420
@@ -121,11 +111,6 @@ slides:
   narration: ਜੱਜੇ ਤੋਂ ਜਹਾਜ਼। ਜਹਾਜ਼ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਦਾ ਹੈ। ਬੋਲੋ, ਜਹਾਜ਼!
   pause: 1.2
   emoji: ✈️
-- heading: ਆਓ ਜੱਜਾ ਲਿਖੀਏ!
-  write: ਜ
-  theme: sky
-  write_narration: ਆਓ ਜੱਜਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਜੱਜਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਝੱਜਾ
   big: ਝ
   big_size: 420
@@ -157,11 +142,6 @@ slides:
   narration: ਝੱਜੇ ਤੋਂ ਝਾੜੂ। ਝਾੜੂ ਨਾਲ ਸਫ਼ਾਈ ਕਰਦੇ ਹਾਂ। ਬੋਲੋ, ਝਾੜੂ!
   pause: 1.2
   emoji: 🧹
-- heading: ਆਓ ਝੱਜਾ ਲਿਖੀਏ!
-  write: ਝ
-  theme: sky
-  write_narration: ਆਓ ਝੱਜਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਝੱਜਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਞੰਞਾ
   big: ਞ
   big_size: 420
@@ -175,11 +155,6 @@ slides:
   theme: sky
   narration: ਞੰਞੇ ਨਾਲ ਵੀ ਕੋਈ ਸ਼ਬਦ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ। ਇਹ ਵੀ ਬਹੁਤ ਘੱਟ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
   pause: 1.2
-- heading: ਆਓ ਞੰਞਾ ਲਿਖੀਏ!
-  write: ਞ
-  theme: sky
-  write_narration: ਆਓ ਞੰਞਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਞੰਞਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
@@ -281,11 +256,6 @@ slides:
   narration: ਟੈਂਕੇ ਤੋਂ ਟੱਲੀ। ਟੱਲੀ ਟਨ-ਟਨ ਵੱਜਦੀ ਹੈ। ਬੋਲੋ, ਟੱਲੀ!
   pause: 1.2
   emoji: 🔔
-- heading: ਆਓ ਟੈਂਕਾ ਲਿਖੀਏ!
-  write: ਟ
-  theme: sky
-  write_narration: ਆਓ ਟੈਂਕਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਦੋ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਟੈਂਕਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਠੱਠਾ
   big: ਠ
   big_size: 420
@@ -316,11 +286,6 @@ slides:
   narration: ਠੱਠੇ ਤੋਂ ਠਠੇਰਾ। ਠਠੇਰਾ ਭਾਂਡੇ ਬਣਾਉਂਦਾ ਹੈ। ਬੋਲੋ, ਠਠੇਰਾ!
   pause: 1.2
   emoji: 🔨
-- heading: ਆਓ ਠੱਠਾ ਲਿਖੀਏ!
-  write: ਠ
-  theme: sky
-  write_narration: ਆਓ ਠੱਠਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਦੋ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਠੱਠਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਡੱਡਾ
   big: ਡ
   big_size: 420
@@ -352,11 +317,6 @@ slides:
   narration: ਡੱਡੇ ਤੋਂ ਡਾਕਟਰ। ਡਾਕਟਰ ਸਾਡਾ ਇਲਾਜ ਕਰਦਾ ਹੈ। ਬੋਲੋ, ਡਾਕਟਰ!
   pause: 1.2
   emoji: 🧑‍⚕️
-- heading: ਆਓ ਡੱਡਾ ਲਿਖੀਏ!
-  write: ਡ
-  theme: sky
-  write_narration: ਆਓ ਡੱਡਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਡੱਡਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਢੱਡਾ
   big: ਢ
   big_size: 420
@@ -388,11 +348,6 @@ slides:
   narration: ਢੱਡੇ ਤੋਂ ਢਾਲ। ਢਾਲ ਨਾਲ ਬਚਾਅ ਕਰਦੇ ਹਨ। ਬੋਲੋ, ਢਾਲ!
   pause: 1.2
   emoji: 🛡️
-- heading: ਆਓ ਢੱਡਾ ਲਿਖੀਏ!
-  write: ਢ
-  theme: sky
-  write_narration: ਆਓ ਢੱਡਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਢੱਡਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਣਾਣਾ
   big: ਣ
   big_size: 420
@@ -414,11 +369,6 @@ slides:
   text_size: 64
   narration: ਜਿਵੇਂ ਪਾਣੀ। ਪਾਣੀ ਵਿੱਚ ਣਾਣਾ ਆਉਂਦਾ ਹੈ।
   pause: 1.2
-- heading: ਆਓ ਣਾਣਾ ਲਿਖੀਏ!
-  write: ਣ
-  theme: sky
-  write_narration: ਆਓ ਣਾਣਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਣਾਣਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
