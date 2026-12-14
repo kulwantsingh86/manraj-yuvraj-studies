@@ -1,3 +1,4 @@
+import re
 """Class 1 Maths course (Joyful Mathematics, Class 1) — one video per chapter, Hindi teacher voice.
 
 Every exercise of the book is asked on screen, the child gets time to think, then it is solved.
@@ -26,7 +27,7 @@ def S(say, h=None, rows=None, text=None, opts=None, ans=None, pause=1.2, theme=N
         s["text_size"] = kw.pop("text_size", 62)
     if theme:
         s["theme"] = theme
-    s["narration"] = say
+    s["narration"] = re.sub(r"_{2,}", "dash", say)  # a blank is read once as "dash"
     s["pause"] = pause
     s.update(kw)
     return s
@@ -40,10 +41,10 @@ def QA(h, rows, q, a, opts=None, ans=None, text=None, arows=None, atext=None, th
 
 def chapter(n, en, hi, slides, nxt, about):
     """Intro/end slides. Everything on screen is English; narration is Hinglish."""
-    intro = S(f"Hello bachcho! आज हम Maths का Chapter {n} पढ़ेंगे — {en}. "
+    intro = S(f"Hello kids! आज हम Maths का Chapter {n} पढ़ेंगे — {en}. "
               f"इसमें हम {about} सीखेंगे। तो चलो, शुरू करते हैं!",
               h=f"Chapter {n}", rows=[[f"T:{en}"]], text="Class 1 Maths", text_size=70, theme="sunny", pause=1)
-    end = S(f"Well done, bachcho! आज आपने {about} सीखा। " + (f"Next video में हम पढ़ेंगे — {nxt}. फिर मिलेंगे, bye bye!"
+    end = S(f"Well done, kids! आज आपने {about} सीखा। " + (f"Next video में हम पढ़ेंगे — {nxt}. फिर मिलेंगे, bye bye!"
                                                           if nxt else "आपने पूरी book complete कर ली। Bye bye!"),
             h="Well done!", rows=[["emoji:⭐"]], text=(f"Next: {nxt}" if nxt else "Great job!"),
             text_size=66, theme="sunny", pause=2)
