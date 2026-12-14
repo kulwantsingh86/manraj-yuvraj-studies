@@ -5,9 +5,9 @@ narration_language: pa
 tts_engine: google
 zoom: false
 youtube_title: 'ਪੈਂਤੀ ਅੱਖਰੀ ਭਾਗ 1: ੳ ਤੋਂ ਙ | Punjabi Alphabet for Kids | Class 1'
-youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 1 (ੳ ਤੋਂ ਙ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ, ਅੱਖਰ ਲਿਖਣ ਦਾ ਤਰੀਕਾ ਅਤੇ ਅਭਿਆਸ।
+youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 1 (ੳ ਤੋਂ ਙ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ ਅਤੇ ਅਭਿਆਸ।
 
-  Learn the Gurmukhi alphabet (ੳ to ਙ) with picture words, step-by-step writing and practice quizzes. For Class 1 / UKG kids learning Punjabi.
+  Learn the Gurmukhi alphabet (ੳ to ਙ) with picture words and practice quizzes. For Class 1 / UKG kids learning Punjabi.
 
 
   #PunjabiAlphabet #Gurmukhi #PaintiAkhri #Class1Punjabi #ManrajYuvrajStudies'
@@ -50,11 +50,6 @@ slides:
   narration: ਊੜੇ ਤੋਂ ਉੱਨ। ਉੱਨ ਨਾਲ ਗਰਮ ਸਵੈਟਰ ਬਣਦਾ ਹੈ। ਬੋਲੋ, ਉੱਨ!
   pause: 1.2
   emoji: 🧶
-- heading: ਆਓ ਊੜਾ ਲਿਖੀਏ!
-  write: ੳ
-  theme: sky
-  write_narration: ਆਓ ਊੜਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਊੜਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਐੜਾ
   big: ਅ
   big_size: 420
@@ -85,11 +80,6 @@ slides:
   narration: ਐੜੇ ਤੋਂ ਅੱਖ। ਅੱਖਾਂ ਨਾਲ ਅਸੀਂ ਦੇਖਦੇ ਹਾਂ। ਬੋਲੋ, ਅੱਖ!
   pause: 1.2
   emoji: 👁️
-- heading: ਆਓ ਐੜਾ ਲਿਖੀਏ!
-  write: ਅ
-  theme: sky
-  write_narration: ਆਓ ਐੜਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਐੜਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਈੜੀ
   big: ੲ
   big_size: 420
@@ -120,11 +110,6 @@ slides:
   narration: ਈੜੀ ਤੋਂ ਇੱਟ। ਇੱਟਾਂ ਨਾਲ ਘਰ ਬਣਦਾ ਹੈ। ਬੋਲੋ, ਇੱਟ!
   pause: 1.2
   emoji: 🧱
-- heading: ਆਓ ਈੜੀ ਲਿਖੀਏ!
-  write: ੲ
-  theme: sky
-  write_narration: ਆਓ ਈੜੀ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਈੜੀ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਸੱਸਾ
   big: ਸ
   big_size: 420
@@ -156,11 +141,6 @@ slides:
   narration: ਸੱਸੇ ਤੋਂ ਸਪੇਰਾ। ਸਪੇਰਾ ਬੀਨ ਵਜਾਉਂਦਾ ਹੈ। ਬੋਲੋ, ਸਪੇਰਾ!
   pause: 1.2
   emoji: 🐍
-- heading: ਆਓ ਸੱਸਾ ਲਿਖੀਏ!
-  write: ਸ
-  theme: sky
-  write_narration: ਆਓ ਸੱਸਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਸੱਸਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਹਾਹਾ
   big: ਹ
   big_size: 420
@@ -192,11 +172,6 @@ slides:
   narration: ਹਾਹੇ ਤੋਂ ਹਾਕੀ। ਹਾਕੀ ਇੱਕ ਖੇਡ ਹੈ। ਬੋਲੋ, ਹਾਕੀ!
   pause: 1.2
   emoji: 🏑
-- heading: ਆਓ ਹਾਹਾ ਲਿਖੀਏ!
-  write: ਹ
-  theme: sky
-  write_narration: ਆਓ ਹਾਹਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਦੋ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਹਾਹਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
@@ -312,11 +287,6 @@ slides:
   narration: ਕੱਕੇ ਤੋਂ ਕਾਰ। ਕਾਰ ਸੜਕ ਉੱਤੇ ਚੱਲਦੀ ਹੈ। ਬੋਲੋ, ਕਾਰ!
   pause: 1.2
   emoji: 🚗
-- heading: ਆਓ ਕੱਕਾ ਲਿਖੀਏ!
-  write: ਕ
-  theme: sky
-  write_narration: ਆਓ ਕੱਕਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਕੱਕਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਖੱਖਾ
   big: ਖ
   big_size: 420
@@ -348,11 +318,6 @@ slides:
   narration: ਖੱਖੇ ਤੋਂ ਖੋਤਾ। ਖੋਤਾ ਭਾਰ ਚੁੱਕਦਾ ਹੈ। ਬੋਲੋ, ਖੋਤਾ!
   pause: 1.2
   emoji: 🫏
-- heading: ਆਓ ਖੱਖਾ ਲਿਖੀਏ!
-  write: ਖ
-  theme: sky
-  write_narration: ਆਓ ਖੱਖਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਖੱਖਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਗੱਗਾ
   big: ਗ
   big_size: 420
@@ -384,11 +349,6 @@ slides:
   narration: ਗੱਗੇ ਤੋਂ ਗੇਂਦ। ਗੇਂਦ ਨਾਲ ਅਸੀਂ ਖੇਡਦੇ ਹਾਂ। ਬੋਲੋ, ਗੇਂਦ!
   pause: 1.2
   emoji: 🎾
-- heading: ਆਓ ਗੱਗਾ ਲਿਖੀਏ!
-  write: ਗ
-  theme: sky
-  write_narration: ਆਓ ਗੱਗਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਗੱਗਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਘੱਗਾ
   big: ਘ
   big_size: 420
@@ -420,11 +380,6 @@ slides:
   narration: ਘੱਗੇ ਤੋਂ ਘੋੜਾ। ਘੋੜਾ ਤੇਜ਼ ਦੌੜਦਾ ਹੈ। ਬੋਲੋ, ਘੋੜਾ!
   pause: 1.2
   emoji: 🐎
-- heading: ਆਓ ਘੱਗਾ ਲਿਖੀਏ!
-  write: ਘ
-  theme: sky
-  write_narration: ਆਓ ਘੱਗਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਘੱਗਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਙੰਙਾ
   big: ਙ
   big_size: 420
@@ -438,11 +393,6 @@ slides:
   theme: sunny
   narration: ਙੰਙੇ ਨਾਲ ਕੋਈ ਸ਼ਬਦ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ। ਇਹ ਬਹੁਤ ਘੱਟ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
   pause: 1.2
-- heading: ਆਓ ਙੰਙਾ ਲਿਖੀਏ!
-  write: ਙ
-  theme: sky
-  write_narration: ਆਓ ਙੰਙਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਙੰਙਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
