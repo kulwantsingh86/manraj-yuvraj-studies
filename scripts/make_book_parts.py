@@ -3,7 +3,7 @@
 from the lesson table below. Writes chapters/painti-part-N/chapter.yaml.
 
 Each letter: the letter + its name, three picture words (emoji pictures, free Noto font),
-a writing animation, then practice quizzes after each group, as in the book.
+then practice quizzes after each group, as in the book.
 
 Run:  python scripts/make_book_parts.py
 """
@@ -178,6 +178,7 @@ def oblique(name):
 # stroke order from the book's writing strips (scripts/stroke_order.yaml → stroke_paths.yaml)
 STROKES = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stroke_paths.yaml"),
                               encoding="utf-8"))
+WRITING = False  # set True to add the stroke-by-stroke writing slide after each letter
 COUNT = {1: "ਇੱਕ", 2: "ਦੋ", 3: "ਤਿੰਨ", 4: "ਚਾਰ", 5: "ਪੰਜ", 6: "ਛੇ", 7: "ਸੱਤ", 8: "ਅੱਠ"}
 
 
@@ -202,11 +203,12 @@ def letter_slides(x, theme):
             s.append(dict(word=w, first=ch, emoji=e, theme=theme,
                           text=f"{w} ਵਿੱਚ {name} ਹੈ।", text_size=64,
                           narration=f"ਜਿਵੇਂ {w}। {w} ਵਿੱਚ {name} ਆਉਂਦਾ ਹੈ।", pause=1.2))
-    n = len(STROKES[ch])
-    dot = " ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ।" if ch in NEW else "।"
-    s.append(dict(heading=f"ਆਓ {name} ਲਿਖੀਏ!", write=ch, theme="sky",
-                  write_narration=(f"ਆਓ {name} ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ {COUNT[n]} ਤੱਕ{dot} "
-                                   f"ਇੰਜ ਬਣਦਾ ਹੈ {name}। ਸ਼ਾਬਾਸ਼!"), pause=1.0))
+    if WRITING:  # writing slides are switched off: the videos teach reading only
+        n = len(STROKES[ch])
+        dot = " ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ।" if ch in NEW else "।"
+        s.append(dict(heading=f"ਆਓ {name} ਲਿਖੀਏ!", write=ch, theme="sky",
+                      write_narration=(f"ਆਓ {name} ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ {COUNT[n]} ਤੱਕ{dot} "
+                                       f"ਇੰਜ ਬਣਦਾ ਹੈ {name}। ਸ਼ਾਬਾਸ਼!"), pause=1.0))
     return s
 
 
@@ -274,8 +276,8 @@ def build_part(i, title, span, groups):
         zoom=False,
         youtube_title=f"ਪੈਂਤੀ ਅੱਖਰੀ {title}: {span} | Punjabi Alphabet for Kids | Class 1",
         youtube_description=(
-            f"ਪੈਂਤੀ ਅੱਖਰੀ — {title} ({span})। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ, ਅੱਖਰ ਲਿਖਣ ਦਾ ਤਰੀਕਾ ਅਤੇ ਅਭਿਆਸ।\n"
-            f"Learn the Gurmukhi alphabet ({first} to {last}) with picture words, step-by-step writing "
+            f"ਪੈਂਤੀ ਅੱਖਰੀ — {title} ({span})। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ ਅਤੇ ਅਭਿਆਸ।\n"
+            f"Learn the Gurmukhi alphabet ({first} to {last}) with picture words "
             f"and practice quizzes. For Class 1 / UKG kids learning Punjabi.\n\n"
             "#PunjabiAlphabet #Gurmukhi #PaintiAkhri #Class1Punjabi #ManrajYuvrajStudies"),
         slides=slides,
