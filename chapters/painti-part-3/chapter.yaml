@@ -5,9 +5,9 @@ narration_language: pa
 tts_engine: google
 zoom: false
 youtube_title: 'ਪੈਂਤੀ ਅੱਖਰੀ ਭਾਗ 3: ਤ ਤੋਂ ਮ | Punjabi Alphabet for Kids | Class 1'
-youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 3 (ਤ ਤੋਂ ਮ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ, ਅੱਖਰ ਲਿਖਣ ਦਾ ਤਰੀਕਾ ਅਤੇ ਅਭਿਆਸ।
+youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 3 (ਤ ਤੋਂ ਮ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ ਅਤੇ ਅਭਿਆਸ।
 
-  Learn the Gurmukhi alphabet (ਤ to ਮ) with picture words, step-by-step writing and practice quizzes. For Class 1 / UKG kids learning Punjabi.
+  Learn the Gurmukhi alphabet (ਤ to ਮ) with picture words and practice quizzes. For Class 1 / UKG kids learning Punjabi.
 
 
   #PunjabiAlphabet #Gurmukhi #PaintiAkhri #Class1Punjabi #ManrajYuvrajStudies'
@@ -50,11 +50,6 @@ slides:
   narration: ਤੱਤੇ ਤੋਂ ਤਰਬੂਜ਼। ਤਰਬੂਜ਼ ਅੰਦਰੋਂ ਲਾਲ ਹੁੰਦਾ ਹੈ। ਬੋਲੋ, ਤਰਬੂਜ਼!
   pause: 1.2
   emoji: 🍉
-- heading: ਆਓ ਤੱਤਾ ਲਿਖੀਏ!
-  write: ਤ
-  theme: sky
-  write_narration: ਆਓ ਤੱਤਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਤੱਤਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਥੱਥਾ
   big: ਥ
   big_size: 420
@@ -86,11 +81,6 @@ slides:
   narration: ਥੱਥੇ ਤੋਂ ਥਰਮਸ। ਥਰਮਸ ਵਿੱਚ ਚਾਹ ਗਰਮ ਰਹਿੰਦੀ ਹੈ। ਬੋਲੋ, ਥਰਮਸ!
   pause: 1.2
   word_size: 230
-- heading: ਆਓ ਥੱਥਾ ਲਿਖੀਏ!
-  write: ਥ
-  theme: sky
-  write_narration: ਆਓ ਥੱਥਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਥੱਥਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਦੱਦਾ
   big: ਦ
   big_size: 420
@@ -121,11 +111,6 @@ slides:
   narration: ਦੱਦੇ ਤੋਂ ਦਰਜ਼ੀ। ਦਰਜ਼ੀ ਕੱਪੜੇ ਸਿਊਂਦਾ ਹੈ। ਬੋਲੋ, ਦਰਜ਼ੀ!
   pause: 1.2
   emoji: ✂️
-- heading: ਆਓ ਦੱਦਾ ਲਿਖੀਏ!
-  write: ਦ
-  theme: sky
-  write_narration: ਆਓ ਦੱਦਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਦੱਦਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਧੱਦਾ
   big: ਧ
   big_size: 420
@@ -157,11 +142,6 @@ slides:
   narration: ਧੱਦੇ ਤੋਂ ਧੂੰਆਂ। ਅੱਗ ਤੋਂ ਧੂੰਆਂ ਉੱਠਦਾ ਹੈ। ਬੋਲੋ, ਧੂੰਆਂ!
   pause: 1.2
   emoji: 💨
-- heading: ਆਓ ਧੱਦਾ ਲਿਖੀਏ!
-  write: ਧ
-  theme: sky
-  write_narration: ਆਓ ਧੱਦਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਧੱਦਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਨੱਨਾ
   big: ਨ
   big_size: 420
@@ -193,11 +173,6 @@ slides:
   narration: ਨੱਨੇ ਤੋਂ ਨਰਸ। ਨਰਸ ਮਰੀਜ਼ਾਂ ਦੀ ਦੇਖਭਾਲ ਕਰਦੀ ਹੈ। ਬੋਲੋ, ਨਰਸ!
   pause: 1.2
   emoji: 💉
-- heading: ਆਓ ਨੱਨਾ ਲਿਖੀਏ!
-  write: ਨ
-  theme: sky
-  write_narration: ਆਓ ਨੱਨਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਨੱਨਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
@@ -313,11 +288,6 @@ slides:
   narration: ਪੱਪੇ ਤੋਂ ਪਹਾੜ। ਪਹਾੜ ਬਹੁਤ ਉੱਚਾ ਹੁੰਦਾ ਹੈ। ਬੋਲੋ, ਪਹਾੜ!
   pause: 1.2
   emoji: ⛰️
-- heading: ਆਓ ਪੱਪਾ ਲਿਖੀਏ!
-  write: ਪ
-  theme: sky
-  write_narration: ਆਓ ਪੱਪਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਦੋ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਪੱਪਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਫੱਫਾ
   big: ਫ
   big_size: 420
@@ -349,11 +319,6 @@ slides:
   narration: ਫੱਫੇ ਤੋਂ ਫੁਲਝੜੀ। ਦੀਵਾਲੀ ਉੱਤੇ ਫੁਲਝੜੀ ਚਲਾਉਂਦੇ ਹਾਂ, ਪਰ ਵੱਡਿਆਂ ਦੇ ਨਾਲ। ਬੋਲੋ, ਫੁਲਝੜੀ!
   pause: 1.2
   emoji: 🎇
-- heading: ਆਓ ਫੱਫਾ ਲਿਖੀਏ!
-  write: ਫ
-  theme: sky
-  write_narration: ਆਓ ਫੱਫਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਫੱਫਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਬੱਬਾ
   big: ਬ
   big_size: 420
@@ -385,11 +350,6 @@ slides:
   narration: ਬੱਬੇ ਤੋਂ ਬਾਲਕ। ਬਾਲਕ ਸਕੂਲ ਜਾਂਦਾ ਹੈ। ਬੋਲੋ, ਬਾਲਕ!
   pause: 1.2
   emoji: 👦
-- heading: ਆਓ ਬੱਬਾ ਲਿਖੀਏ!
-  write: ਬ
-  theme: sky
-  write_narration: ਆਓ ਬੱਬਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਬੱਬਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਭੱਬਾ
   big: ਭ
   big_size: 420
@@ -421,11 +381,6 @@ slides:
   narration: ਭੱਬੇ ਤੋਂ ਭਾਂਡੇ। ਭਾਂਡਿਆਂ ਵਿੱਚ ਖਾਣਾ ਬਣਦਾ ਹੈ। ਬੋਲੋ, ਭਾਂਡੇ!
   pause: 1.2
   emoji: 🍳
-- heading: ਆਓ ਭੱਬਾ ਲਿਖੀਏ!
-  write: ਭ
-  theme: sky
-  write_narration: ਆਓ ਭੱਬਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਦੋ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਭੱਬਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਮੱਮਾ
   big: ਮ
   big_size: 420
@@ -457,11 +412,6 @@ slides:
   narration: ਮੱਮੇ ਤੋਂ ਮੱਛੀ। ਮੱਛੀ ਪਾਣੀ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਬੋਲੋ, ਮੱਛੀ!
   pause: 1.2
   emoji: 🐟
-- heading: ਆਓ ਮੱਮਾ ਲਿਖੀਏ!
-  write: ਮ
-  theme: sky
-  write_narration: ਆਓ ਮੱਮਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਮੱਮਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
