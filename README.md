@@ -26,6 +26,7 @@ scripts/build_video.py  <- turns chapter.yaml into a video
    - `theme`: `sunny`, `sky` or `leaf`
 
    At the top of the file, `voice` picks the narrator: `pa-IN-VaaniNeural` (female Punjabi, default) or `pa-IN-OjasNeural` (male). `voice_speed` sets the pace, for example `"-10%"` for a little slower.
+   `speed: 1.1` plays the whole finished lesson (voice and slides) 1.1× faster. **Use `speed: 1.1` for every new subject** — it is our standard pace.
 3. Commit and push. Then open the **Actions** tab, select the latest **Build lesson videos** run and download **lesson-videos**. It contains:
    - `<chapter>.mp4`: the video
    - `<chapter>-thumbnail.jpg`: the thumbnail
