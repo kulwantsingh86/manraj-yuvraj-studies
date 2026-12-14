@@ -225,6 +225,44 @@ def quiz_slides(key):
     return s
 
 
+BASE = {"ਸ਼": "ਸ", "ਖ਼": "ਖ", "ਗ਼": "ਗ", "ਜ਼": "ਜ", "ਫ਼": "ਫ", "ਲ਼": "ਲ"}
+
+
+def pair_bindi_slides(letters, qkey):
+    """The six pair-bindi letters as the book teaches them (pages 39-44): each is a known letter
+    with a dot under its foot, which changes its sound. Every letter is shown growing out of its
+    base letter, then its picture words; then a spot-the-dot game, the picture quiz and a review."""
+    base_row, dot_row = " ".join(BASE[c] for c in letters), " ".join(letters)
+    s = [dict(heading="ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਅੱਖਰ", big=f"{base_row}\n{dot_row}", big_size=200, line_gap=1.25,
+              theme="sky",
+              narration=("ਹੁਣ ਆਪਾਂ ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਛੇ ਅੱਖਰ ਸਿੱਖਾਂਗੇ। ਇਹ ਉਹੀ ਅੱਖਰ ਹਨ ਜੋ ਆਪਾਂ ਸਿੱਖ ਚੁੱਕੇ ਹਾਂ, "
+                         "ਪਰ ਇਹਨਾਂ ਦੇ ਪੈਰ ਵਿੱਚ, ਭਾਵ ਹੇਠਾਂ, ਇੱਕ ਬਿੰਦੀ ਲੱਗੀ ਹੁੰਦੀ ਹੈ। "
+                         "ਬਿੰਦੀ ਲੱਗਣ ਨਾਲ ਅੱਖਰ ਦੀ ਆਵਾਜ਼ ਬਦਲ ਜਾਂਦੀ ਹੈ।"), pause=1.5)]
+    for t, ch in enumerate(letters):
+        x, b = L[ch], L[BASE[ch]]
+        theme = THEMES[t % 3]
+        bob = oblique(b["name"])
+        intro = dict(heading=x["name"], big=f"{BASE[ch]} → {ch}", big_size=300, theme=theme,
+                     text=f"{bob} ਪੈਰ ਬਿੰਦੀ", text_size=80,
+                     narration=(f"ਇਹ ਹੈ {b['name']}। {bob} ਦੇ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ ਲਗਾਓ, ਤਾਂ ਬਣ ਜਾਂਦਾ ਹੈ {x['name']}। "
+                                f"ਇਸ ਨੂੰ {bob} ਪੈਰ ਬਿੰਦੀ ਵੀ ਕਹਿੰਦੇ ਹਨ। ਮੇਰੇ ਨਾਲ ਬੋਲੋ, {x['name']}! {x['name']}!"),
+                     pause=1.2)
+        s += [intro] + letter_slides(x, theme)[1:]
+    # spot the dot — the book's "ਭੁਲਾਵੇਂ ਅੱਖਰ" (letters that look alike)
+    s.append(dict(heading="ਬਿੰਦੀ ਲੱਭੋ!", big="ਸ ਸ਼", big_size=300, theme="leaf",
+                  text="ਦੋ ਅੱਖਰ ਇੱਕੋ ਜਿਹੇ ਲੱਗਦੇ ਹਨ — ਬਿੰਦੀ ਵਾਲਾ ਲੱਭੋ।", text_size=60,
+                  narration=("ਆਓ ਇੱਕ ਖੇਡ ਖੇਡੀਏ! ਦੋ ਅੱਖਰ ਇੱਕੋ ਜਿਹੇ ਲੱਗਦੇ ਹਨ। "
+                             "ਧਿਆਨ ਨਾਲ ਦੇਖੋ ਅਤੇ ਦੱਸੋ, ਕਿਸ ਅੱਖਰ ਦੇ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ ਹੈ?"), pause=1))
+    for ch, dotted_first in (("ਜ਼", False), ("ਗ਼", True), ("ਫ਼", False), ("ਖ਼", True)):
+        pair = f"{ch}   {BASE[ch]}" if dotted_first else f"{BASE[ch]}   {ch}"
+        s.append(dict(heading="ਬਿੰਦੀ ਕਿਸ ਦੇ ਪੈਰ ਵਿੱਚ ਹੈ?", big=pair, big_size=320, theme="leaf",
+                      narration="ਦੱਸੋ, ਬਿੰਦੀ ਕਿਸ ਅੱਖਰ ਦੇ ਪੈਰ ਵਿੱਚ ਹੈ?", pause=3))
+        s.append(dict(heading=L[ch]["name"], big=ch, big_size=380, theme="leaf",
+                      text=f"{oblique(L[BASE[ch]]['name'])} ਪੈਰ ਬਿੰਦੀ", text_size=80,
+                      narration=f"ਸ਼ਾਬਾਸ਼! ਇਹ ਹੈ {L[ch]['name']}। ਇਸ ਦੇ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ ਹੈ।", pause=1))
+    return s + quiz_slides(qkey)
+
+
 def review_slides(letters):
     names = ", ".join(L[c]["name"] for c in letters)
     return [dict(heading="ਆਓ ਦੁਹਰਾਈਏ", big=" ".join(letters), big_size=240, theme="sunny",
@@ -232,12 +270,15 @@ def review_slides(letters):
 
 
 def chart_slides():
-    rows = [" ".join(PAINTI[i:i + 5]) for i in range(0, 35, 5)]
+    """The whole alphabet as on the book's ਪੈਂਤੀ ਅੱਖਰੀ page: 35 letters and the 6 pair-bindi letters,
+    8 to a row."""
+    allv = PAINTI + NEW
+    rows = [allv[i:i + 8] for i in range(0, len(allv), 8)]
     names = "। ".join(", ".join(L[c]["name"] for c in PAINTI[i:i + 5]) for i in range(0, 35, 5))
-    return [dict(heading="ਪੈਂਤੀ ਅੱਖਰੀ", big="\n".join(rows), big_size=88, line_gap=1.0, theme="sky",
-                 narration=f"ਹੁਣ ਸਾਰੀ ਪੈਂਤੀ ਅੱਖਰੀ ਮੇਰੇ ਨਾਲ ਬੋਲੋ। {names}। ਸ਼ਾਬਾਸ਼!", pause=2),
-            dict(heading="ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਅੱਖਰ", big=" ".join(NEW), big_size=220, theme="sky",
-                 narration="ਅਤੇ ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਛੇ ਅੱਖਰ। " + ", ".join(L[c]["name"] for c in NEW) + "।",
+    return [dict(heading="ਪੈਂਤੀ ਅੱਖਰੀ", big="\n".join(" ".join(r) for r in rows), big_size=130, line_gap=1.0,
+                 theme="sky",
+                 narration=(f"ਹੁਣ ਸਾਰੀ ਪੈਂਤੀ ਅੱਖਰੀ ਮੇਰੇ ਨਾਲ ਬੋਲੋ। {names}। "
+                            "ਅਤੇ ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਛੇ ਅੱਖਰ। " + ", ".join(L[c]["name"] for c in NEW) + "। ਸ਼ਾਬਾਸ਼!"),
                  pause=2)]
 
 
@@ -248,10 +289,13 @@ def build_part(i, title, span, groups):
                               f"ਪੈਂਤੀ ਅੱਖਰੀ, {title}। ਅੱਜ ਆਪਾਂ {span} ਸਿੱਖਾਂਗੇ।"), pause=1)]
     t = 0
     for letters, qkey in groups:
-        for ch in letters.split():
-            slides += letter_slides(L[ch], THEMES[t % 3])
-            t += 1
-        slides += quiz_slides(qkey)
+        if qkey == "ਪੈਰ ਬਿੰਦੀ":
+            slides += pair_bindi_slides(letters.split(), qkey)
+        else:
+            for ch in letters.split():
+                slides += letter_slides(L[ch], THEMES[t % 3])
+                t += 1
+            slides += quiz_slides(qkey)
         slides += review_slides(letters.split())
     if i == len(PARTS):
         slides += chart_slides()

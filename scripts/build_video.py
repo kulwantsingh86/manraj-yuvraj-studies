@@ -27,6 +27,8 @@ FPS = 30
 OUT_DIR = "output"
 
 FONT_CANDIDATES = [
+    # FreeSans Bold with the dot of ਗ਼ ਫ਼ ਲ਼ under the letter (scripts/fix_font.py)
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "FreeSansBold-Punjabi.ttf"),
     "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
     "fonts/NotoSansGurmukhi-Bold.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansGurmukhi-Bold.ttf",
