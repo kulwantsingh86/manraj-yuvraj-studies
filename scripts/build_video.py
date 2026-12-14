@@ -729,6 +729,15 @@ def build(chapter_file, no_audio=False):
         out = os.path.join(OUT_DIR, f"{slug}.mp4")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
                         "-i", listing, "-c", "copy", "-movflags", "+faststart", out], check=True)
+        speed = float(chapter.get("speed", 1.0))
+        if abs(speed - 1.0) > 1e-3:  # e.g. speed: 1.1 — the whole lesson, voice and slides, a bit faster
+            fast = out[:-4] + "_fast.mp4"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-filter_complex",
+                            f"[0:v]setpts=PTS/{speed}[v];[0:a]atempo={speed}[a]", "-map", "[v]", "-map", "[a]",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS),
+                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                            fast], check=True)
+            os.replace(fast, out)
 
     with open(os.path.join(OUT_DIR, f"{slug}-description.txt"), "w", encoding="utf-8") as f:
         f.write(chapter.get("youtube_title", chapter.get("title", slug)) + "\n\n")
