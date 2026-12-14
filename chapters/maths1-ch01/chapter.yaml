@@ -19,7 +19,7 @@ slides:
   text: Class 1 Maths
   text_size: 70
   theme: sunny
-  narration: Hello bachcho! आज हम Maths का Chapter 1 पढ़ेंगे — Finding the Furry Cat!. इसमें हम position words — on, under, inside, outside, above, below, before और after सीखेंगे। तो चलो, शुरू करते हैं!
+  narration: Hello kids! आज हम Maths का Chapter 1 पढ़ेंगे — Finding the Furry Cat!. इसमें हम position words — on, under, inside, outside, above, below, before और after सीखेंगे। तो चलो, शुरू करते हैं!
   pause: 1
 - heading: Let us Sing — Finding the Furry Cat
   rows:
@@ -105,7 +105,7 @@ slides:
   - under
   - 'on'
   theme: leaf
-  narration: The red ball is ___ the bed. Red ball bed के above है, under है, या on है? सोचो!
+  narration: The red ball is dash the bed. Red ball bed के above है, under है, या on है? सोचो!
   pause: 3.0
 - heading: A. The red ball is ___ the bed.
   rows: *id001
@@ -122,7 +122,7 @@ slides:
   - outside
   - 'on'
   theme: leaf
-  narration: The cat is ___ the car. Cat car के inside है, outside है, या on है? सोचो!
+  narration: The cat is dash the car. Cat car के inside है, outside है, या on है? सोचो!
   pause: 3.0
 - heading: B. The cat is ___ the car.
   rows: *id003
@@ -139,7 +139,7 @@ slides:
   - inside
   - 'on'
   theme: leaf
-  narration: The man is lying ___ the tree. Man tree के under है, inside है, या on है? सोचो!
+  narration: The man is lying dash the tree. Man tree के under है, inside है, या on है? सोचो!
   pause: 3.0
 - heading: C. The man is lying ___ the tree.
   rows: *id005
@@ -156,7 +156,7 @@ slides:
   - top of
   - outside
   theme: leaf
-  narration: The cow is ___ the house. Cow घर के inside है, top of है, या outside है? सोचो!
+  narration: The cow is dash the house. Cow घर के inside है, top of है, या outside है? सोचो!
   pause: 3.0
 - heading: D. The cow is ___ the house.
   rows: *id007
@@ -269,7 +269,7 @@ slides:
   - 'on'
   - under
   theme: leaf
-  narration: A boy is sitting ___ the tree. On या under? सोचो!
+  narration: A boy is sitting dash the tree. On या under? सोचो!
   pause: 3.0
 - heading: C. i. A boy is sitting ___ the tree.
   rows: *id013
@@ -285,7 +285,7 @@ slides:
   - 'on'
   - under
   theme: leaf
-  narration: Birds are ___ the tree. On या under? सोचो!
+  narration: Birds are dash the tree. On या under? सोचो!
   pause: 3.0
 - heading: C. ii. Birds are ___ the tree.
   rows: *id015
@@ -474,5 +474,5 @@ slides:
   text: 'Next: What is Long, What is Round?'
   text_size: 66
   theme: sunny
-  narration: Well done, bachcho! आज आपने position words — on, under, inside, outside, above, below, before और after सीखा। Next video में हम पढ़ेंगे — What is Long, What is Round?. फिर मिलेंगे, bye bye!
+  narration: Well done, kids! आज आपने position words — on, under, inside, outside, above, below, before और after सीखा। Next video में हम पढ़ेंगे — What is Long, What is Round?. फिर मिलेंगे, bye bye!
   pause: 2
