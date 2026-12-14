@@ -5,9 +5,9 @@ narration_language: pa
 tts_engine: google
 zoom: false
 youtube_title: 'ਪੈਂਤੀ ਅੱਖਰੀ ਭਾਗ 4: ਯ ਤੋਂ ੜ ਅਤੇ ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਅੱਖਰ | Punjabi Alphabet for Kids | Class 1'
-youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 4 (ਯ ਤੋਂ ੜ ਅਤੇ ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਅੱਖਰ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ, ਅੱਖਰ ਲਿਖਣ ਦਾ ਤਰੀਕਾ ਅਤੇ ਅਭਿਆਸ।
+youtube_description: 'ਪੈਂਤੀ ਅੱਖਰੀ — ਭਾਗ 4 (ਯ ਤੋਂ ੜ ਅਤੇ ਪੈਰ ਬਿੰਦੀ ਵਾਲੇ ਅੱਖਰ)। ਹਰ ਅੱਖਰ, ਤਸਵੀਰਾਂ ਵਾਲੇ ਸ਼ਬਦ ਅਤੇ ਅਭਿਆਸ।
 
-  Learn the Gurmukhi alphabet (ਯ to ਲ਼) with picture words, step-by-step writing and practice quizzes. For Class 1 / UKG kids learning Punjabi.
+  Learn the Gurmukhi alphabet (ਯ to ਲ਼) with picture words and practice quizzes. For Class 1 / UKG kids learning Punjabi.
 
 
   #PunjabiAlphabet #Gurmukhi #PaintiAkhri #Class1Punjabi #ManrajYuvrajStudies'
@@ -49,11 +49,6 @@ slides:
   narration: ਯੱਯੇ ਤੋਂ ਯਾਤਰੀ। ਯਾਤਰੀ ਸਫ਼ਰ ਕਰਦਾ ਹੈ। ਬੋਲੋ, ਯਾਤਰੀ!
   pause: 1.2
   emoji: 🧳
-- heading: ਆਓ ਯੱਯਾ ਲਿਖੀਏ!
-  write: ਯ
-  theme: sky
-  write_narration: ਆਓ ਯੱਯਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਯੱਯਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਰਾਰਾ
   big: ਰ
   big_size: 420
@@ -85,11 +80,6 @@ slides:
   narration: ਰਾਰੇ ਤੋਂ ਰਿਕਸ਼ਾ। ਰਿਕਸ਼ੇ ਉੱਤੇ ਸਵਾਰੀ ਕਰਦੇ ਹਾਂ। ਬੋਲੋ, ਰਿਕਸ਼ਾ!
   pause: 1.2
   emoji: 🛺
-- heading: ਆਓ ਰਾਰਾ ਲਿਖੀਏ!
-  write: ਰ
-  theme: sky
-  write_narration: ਆਓ ਰਾਰਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਦੋ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਰਾਰਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਲੱਲਾ
   big: ਲ
   big_size: 420
@@ -120,11 +110,6 @@ slides:
   narration: ਲੱਲੇ ਤੋਂ ਲਾਰੀ। ਲਾਰੀ ਵਿੱਚ ਸਵਾਰੀਆਂ ਬੈਠਦੀਆਂ ਹਨ। ਬੋਲੋ, ਲਾਰੀ!
   pause: 1.2
   emoji: 🚌
-- heading: ਆਓ ਲੱਲਾ ਲਿਖੀਏ!
-  write: ਲ
-  theme: sky
-  write_narration: ਆਓ ਲੱਲਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਲੱਲਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਵਾਵਾ
   big: ਵ
   big_size: 420
@@ -156,11 +141,6 @@ slides:
   narration: ਵਾਵੇ ਤੋਂ ਵਾਜਾ। ਵਾਜਾ ਵਜਾ ਕੇ ਗਾਉਂਦੇ ਹਾਂ। ਬੋਲੋ, ਵਾਜਾ!
   pause: 1.2
   emoji: 🎹
-- heading: ਆਓ ਵਾਵਾ ਲਿਖੀਏ!
-  write: ਵ
-  theme: sky
-  write_narration: ਆਓ ਵਾਵਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਤਿੰਨ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ਵਾਵਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ੜਾੜਾ
   big: ੜ
   big_size: 420
@@ -182,11 +162,6 @@ slides:
   text_size: 64
   narration: ਜਿਵੇਂ ਘੋੜਾ। ਘੋੜਾ ਵਿੱਚ ੜਾੜਾ ਆਉਂਦਾ ਹੈ।
   pause: 1.2
-- heading: ਆਓ ੜਾੜਾ ਲਿਖੀਏ!
-  write: ੜ
-  theme: sky
-  write_narration: ਆਓ ੜਾੜਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ। ਇੰਜ ਬਣਦਾ ਹੈ ੜਾੜਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
@@ -279,11 +254,6 @@ slides:
   narration: ਸ਼ੱਸ਼ੇ ਤੋਂ ਸ਼ੇਰ। ਸ਼ੇਰ ਜੰਗਲ ਦਾ ਰਾਜਾ ਹੈ। ਬੋਲੋ, ਸ਼ੇਰ!
   pause: 1.2
   emoji: 🦁
-- heading: ਆਓ ਸ਼ੱਸ਼ਾ ਲਿਖੀਏ!
-  write: ਸ਼
-  theme: sky
-  write_narration: ਆਓ ਸ਼ੱਸ਼ਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ। ਇੰਜ ਬਣਦਾ ਹੈ ਸ਼ੱਸ਼ਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਖ਼ੱਖ਼ਾ
   big: ਖ਼
   big_size: 420
@@ -307,11 +277,6 @@ slides:
   narration: ਖ਼ੱਖ਼ੇ ਤੋਂ ਖ਼ਰਗੋਸ਼। ਖ਼ਰਗੋਸ਼ ਬਹੁਤ ਤੇਜ਼ ਭੱਜਦਾ ਹੈ। ਬੋਲੋ, ਖ਼ਰਗੋਸ਼!
   pause: 1.2
   emoji: 🐇
-- heading: ਆਓ ਖ਼ੱਖ਼ਾ ਲਿਖੀਏ!
-  write: ਖ਼
-  theme: sky
-  write_narration: ਆਓ ਖ਼ੱਖ਼ਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ। ਇੰਜ ਬਣਦਾ ਹੈ ਖ਼ੱਖ਼ਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਗ਼ੱਗ਼ਾ
   big: ਗ਼
   big_size: 420
@@ -335,11 +300,6 @@ slides:
   narration: ਗ਼ੱਗ਼ੇ ਤੋਂ ਗ਼ੁਬਾਰਾ। ਗ਼ੁਬਾਰਾ ਹਵਾ ਵਿੱਚ ਉੱਡਦਾ ਹੈ। ਬੋਲੋ, ਗ਼ੁਬਾਰਾ!
   pause: 1.2
   emoji: 🎈
-- heading: ਆਓ ਗ਼ੱਗ਼ਾ ਲਿਖੀਏ!
-  write: ਗ਼
-  theme: sky
-  write_narration: ਆਓ ਗ਼ੱਗ਼ਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ। ਇੰਜ ਬਣਦਾ ਹੈ ਗ਼ੱਗ਼ਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਜ਼ੱਜ਼ਾ
   big: ਜ਼
   big_size: 420
@@ -363,11 +323,6 @@ slides:
   narration: ਜ਼ੱਜ਼ੇ ਤੋਂ ਜ਼ੈਬਰਾ। ਜ਼ੈਬਰੇ ਉੱਤੇ ਕਾਲੀਆਂ ਧਾਰੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਬੋਲੋ, ਜ਼ੈਬਰਾ!
   pause: 1.2
   emoji: 🦓
-- heading: ਆਓ ਜ਼ੱਜ਼ਾ ਲਿਖੀਏ!
-  write: ਜ਼
-  theme: sky
-  write_narration: ਆਓ ਜ਼ੱਜ਼ਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ। ਇੰਜ ਬਣਦਾ ਹੈ ਜ਼ੱਜ਼ਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਫ਼ੱਫ਼ਾ
   big: ਫ਼
   big_size: 420
@@ -390,11 +345,6 @@ slides:
   narration: ਫ਼ੱਫ਼ੇ ਤੋਂ ਫ਼ੁਟਬਾਲ। ਫ਼ੁਟਬਾਲ ਪੈਰਾਂ ਨਾਲ ਖੇਡਦੇ ਹਾਂ। ਬੋਲੋ, ਫ਼ੁਟਬਾਲ!
   pause: 1.2
   emoji: ⚽
-- heading: ਆਓ ਫ਼ੱਫ਼ਾ ਲਿਖੀਏ!
-  write: ਫ਼
-  theme: sky
-  write_narration: ਆਓ ਫ਼ੱਫ਼ਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਚਾਰ ਤੱਕ ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ। ਇੰਜ ਬਣਦਾ ਹੈ ਫ਼ੱਫ਼ਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਲ਼ੱਲ਼ਾ
   big: ਲ਼
   big_size: 420
@@ -416,11 +366,6 @@ slides:
   text_size: 64
   narration: ਜਿਵੇਂ ਥਾਲ਼ੀ। ਥਾਲ਼ੀ ਵਿੱਚ ਲ਼ੱਲ਼ਾ ਆਉਂਦਾ ਹੈ।
   pause: 1.2
-- heading: ਆਓ ਲ਼ੱਲ਼ਾ ਲਿਖੀਏ!
-  write: ਲ਼
-  theme: sky
-  write_narration: ਆਓ ਲ਼ੱਲ਼ਾ ਲਿਖੀਏ। ਨੰਬਰਾਂ ਨੂੰ ਧਿਆਨ ਨਾਲ ਦੇਖੋ, ਇੱਕ ਤੋਂ ਪੰਜ ਤੱਕ ਅਤੇ ਅਖੀਰ ਵਿੱਚ ਪੈਰ ਵਿੱਚ ਬਿੰਦੀ। ਇੰਜ ਬਣਦਾ ਹੈ ਲ਼ੱਲ਼ਾ। ਸ਼ਾਬਾਸ਼!
-  pause: 1.0
 - heading: ਆਓ ਅਭਿਆਸ ਕਰੀਏ!
   big: '? ? ?'
   big_size: 260
