@@ -21,6 +21,8 @@ import tempfile
 
 import numpy as np
 import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageColor, ImageDraw, ImageFont, features
 
 W, H = 1920, 1080
@@ -256,6 +258,14 @@ def render_slide(slide, chapter, number, total):
         media = big
     if media is not None:
         blocks.append((media, "media"))
+    if slide.get("rows") or slide.get("options"):  # maths drawings (scripts/maths_visuals.py)
+        import maths_visuals as mv
+        ctx = mv.Ctx(font, emoji_image, theme)
+        rb = mv.rows_block(ctx, slide.get("rows"))
+        if rb is not None:
+            blocks.append((rb, "media"))
+        if slide.get("options"):  # answer choices stay big; the drawing shrinks first
+            blocks.append((mv.options_row(ctx, slide["options"], slide.get("answer")), "word"))
 
     if slide.get("word"):
         wf = font(int(slide.get("word_size", 130 if media is not None else 230)))
